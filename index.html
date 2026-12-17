@@ -2630,5 +2630,49 @@
     bindEvents();
     renderAll();
   </script>
+<script>
+(function () {
+  // ကိုယ်ပိုင် လျှို့ဝှက်စာသား (Secret Key) ကို ဒီမှာ ပြောင်းထည့်နိုင်ပါတယ်
+  const SECRET_PARAM = "admin";
+  const SECRET_VALUE = "trmyanmaryannaungsoe2026";
+
+  const params = new URLSearchParams(window.location.search);
+  const isAdminDevice =
+    params.get(SECRET_PARAM) === SECRET_VALUE ||
+    localStorage.getItem("trmyanmar_is_admin_device") === "1";
+
+  if (params.get(SECRET_PARAM) === SECRET_VALUE) {
+    localStorage.setItem("trmyanmar_is_admin_device", "1");
+  }
+
+  function applyAdminVisibility() {
+    // Admin button / tab / section များကို ရှာပြီး ကျောင်းသားတွေအတွက် ဖွက်ထားမယ်
+    const targets = document.querySelectorAll(
+      '[data-admin-only], #adminTab, #adminBtn, #adminSection, .admin-tab, .admin-only'
+    );
+    targets.forEach((el) => {
+      el.style.display = isAdminDevice ? "" : "none";
+    });
+
+    // Bottom bar ထဲမှာ "Admin" လို့ စာသားပါနေတဲ့ ခလုတ်ရှိရင်လည်း ဖွက်ထားမယ်
+    if (!isAdminDevice) {
+      document.querySelectorAll("button, a, div").forEach((el) => {
+        if (el.children.length === 0 && el.textContent.trim() === "Admin") {
+          const btn = el.closest("button, a") || el;
+          btn.style.display = "none";
+        }
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyAdminVisibility);
+  } else {
+    applyAdminVisibility();
+  }
+})();
+</script>
+</body>
+
 </body>
 </html>
