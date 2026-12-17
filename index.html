@@ -2633,7 +2633,7 @@
 <script>
 (function () {
   const SECRET_PARAM = "admin";
-  const SECRET_VALUE = "trmyanmaryannaungsoe2026";
+  const SECRET_VALUE = "trmyanmar2026";
   const STORAGE_KEY = "trmyanmar_is_admin_device";
 
   const params = new URLSearchParams(window.location.search);
@@ -2663,13 +2663,20 @@
       }
     });
 
-    // 2. "Admin ဝင်ရောက်ရန်" / "Admin PIN" card ကို ဖွက်မယ်
+    // 2. "Admin PIN" / "ဝင်ရောက်မည်" ပါတဲ့ Admin Login card ကို ဖွက်မယ်
     document.querySelectorAll("div, section, form").forEach((box) => {
       const text = (box.innerText || "").trim();
-      if (text.includes("Admin ဝင်ရောက်ရန်") && text.includes("Admin PIN")) {
+      const isAdminCard =
+        (text.includes("Admin PIN") && text.includes("ဝင်ရောက်မည်")) ||
+        (text.includes("Admin ဝင်ရောက်ရန်") && text.includes("Admin PIN"));
+
+      if (isAdminCard && text.length < 500) {
         const hasChildAdminBox = Array.from(box.children).some((child) => {
           const ct = (child.innerText || "").trim();
-          return ct.includes("Admin ဝင်ရောက်ရန်") && ct.includes("Admin PIN");
+          return (
+            (ct.includes("Admin PIN") && ct.includes("ဝင်ရောက်မည်")) ||
+            (ct.includes("Admin ဝင်ရောက်ရန်") && ct.includes("Admin PIN"))
+          );
         });
         if (!hasChildAdminBox) {
           box.style.setProperty("display", "none", "important");
@@ -2683,10 +2690,10 @@
 
   const observer = new MutationObserver(hideAdminForStudents);
   observer.observe(document.documentElement, { childList: true, subtree: true });
-  setInterval(hideAdminForStudents, 500);
+  setInterval(hideAdminForStudents, 400);
 })();
 </script>
 </body>
-.
+
 </body>
 </html>
