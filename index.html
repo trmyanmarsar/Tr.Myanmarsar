@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="my">
 <head>
@@ -185,7 +184,7 @@
           ဖုန်းနံပါတ် သို့မဟုတ် Gmail ဖြင့် ဝင်ရောက်ပြီး Admin ခွင့်ပြုချက်ရမှ မေးခွန်းများကို ဖြေဆိုနိုင်ပါမည်
         </h2>
         <p id="accessBannerDesc" class="text-xs sm:text-sm text-slate-300">
-          တစ်ခါသုံးကုတ်ရရှိပြီးနောက် KPay ပြေစာ တင်သွင်းကာ ငွေလွှဲမှု အတည်ပြုခွင့်ပြုချက်ရရှိမှ သက်ဆိုင်ရာ မေးခွန်းအမျိုးအစားနှင့် နှစ်အလိုက် မေးခွန်းဟောင်းများ ပွင့်လာပါမည်။
+          တစ်ခါသုံးကုတ်ရရှိပြီးနောက် KPay ပြေစာ တင်သွင်းကာ Admin ခွင့်ပြုချက်ရရှိမှ သက်ဆိုင်ရာ မေးခွန်းအမျိုးအစားနှင့် နှစ်အလိုက် မေးခွန်းဟောင်းများ ပွင့်လာပါမည်။
         </p>
       </div>
       <div class="flex items-center gap-2 flex-wrap shrink-0">
@@ -239,7 +238,7 @@
         <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl font-bold">🔒</div>
         <h3 id="quizLockedTitle" class="text-lg font-extrabold text-slate-900">ဤမေးခွန်းအမျိုးအစားအတွက် Admin ခွင့်ပြုချက် လိုအပ်ပါသည်</h3>
         <p id="quizLockedDesc" class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
-          ဖုန်းနံပါတ် သို့မဟုတ် Gmail ဖြင့် ဝင်ရောက်ပြီး KPay ငွေလွှဲပြေစာ ပို့ထားပါက Admin က ငွေလွှဲအတည်ပြုပြီး သက်ဆိုင်ရာ မေးခွန်းအမျိုးအစားအလိုက် ခွင့်ပြုချက်ပေးမှသာ မေးခွန်းများကို ကြည့်ရှုဖြေဆိုနိုင်ပါမည်။
+          ဖုန်းနံပါတ် သို့မဟုတ် Gmail ဖြင့် ဝင်ရောက်ပြီး KPay ငွေလွှဲပြေစာ ပို့ထားပါက အလိုလျောက်စစ်ဆေးပြီးနောက် Admin မှ ခွင့်ပြုချက်ပေးမှသာ မေးခွန်းများကို ကြည့်ရှုဖြေဆိုနိုင်ပါမည်။
         </p>
         <div class="pt-2 flex items-center justify-center gap-3 flex-wrap">
           <button type="button" id="lockedGoAccessBtn" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-amber-300 transition">
@@ -485,7 +484,7 @@
                 </button>
               </div>
               <p class="text-[11px] text-slate-500 mt-1">
-                တစ်ခါသုံးကုတ်ရရှိပြီး ဝင်ရောက်နိုင်သော်လည်း မေးခွန်းများ ကြည့်ရှုဖြေဆိုရန် KPay ငွေလွှဲမှု အတည်ပြုပြီး Admin ခွင့်ပြုချက် ရရှိရပါမည်။
+                တစ်ခါသုံးကုတ်ရရှိပြီး ဝင်ရောက်နိုင်သော်လည်း မေးခွန်းများ ကြည့်ရှုဖြေဆိုရန် KPay ပြေစာ တင်သွင်းပြီး Admin ခွင့်ပြုချက် ရရှိရပါမည်။
               </p>
             </div>
           </div>
@@ -504,7 +503,7 @@
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-slate-200/80 space-y-5">
           <div class="border-b border-slate-100 pb-3">
             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">Step 2 • KPay ပြေစာစစ်ဆေးခြင်း</span>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">KPay Scan & အလိုလျောက် ပြေစာစစ်ဆေးမှု</h3>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">KPay Scan & အဆင့်နှစ်ဆင့် ပြေစာစစ်ဆေးမှု</h3>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="paymentGateSteps">
@@ -514,11 +513,11 @@
             </div>
             <div id="gateStep2" class="p-2.5 rounded-2xl border text-center bg-slate-50 border-slate-200">
               <div class="text-[10px] font-extrabold text-slate-400">အဆင့် ၂</div>
-              <div class="text-xs font-extrabold text-slate-800 mt-0.5">ပြေစာပို့ရန်</div>
+              <div class="text-xs font-extrabold text-slate-800 mt-0.5">အလိုလျောက်စစ်ဆေး</div>
             </div>
             <div id="gateStep3" class="p-2.5 rounded-2xl border text-center bg-slate-50 border-slate-200">
               <div class="text-[10px] font-extrabold text-slate-400">အဆင့် ၃</div>
-              <div class="text-xs font-extrabold text-slate-800 mt-0.5">ငွေလွှဲရောက်ရှိမှု</div>
+              <div class="text-xs font-extrabold text-slate-800 mt-0.5">Admin ခွင့်ပြုချက်</div>
             </div>
             <div id="gateStep4" class="p-2.5 rounded-2xl border text-center bg-slate-50 border-slate-200">
               <div class="text-[10px] font-extrabold text-slate-400">အဆင့် ၄</div>
@@ -629,11 +628,11 @@
             <div id="kpiUsersCount" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
           </div>
           <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-200/80">
-            <div class="text-[11px] font-bold text-slate-500">ငွေလွှဲရောက်ရှိ အတည်ပြုပြီး</div>
+            <div class="text-[11px] font-bold text-slate-500">Admin ခွင့်ပြုပြီး (Approved)</div>
             <div id="kpiPaidCount" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
           </div>
           <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-200/80">
-            <div class="text-[11px] font-bold text-slate-500">စောင့်ဆိုင်းဆဲ ပြေစာများ</div>
+            <div class="text-[11px] font-bold text-slate-500">စောင့်ဆိုင်းဆဲ ပြေစာများ (Pending Admin)</div>
             <div id="kpiPendingReceipts" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
           </div>
           <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-200/80">
@@ -661,7 +660,7 @@
               <div class="flex items-end">
                 <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 py-2">
                   <input type="checkbox" id="cfgAutoApproveOnValid" class="rounded text-amber-600 focus:ring-amber-500" />
-                  ပြေစာ ၁၀၀% မှန်လျှင် ငွေလွှဲရောက်ရှိ အလိုလျောက် အတည်ပြုမည်
+                  အလိုလျောက်စစ်ဆေးပြီးနောက် Admin ခွင့်ပြုချက်မပါဘဲ တိုက်ရိုက်ခွင့်ပြုမည် (မထောက်ခံပါ)
                 </label>
               </div>
             </div>
@@ -685,8 +684,8 @@
 
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-slate-200/80 space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">🧾 KPay ငွေလွှဲပြေစာ စစ်ဆေးခြင်းနှင့် ငွေလွှဲရောက်ရှိ အတည်ပြုချက်</h3>
-            <span class="text-xs font-bold text-slate-500">အမှန်တကယ် ငွေလွှဲရောက်ရှိကြောင်း အတည်ပြုပြီး ခွင့်ပြုနိုင်သည်</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">🧾 KPay ငွေလွှဲပြေစာ စစ်ဆေးခြင်းနှင့် Admin ခွင့်ပြုချက်</h3>
+            <span class="text-xs font-bold text-slate-500">အလိုလျောက်စစ်ဆေးပြီးနောက် Admin ခွင့်ပြုမှ မေးခွန်းဖြေခွင့်ရသည်</span>
           </div>
           <div id="adminReceiptsContainer" class="space-y-3"></div>
         </div>
@@ -814,7 +813,7 @@
       </div>
       <ol class="text-xs sm:text-sm text-slate-700 space-y-2.5 list-decimal list-inside">
         <li>ဖိုင် (သို့မဟုတ် Link) ကို <strong>Chrome</strong> Browser ဖြင့် ဖွင့်ပါ။</li>
-        <li><strong>myanmar_study_app.html</strong> နှင့် <strong>1047.jpg</strong> ကို Folder တစ်ခုတည်းတွင် ထားပါ (သို့မဟုတ် Hosting Link မှ ဖွင့်ပါ)။</li>
+        <li><strong>index.html</strong> နှင့် <strong>1047.jpg</strong> ကို Folder တစ်ခုတည်းတွင် ထားပါ (သို့မဟုတ် Hosting Link မှ ဖွင့်ပါ)။</li>
         <li>Chrome ၏ Menu (<strong>⋮</strong>) ကို နှိပ်ပြီး <strong>“Add to Home screen”</strong> သို့မဟုတ် <strong>“Install app”</strong> ကို ရွေးပါ။</li>
         <li>ဖုန်း Home Screen ပေါ်ရှိ <strong>Tr.Myanmar</strong> Icon မှ ချက်ချင်း ဖွင့်သုံးနိုင်ပါသည်။</li>
       </ol>
@@ -1029,7 +1028,7 @@
             contact: 'ayemyat.edu@gmail.com',
             method: 'gmail',
             status: 'active',
-            paymentStatus: 'pending_review',
+            paymentStatus: 'pending_admin',
             lastActive: 'ယနေ့',
             permissions: createDefaultPermissions(false)
           }
@@ -1045,7 +1044,7 @@
             imageDataUrl: '',
             imageName: 'kpay_slip_sample.jpg',
             autoCheck: { score: 85, passed: true, checks: ['ငွေပမာဏ 5000 MMK ကိုက်ညီသည်', 'Transaction ID ပုံစံမှန်ကန်သည်', 'ပြေစာအထောက်အထား ပါရှိသည်'] },
-            status: 'pending',
+            status: 'pending_admin',
             submittedAt: new Date().toLocaleString()
           }
         ],
@@ -1054,7 +1053,7 @@
             id: 'msg-welcome',
             toContact: '*',
             title: 'Tr.Myanmar မှ ကြိုဆိုပါသည်',
-            body: 'ဖုန်းနံပါတ် သို့မဟုတ် Gmail ဖြင့် တစ်ခါသုံးကုတ်ရယူဝင်ရောက်ပြီး KPay ပြေစာ ပို့ပေးပါ။ ငွေလွှဲရောက်ရှိကြောင်း အတည်ပြုပြီး Admin ခွင့်ပြုချက်ရရှိပါက သက်ဆိုင်ရာ မေးခွန်းများကို ဖြေဆိုနိုင်ပါမည်။',
+            body: 'ဖုန်းနံပါတ် သို့မဟုတ် Gmail ဖြင့် တစ်ခါသုံးကုတ်ရယူဝင်ရောက်ပြီး KPay ပြေစာ ပို့ပေးပါ။ အလိုလျောက်စစ်ဆေးပြီးနောက် Admin မှ ခွင့်ပြုချက်ပေးမှသာ သက်ဆိုင်ရာ မေးခွန်းများကို ဖြေဆိုနိုင်ပါမည်။',
             type: 'info',
             read: false,
             time: new Date().toLocaleString()
@@ -1234,6 +1233,11 @@
       return Boolean(rec && rec.status === 'revoked');
     }
 
+    function isUserApprovedByAdmin() {
+      const rec = getCurrentUserRecord();
+      return Boolean(rec && rec.status !== 'revoked' && rec.paymentStatus === 'paid');
+    }
+
     function canAccessModule(modKey) {
       if (state.adminUnlocked) return true;
       const rec = getCurrentUserRecord();
@@ -1331,7 +1335,7 @@
         roleBadge.textContent = 'ဧည့်သည် / မဝင်ရောက်ရသေးပါ';
         roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-200 border border-slate-700';
         bannerTitle.textContent = 'ဖုန်းနံပါတ် သို့မဟုတ် Gmail ဖြင့် ဝင်ရောက်ပြီး Admin ခွင့်ပြုချက်ရမှ မေးခွန်းများကို ဖြေဆိုနိုင်ပါမည်';
-        bannerDesc.textContent = 'တစ်ခါသုံးကုတ်ရရှိပြီးနောက် KPay ပြေစာ တင်သွင်းကာ ငွေလွှဲမှု အတည်ပြုခွင့်ပြုချက်ရရှိမှ မေးခွန်းများ ပွင့်လာပါမည်။';
+        bannerDesc.textContent = 'တစ်ခါသုံးကုတ်ရရှိပြီးနောက် KPay ပြေစာ တင်သွင်းကာ အလိုလျောက်စစ်ဆေးပြီးနောက် Admin မှ ခွင့်ပြုချက်ပေးမှ မေးခွန်းများ ပွင့်လာပါမည်။';
         logoutBtn.classList.add('hidden');
         statusPill.textContent = 'မဝင်ရသေးပါ';
         statusPill.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600';
@@ -1347,20 +1351,23 @@
       } else {
         headerLabel.textContent = state.currentUser.contact;
         logoutBtn.classList.remove('hidden');
-        const paid = rec && rec.paymentStatus === 'paid';
-        if (paid) {
-          roleBadge.textContent = '✅ ငွေလွှဲအတည်ပြုပြီး • ခွင့်ပြုချက်အလိုက် ဖွင့်ထားသည်';
+        const approved = isUserApprovedByAdmin();
+        if (approved) {
+          roleBadge.textContent = '✅ Admin ခွင့်ပြုပြီး (approved)';
           roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40';
           bannerTitle.textContent = `ကြိုဆိုပါသည် ${rec.name || state.currentUser.contact}`;
-          bannerDesc.textContent = 'သင့်ငွေလွှဲမှုကို အတည်ပြုပြီးဖြစ်ပါသည်။ Admin ခွင့်ပြုပေးထားသော မေးခွန်းအမျိုးအစားနှင့် မေးခွန်းဟောင်းနှစ်များကို ဖြေဆို/ကြည့်ရှုနိုင်ပါသည်။';
-          statusPill.textContent = 'ငွေလွှဲအတည်ပြုပြီး';
+          bannerDesc.textContent = 'Admin မှ ခွင့်ပြုပေးပြီးဖြစ်ပါသည်။ ခွင့်ပြုထားသော မေးခွန်းအမျိုးအစားနှင့် မေးခွန်းဟောင်းနှစ်များကို ဖြေဆို/ကြည့်ရှုနိုင်ပါသည်။';
+          statusPill.textContent = 'Admin ခွင့်ပြုပြီး';
           statusPill.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
         } else {
-          roleBadge.textContent = '⏳ Admin ခွင့်ပြုချက် စောင့်ဆိုင်းဆဲ';
+          const hasPendingReceipt = state.receipts.some(r => r.sender.toLowerCase() === state.currentUser.contact.toLowerCase() && r.status === 'pending_admin');
+          roleBadge.textContent = hasPendingReceipt ? '⏳ pending_admin • Admin စစ်ဆေးဆဲ' : '⏳ Admin ခွင့်ပြုချက် စောင့်ဆိုင်းဆဲ';
           roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-200 border border-amber-400/40';
-          bannerTitle.textContent = `တစ်ခါသုံးကုတ်ဖြင့် ဝင်ရောက်ထားသည် (${state.currentUser.contact})`;
-          bannerDesc.textContent = 'မေးခွန်းများ မြင်နိုင်ရန် KPay ပြေစာ ပို့ပြီး ငွေလွှဲရောက်ရှိကြောင်း အတည်ပြုချက်နှင့် Admin ခွင့်ပြုချက်ကို စောင့်ဆိုင်းပါ။';
-          statusPill.textContent = 'ခွင့်ပြုချက် စောင့်ဆိုင်းဆဲ';
+          bannerTitle.textContent = hasPendingReceipt
+            ? `ပြေစာ အလိုလျောက်စစ်ဆေးပြီးပါပြီ (pending_admin) — Admin ခွင့်ပြုချက် စောင့်ဆိုင်းနေပါသည်`
+            : `တစ်ခါသုံးကုတ်ဖြင့် ဝင်ရောက်ထားသည် (${state.currentUser.contact})`;
+          bannerDesc.textContent = 'မေးခွန်းများ ဖြေဆိုနိုင်ရန် KPay ပြေစာ ပို့ပြီး အလိုလျောက်စစ်ဆေးပြီးနောက် Admin မှ ခွင့်ပြုချက် (approved) ပေးသည်အထိ စောင့်ဆိုင်းပါ။';
+          statusPill.textContent = hasPendingReceipt ? 'pending_admin' : 'ခွင့်ပြုချက် စောင့်ဆိုင်းဆဲ';
           statusPill.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900';
         }
       }
@@ -1386,16 +1393,15 @@
     }
 
     function renderPaymentGateSteps() {
-      const rec = getCurrentUserRecord();
       const hasLogin = Boolean(state.currentUser && !isUserRevoked());
-      const hasReceipt = Boolean(state.currentUser && state.receipts.some(r => r.sender.toLowerCase() === state.currentUser.contact.toLowerCase()));
-      const isPaid = Boolean(rec && rec.paymentStatus === 'paid' && rec.status !== 'revoked');
+      const hasAutoCheckedReceipt = Boolean(state.currentUser && state.receipts.some(r => r.sender.toLowerCase() === state.currentUser.contact.toLowerCase()));
+      const isApproved = isUserApprovedByAdmin();
       const hasApprovedContent = state.adminUnlocked || canAccessAnyQuiz();
 
       const steps = [
         { id: 'gateStep1', done: hasLogin },
-        { id: 'gateStep2', done: hasReceipt || isPaid },
-        { id: 'gateStep3', done: isPaid },
+        { id: 'gateStep2', done: hasAutoCheckedReceipt || isApproved },
+        { id: 'gateStep3', done: isApproved },
         { id: 'gateStep4', done: hasApprovedContent }
       ];
       steps.forEach(s => {
@@ -1476,8 +1482,11 @@
       if (!allowed) {
         lockedCard.classList.remove('hidden');
         const modObj = MODULES.find(m => m.key === state.quizType);
-        document.getElementById('quizLockedTitle').textContent = modObj ? `“${modObj.label}” မေးခွန်းအတွက် Admin ခွင့်ပြုချက် လိုအပ်ပါသည်` : 'မေးခွန်းများ ဖြေဆိုရန် Admin ခွင့်ပြုချက် လိုအပ်ပါသည်';
-        document.getElementById('quizLockedDesc').textContent = 'ဖုန်းနံပါတ် သို့မဟုတ် Gmail တစ်ခါသုံးကုတ်ဖြင့် ဝင်ရောက်ပြီး KPay ပြေစာ ပို့ကာ ငွေလွှဲအတည်ပြုချက်နှင့် သက်ဆိုင်ရာ မေးခွန်းအမျိုးအစား ခွင့်ပြုချက်ရရှိမှ ဖြေဆိုနိုင်ပါမည်။';
+        const hasPending = state.currentUser && state.receipts.some(r => r.sender.toLowerCase() === state.currentUser.contact.toLowerCase() && r.status === 'pending_admin');
+        document.getElementById('quizLockedTitle').textContent = hasPending
+          ? 'ပြေစာ အလိုလျောက်စစ်ဆေးပြီးပါပြီ (pending_admin) — Admin ခွင့်ပြုချက် စောင့်ဆိုင်းနေပါသည်'
+          : (modObj ? `“${modObj.label}” မေးခွန်းအတွက် Admin ခွင့်ပြုချက် လိုအပ်ပါသည်` : 'မေးခွန်းများ ဖြေဆိုရန် Admin ခွင့်ပြုချက် လိုအပ်ပါသည်');
+        document.getElementById('quizLockedDesc').textContent = 'ဖုန်းနံပါတ် သို့မဟုတ် Gmail တစ်ခါသုံးကုတ်ဖြင့် ဝင်ရောက်ပြီး KPay ပြေစာ ပို့ကာ အလိုလျောက်စစ်ဆေးပြီးနောက် Admin မှ ခွင့်ပြုချက် (approved) ပေးမှသာ မေးခွန်းများကို ဖြေဆိုနိုင်ပါမည်။';
         container.innerHTML = '';
         updateQuizScoreDisplay(0, 0);
         return;
@@ -1753,7 +1762,7 @@
       if (isUserRevoked() || !canAccessYear(state.pastPaperYear)) {
         lockedBox.classList.remove('hidden');
         document.getElementById('pastPaperLockedTitle').textContent = `${yearLabel(state.pastPaperYear)} အတွက် Admin ခွင့်ပြုချက် လိုအပ်ပါသည်`;
-        document.getElementById('pastPaperLockedDesc').textContent = 'ဖုန်းနံပါတ် သို့မဟုတ် Gmail ဖြင့် ဝင်ရောက်ပြီး KPay ငွေလွှဲပြေစာ ပို့ကာ Admin က ဤနှစ်အတွက် ခွင့်ပြုချက်ပေးမှ မေးခွန်းဟောင်းများကို ကြည့်ရှုနိုင်ပါမည်။';
+        document.getElementById('pastPaperLockedDesc').textContent = 'ဖုန်းနံပါတ် သို့မဟုတ် Gmail ဖြင့် ဝင်ရောက်ပြီး KPay ငွေလွှဲပြေစာ ပို့ကာ အလိုလျောက်စစ်ဆေးပြီးနောက် Admin မှ ဤနှစ်အတွက် ခွင့်ပြုချက်ပေးမှ မေးခွန်းဟောင်းများကို ကြည့်ရှုနိုင်ပါမည်။';
         contentArea.innerHTML = '';
         return;
       }
@@ -1874,7 +1883,7 @@
       document.getElementById('receiptSenderInput').value = contactVal;
       saveState(true, true);
       renderAll();
-      showToast('တစ်ခါသုံးကုတ်ဖြင့် ဝင်ရောက်ပြီးပါပြီ။ မေးခွန်းကြည့်ရန် KPay ပြေစာ ပို့ပေးပါ။', 'success');
+      showToast('တစ်ခါသုံးကုတ်ဖြင့် ဝင်ရောက်ပြီးပါပြီ။ မေးခွန်းဖြေရန် KPay ပြေစာ ပို့ပေးပါ။', 'success');
     }
 
     let pendingReceiptImageData = '';
@@ -1884,41 +1893,63 @@
       const checks = [];
       let score = 0;
 
-      if (sender && sender.trim().length >= 5) {
-        score += 20;
-        checks.push('✓ ပေးပို့သူ ဖုန်း/Gmail အချက်အလက် ပါရှိသည်');
+      const cleanSender = (sender || '').trim();
+      const normalizedPhone = cleanSender.replace(/[\s-]/g, '');
+      const isValidPhone = /^09\d{7,9}$/.test(normalizedPhone);
+      const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanSender);
+
+      if (isValidPhone || isValidEmail) {
+        score += 25;
+        checks.push(`✓ ပေးပို့သူ (${isValidPhone ? 'ဖုန်းနံပါတ်' : 'Gmail'}) မှန်ကန်စွာ ပါရှိသည်`);
       } else {
-        checks.push('✗ ပေးပို့သူ ဖုန်း/Gmail လိုအပ်ပါသည်');
+        checks.push('✗ မှန်ကန်သော ဖုန်းနံပါတ် (09...) သို့မဟုတ် Gmail ထည့်သွင်းပါ');
       }
 
       const expected = Number(state.kpayConfig.expectedFee || 5000);
       const amtNum = Number(amount || 0);
-      if (amtNum >= expected && amtNum > 0) {
-        score += 35;
-        checks.push(`✓ ငွေပမာဏ (${amtNum} MMK) သည် သတ်မှတ်ကြေး (${expected} MMK) နှင့် ကိုက်ညီသည်`);
+      const isExactFee = amtNum === expected && amtNum > 0;
+      if (isExactFee) {
+        score += 30;
+        checks.push(`✓ ငွေပမာဏ (${amtNum} MMK) သည် သတ်မှတ်သင်တန်းကြေး (${expected} MMK) နှင့် ကိုက်ညီသည်`);
       } else {
-        checks.push(`✗ ငွေပမာဏ (${amtNum} MMK) သည် သတ်မှတ်ကြေး (${expected} MMK) ထက် နည်းနေပါသည်`);
+        checks.push(`✗ ငွေပမာဏ (${amtNum} MMK) သည် သတ်မှတ်သင်တန်းကြေး (${expected} MMK) နှင့် မကိုက်ညီပါ`);
       }
 
-      const cleanTx = (txId || '').trim();
-      const isDuplicate = state.receipts.some(r => r.txId && r.txId.toLowerCase() === cleanTx.toLowerCase());
-      if (cleanTx.length >= 6 && !isDuplicate) {
+      const cleanTx = (txId || '').trim().toUpperCase();
+      const isValidTxFormat = /^[A-Z0-9-]{6,30}$/.test(cleanTx);
+      const isDuplicate = state.receipts.some(
+        r => r.txId && r.txId.trim().toUpperCase() === cleanTx && r.status !== 'rejected'
+      );
+      if (isValidTxFormat && !isDuplicate) {
         score += 25;
         checks.push('✓ Transaction / ပြေစာ နံပါတ် မှန်ကန်ပြီး ထပ်နေခြင်း မရှိပါ');
       } else if (isDuplicate) {
-        checks.push('✗ ဤပြေစာနံပါတ်ကို ယခင်က အသုံးပြုပြီးဖြစ်ပါသည်');
+        checks.push('✗ ဤ Transaction နံပါတ်ကို ယခင်က အသုံးပြုပြီးဖြစ်ပါသည်');
       } else {
-        checks.push('✗ Transaction / ပြေစာ နံပါတ် (အနည်းဆုံး ၆ လုံး) ထည့်သွင်းပါ');
+        checks.push('✗ Transaction / ပြေစာ နံပါတ် (အနည်းဆုံး ၆ လုံး) မှန်ကန်စွာ ထည့်သွင်းပါ');
       }
 
       if (hasImage) {
         score += 20;
         checks.push('✓ KPay ပြေစာပုံ ဖိုင် တင်သွင်းထားပါသည်');
       } else {
-        checks.push('! ပြေစာပုံ မပါရှိသေးပါ (Admin မှ ထပ်မံစစ်ဆေးနိုင်သည်)');
+        checks.push('! ပြေစာပုံ ဖိုင် တင်သွင်းထားခြင်း မရှိသေးပါ');
       }
 
-      return { score, passed: score >= 80 && !isDuplicate, checks };
+      const passed = isValidPhone || isValidEmail ? (isExactFee && isValidTxFormat && !isDuplicate && hasImage) : false;
+      return { score, passed, isDuplicate, checks };
+    }
+
+    function applyAdminApprovalToRecord(userRec, receiptObj) {
+      if (receiptObj) {
+        receiptObj.status = 'approved';
+        receiptObj.approvedAt = new Date().toLocaleString();
+      }
+      if (!userRec) return;
+      userRec.status = 'active';
+      userRec.paymentStatus = 'paid';
+      userRec.permissions = createDefaultPermissions(true);
+      getSortedYears().forEach(yr => { userRec.permissions.years[yr] = true; });
     }
 
     function handleSubmitReceiptWithAutoCheck() {
@@ -1944,19 +1975,22 @@
           contact: sender,
           method: sender.includes('@') ? 'gmail' : 'phone',
           status: 'active',
-          paymentStatus: 'pending_review',
+          paymentStatus: 'pending_admin',
           lastActive: new Date().toLocaleString(),
           permissions: createDefaultPermissions(false)
         };
         state.users.unshift(userRec);
       }
 
-      const shouldAutoConfirmPaid = Boolean(state.kpayConfig.autoApproveOnValid && check.passed);
-      if (shouldAutoConfirmPaid) {
+      // Two-step flow: Auto-check sets pending_admin unless admin explicitly turned on autoApproveOnValid
+      const shouldAutoApprove = Boolean(state.kpayConfig.autoApproveOnValid && check.passed);
+      const initialStatus = shouldAutoApprove ? 'approved' : 'pending_admin';
+
+      if (shouldAutoApprove) {
         userRec.paymentStatus = 'paid';
         userRec.permissions = createDefaultPermissions(true);
       } else if (userRec.paymentStatus !== 'paid') {
-        userRec.paymentStatus = 'pending_review';
+        userRec.paymentStatus = 'pending_admin';
       }
 
       const receiptObj = {
@@ -1965,21 +1999,28 @@
         userName: userRec.name,
         sender,
         amount: Number(amount),
-        txId,
+        txId: txId.toUpperCase(),
         imageDataUrl: pendingReceiptImageData.length < 350000 ? pendingReceiptImageData : '',
         imageName: pendingReceiptImageName,
         autoCheck: check,
-        status: shouldAutoConfirmPaid ? 'confirmed_paid' : 'pending',
+        status: initialStatus,
         submittedAt: new Date().toLocaleString()
       };
       state.receipts.unshift(receiptObj);
 
-      if (shouldAutoConfirmPaid) {
+      if (shouldAutoApprove) {
         pushStudentMessage(
           sender,
-          'ငွေလွှဲမှု အောင်မြင်ကြောင်း အတည်ပြုမက်ဆေ့',
-          `သင်၏ KPay ငွေလွှဲပြေစာ (${txId} • ${amount} MMK) အလိုလျောက် စစ်ဆေးမှု အောင်မြင်ပြီး ငွေလွှဲရောက်ရှိကြောင်း အတည်ပြုပြီးပါပြီ။ မေးခွန်းများ ဖြေဆိုနိုင်ပါပြီ။`,
+          'ငွေလွှဲမှု အတည်ပြုပြီး မေးခွန်းဖြေခွင့် ရရှိပါပြီ',
+          `သင်၏ KPay ပြေစာ (${receiptObj.txId} • ${amount} MMK) ကို အတည်ပြုပြီး ဖြစ်သဖြင့် မေးခွန်းများ ဖြေဆိုနိုင်ပါပြီ။`,
           'success'
+        );
+      } else {
+        pushStudentMessage(
+          sender,
+          'ပြေစာ အလိုလျောက်စစ်ဆေးပြီးပါပြီ (Admin ခွင့်ပြုချက် စောင့်ဆိုင်းဆဲ)',
+          `ပြေစာ (${receiptObj.txId} • ${amount} MMK) အလိုလျောက်စစ်ဆေးမှု (${check.score}/100) ပြီးစီးပါပြီ။ Admin မှ စစ်ဆေးခွင့်ပြုပြီးမှသာ မေးခွန်းများ ဖြေဆိုနိုင်ပါမည်။`,
+          'info'
         );
       }
 
@@ -1999,11 +2040,13 @@
       }`;
       resBox.innerHTML = `
         <div class="font-extrabold text-sm">
-          ${check.passed ? '✓ အလိုလျောက် ပြေစာစစ်ဆေးမှု အောင်မြင်ပါသည်' : '⚠ ပြေစာ စစ်ဆေးမှု မှတ်ချက်'} (Score: ${check.score}/100)
+          ${check.passed ? '✓ အလိုလျောက် ပြေစာစစ်ဆေးမှု အောင်မြင်ပါသည်' : '⚠ ပြေစာ စစ်ဆေးမှု မှတ်ချက်'} (Score: ${check.score}/100) • Status: <span class="font-mono">${escapeHtml(initialStatus)}</span>
         </div>
         <ul class="space-y-1">${check.checks.map(c => `<li>${escapeHtml(c)}</li>`).join('')}</ul>
         <p class="font-bold pt-1">
-          ${shouldAutoConfirmPaid ? 'ငွေလွှဲရောက်ရှိကြောင်း အတည်ပြုပြီး ဖြစ်သဖြင့် မေးခွန်းများ ဖြေဆိုနိုင်ပါပြီ။' : 'အမှန်တကယ် ငွေလွှဲရောက်ရှိကြောင်း အတည်ပြုပြီး Admin ခွင့်ပြုချက်ပေးပြီးနောက် ငွေလွှဲမှု အောင်မြင်ကြောင်း မက်ဆေ့ ပေးပို့ပေးပါမည်။'}
+          ${shouldAutoApprove
+            ? 'ခွင့်ပြုချက် ရရှိပြီး ဖြစ်သဖြင့် မေးခွန်းများ ဖြေဆိုနိုင်ပါပြီ။'
+            : 'အလိုလျောက်စစ်ဆေးမှု အဆင့်ပြီးစီးပါပြီ (pending_admin)။ Admin မှ ငွေလွှဲစစ်ဆေးပြီး ခွင့်ပြုချက် (approved) ပေးပြီးမှသာ မေးခွန်းများ ဖြေဆိုနိုင်ပါမည်။'}
         </p>
       `;
     }
@@ -2021,7 +2064,7 @@
 
       document.getElementById('kpiUsersCount').textContent = state.users.length;
       document.getElementById('kpiPaidCount').textContent = state.users.filter(u => u.paymentStatus === 'paid' && u.status !== 'revoked').length;
-      document.getElementById('kpiPendingReceipts').textContent = state.receipts.filter(r => r.status === 'pending').length;
+      document.getElementById('kpiPendingReceipts').textContent = state.receipts.filter(r => r.status === 'pending_admin' || r.status === 'pending').length;
       document.getElementById('kpiSharedQuestions').textContent = state.sharedQuestions.length;
 
       document.getElementById('cfgKpayName').value = state.kpayConfig.receiverName;
@@ -2045,11 +2088,12 @@
         rcpContainer.innerHTML = `<div class="text-xs text-slate-500 italic">ပြေစာ မရှိသေးပါ။</div>`;
       } else {
         rcpContainer.innerHTML = state.receipts.map(r => {
-          const stBadge = r.status === 'confirmed_paid'
-            ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800">ငွေလွှဲရောက်ရှိ အတည်ပြုပြီး</span>'
+          const isApproved = r.status === 'approved' || r.status === 'confirmed_paid';
+          const stBadge = isApproved
+            ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800">approved (ခွင့်ပြုပြီး)</span>'
             : r.status === 'rejected'
-              ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800">ပယ်ချထားသည်</span>'
-              : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900">စစ်ဆေးဆဲ</span>';
+              ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800">rejected (ပယ်ချထားသည်)</span>'
+              : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900">pending_admin (Admin ခွင့်ပြုရန် စောင့်ဆိုင်းဆဲ)</span>';
 
           return `
             <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
@@ -2065,13 +2109,13 @@
                     ငွေပမာဏ: <strong class="text-slate-900">${escapeHtml(String(r.amount))} MMK</strong> • Tx ID: <strong class="font-mono text-slate-900">${escapeHtml(r.txId)}</strong>
                   </div>
                   <div class="text-[11px] text-slate-500">
-                    Auto-Check: ${r.autoCheck ? `${r.autoCheck.score}/100 (${r.autoCheck.passed ? 'မှန်ကန်' : 'စစ်ဆေးရန်'})` : 'N/A'} • ${escapeHtml(r.submittedAt)}
+                    Auto-Check: ${r.autoCheck ? `${r.autoCheck.score}/100 (${r.autoCheck.passed ? 'အောင်မြင်' : 'စစ်ဆေးရန်'})` : 'N/A'} • ${escapeHtml(r.submittedAt)}
                   </div>
                 </div>
               </div>
               <div class="flex items-center gap-2 flex-wrap shrink-0">
                 <button type="button" data-rcp-confirm="${r.id}" class="rcp-confirm-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow transition">
-                  ✓ ငွေလွှဲရောက်ရှိ အတည်ပြုမည် (မက်ဆေ့ပို့မည်)
+                  ✓ Admin ခွင့်ပြုမည် (Approve & မေးခွန်းဖြေခွင့်ဖွင့်မည်)
                 </button>
                 <button type="button" data-rcp-reject="${r.id}" class="rcp-reject-btn px-3 py-2 rounded-xl text-xs font-bold bg-rose-100 hover:bg-rose-200 text-rose-800 transition">
                   ✗ ပယ်ချမည်
@@ -2124,13 +2168,13 @@
                   <span class="text-xs font-semibold text-slate-600">(${escapeHtml(u.contact)} • ${u.method === 'gmail' ? 'Gmail' : 'ဖုန်း'})</span>
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
                     isRev ? 'bg-rose-100 text-rose-800' : u.paymentStatus === 'paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'
-                  }">${isRev ? 'ထုတ်ပယ်ထားသည်' : u.paymentStatus === 'paid' ? 'ငွေလွှဲအတည်ပြုပြီး' : 'စောင့်ဆိုင်းဆဲ'}</span>
+                  }">${isRev ? 'ထုတ်ပယ်ထားသည်' : u.paymentStatus === 'paid' ? 'approved (Admin ခွင့်ပြုပြီး)' : 'pending_admin (စောင့်ဆိုင်းဆဲ)'}</span>
                 </div>
                 <div class="text-[11px] text-slate-500 mt-0.5">နောက်ဆုံးလှုပ်ရှားမှု: ${escapeHtml(u.lastActive || '-')}</div>
               </div>
               <div class="flex items-center gap-2 flex-wrap">
                 <button type="button" data-approve-all-uid="${u.id}" class="approve-all-user-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
-                  အားလုံးခွင့်ပြုမည်
+                  အားလုံးခွင့်ပြုမည် (Approve)
                 </button>
                 <button type="button" data-toggle-kick-uid="${u.id}" class="kick-user-btn px-3 py-1.5 rounded-xl text-xs font-extrabold ${
                   isRev ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-rose-600 hover:bg-rose-500 text-white'
@@ -2175,19 +2219,21 @@
         btn.addEventListener('click', () => {
           const u = state.users.find(x => x.id === btn.dataset.approveAllUid);
           if (!u) return;
-          u.status = 'active';
-          u.paymentStatus = 'paid';
-          u.permissions = createDefaultPermissions(true);
-          getSortedYears().forEach(yr => { u.permissions.years[yr] = true; });
+          applyAdminApprovalToRecord(u, null);
+          state.receipts.forEach(r => {
+            if (r.sender.toLowerCase() === u.contact.toLowerCase() && r.status === 'pending_admin') {
+              r.status = 'approved';
+            }
+          });
           pushStudentMessage(
             u.contact,
-            'ငွေလွှဲမှု အောင်မြင်ပြီး မေးခွန်းများ ဖြေဆိုခွင့်ရရှိပါပြီ',
-            'Admin မှ သင့်ငွေလွှဲမှုကို အတည်ပြုပြီး မေးခွန်းအမျိုးအစားများနှင့် မေးခွန်းဟောင်းများကို ဖြေဆိုကြည့်ရှုခွင့် ပေးလိုက်ပါပြီ။',
+            'Admin ခွင့်ပြုချက် ရရှိပြီး မေးခွန်းများ ဖြေဆိုနိုင်ပါပြီ',
+            'Admin မှ သင့်ငွေလွှဲပြေစာကို ခွင့်ပြုပေးပြီး ဖြစ်သဖြင့် မေးခွန်းအမျိုးအစားများနှင့် မေးခွန်းဟောင်းများကို ဖြေဆိုကြည့်ရှုနိုင်ပါပြီ။',
             'success'
           );
           saveState(true, true);
           renderAll();
-          showToast(`${u.name || u.contact} အတွက် အားလုံး ခွင့်ပြုပြီး မက်ဆေ့ပို့လိုက်ပါပြီ။`, 'success');
+          showToast(`${u.name || u.contact} အတွက် approved ပြောင်းပြီး ခွင့်ပြုလိုက်ပါပြီ။`, 'success');
         });
       });
 
@@ -2215,7 +2261,6 @@
     function confirmReceiptPaid(rcpId) {
       const r = state.receipts.find(x => x.id === rcpId);
       if (!r) return;
-      r.status = 'confirmed_paid';
       let u = state.users.find(x => x.id === r.userId || x.contact.toLowerCase() === r.sender.toLowerCase());
       if (!u) {
         u = {
@@ -2229,21 +2274,18 @@
           permissions: createDefaultPermissions(true)
         };
         state.users.unshift(u);
-      } else {
-        u.status = 'active';
-        u.paymentStatus = 'paid';
-        u.permissions = createDefaultPermissions(true);
-        getSortedYears().forEach(yr => { u.permissions.years[yr] = true; });
       }
+      applyAdminApprovalToRecord(u, r);
+
       pushStudentMessage(
         r.sender,
-        'ငွေလွှဲမှု အောင်မြင်ကြောင်း မက်ဆေ့',
-        `သင်၏ KPay ငွေလွှဲပြေစာ (Tx ID: ${r.txId} • ${r.amount} MMK) လက်ခံရရှိပြီး ငွေလွှဲမှု အောင်မြင်ကြောင်း အတည်ပြုပြီးပါပြီ။ ယခု မေးခွန်းများကို ဖြေဆိုနိုင်ပါပြီ။`,
+        'Admin ခွင့်ပြုချက် (approved) ရရှိပါပြီ',
+        `သင်၏ KPay ငွေလွှဲပြေစာ (Tx ID: ${r.txId} • ${r.amount} MMK) ကို Admin မှ ခွင့်ပြုပေးပြီး ဖြစ်ပါသည်။ ယခု မေးခွန်းများကို ဖြေဆိုနိုင်ပါပြီ။`,
         'success'
       );
       saveState(true, true);
       renderAll();
-      showToast('ငွေလွှဲရောက်ရှိကြောင်း အတည်ပြုပြီး ကျောင်းသားဆီ မက်ဆေ့ပို့ပြီးပါပြီ။', 'success');
+      showToast('Admin ခွင့်ပြုချက် (approved) ပေးပြီး မေးခွန်းဖြေခွင့် ဖွင့်ပေးလိုက်ပါပြီ။', 'success');
     }
 
     function rejectReceipt(rcpId) {
@@ -2253,7 +2295,7 @@
       pushStudentMessage(
         r.sender,
         'KPay ပြေစာ ပြန်လည်စစ်ဆေးရန် အကြောင်းကြားချက်',
-        `ပြေစာ (${r.txId}) ကို အတည်ပြုမရသေးပါ။ ငွေပမာဏနှင့် ပြေစာအထောက်အထားကို ပြန်လည်စစ်ဆေးပြီး ထပ်မံပေးပို့ပါ။`,
+        `ပြေစာ (${r.txId}) ကို ခွင့်မပြုနိုင်သေးပါ။ ငွေပမာဏ၊ Transaction နံပါတ်နှင့် ပြေစာပုံကို ပြန်လည်စစ်ဆေးပြီး ထပ်မံပေးပို့ပါ။`,
         'warn'
       );
       saveState(true, true);
@@ -2652,7 +2694,6 @@
   function hideAdminForStudents() {
     if (isAdminDevice) return;
 
-    // 1. "Admin" သို့မဟုတ် "Admin Mode" ခလုတ် / tab ကို ဖွက်မယ်
     document.querySelectorAll("button, a, [role='button'], div, span").forEach((el) => {
       const label = (el.innerText || el.textContent || "").trim();
       if (label === "Admin" || label.startsWith("Admin Mode")) {
@@ -2663,7 +2704,6 @@
       }
     });
 
-    // 2. "Admin PIN" / "ဝင်ရောက်မည်" ပါတဲ့ Admin Login card ကို ဖွက်မယ်
     document.querySelectorAll("div, section, form").forEach((box) => {
       const text = (box.innerText || "").trim();
       const isAdminCard =
@@ -2693,7 +2733,5 @@
   setInterval(hideAdminForStudents, 400);
 })();
 </script>
-</body>
-
 </body>
 </html>
