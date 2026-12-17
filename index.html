@@ -238,7 +238,7 @@
         <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl font-bold">🔒</div>
         <h3 id="quizLockedTitle" class="text-lg font-extrabold text-slate-900">ဤမေးခွန်းအမျိုးအစားအတွက် Admin ခွင့်ပြုချက် လိုအပ်ပါသည်</h3>
         <p id="quizLockedDesc" class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
-          ဖုန်းနံပါတ် သို့မဟုတ် Gmail ဖြင့် ဝင်ရောက်ပြီး KPay ငွေလွှဲပြေစာ ပို့ထားပါက အလိုလျောက်စစ်ဆေးပြီးနောက် Admin မှ ခွင့်ပြုချက်ပေးမှသာ မေးခွန်းများကို ကြည့်ရှုဖြေဆိုနိုင်ပါမည်။
+          ငွေသွင်းပြီး KPay ပြေစာ ပို့ထားပါက အလိုလျောက်စစ်ဆေးပြီးနောက် Admin မှ ခွင့်ပြုချက်ပေးမှသာ မေးခွန်းများကို ကြည့်ရှုဖြေဆိုနိုင်ပါမည်။
         </p>
         <div class="pt-2 flex items-center justify-center gap-3 flex-wrap">
           <button type="button" id="lockedGoAccessBtn" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-amber-300 transition">
@@ -268,13 +268,24 @@
       <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-card border border-slate-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">🃏 ခက်ဆစ် 3D Flashcards</h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">ကတ်ကို နှိပ်၍ အဓိပ္ပာယ်ကို ကြည့်ရှုပြီး မှတ်မိပြီးကြောင်း မှတ်သားနိုင်ပါသည်။</p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">ငွေသွင်းပြီး Admin ခွင့်ပြုထားသော ကျောင်းသားများသာ ခက်ဆစ်ကတ်များကို ကြည့်ရှုနိုင်ပါသည်။</p>
         </div>
         <div class="flex items-center gap-2">
           <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
             မှတ်မိပြီး: <strong id="flashLearnedCount">0</strong> / <strong id="flashTotalCount">0</strong>
           </span>
         </div>
+      </div>
+
+      <div id="flashcardsLockedCard" class="hidden bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-amber-300 text-center space-y-3">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl font-bold">🔒</div>
+        <h3 class="text-lg font-extrabold text-slate-900">ခက်ဆစ် မေးခွန်း / ကတ်များအတွက် ငွေသွင်းပြီး Admin ခွင့်ပြုချက် လိုအပ်ပါသည်</h3>
+        <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
+          KPay ငွေလွှဲပြေစာ တင်သွင်းပြီး Admin မှ ခွင့်ပြုချက်ပေးမှသာ ခက်ဆစ်အပိုင်းကို ဖွင့်ကြည့်ပြီး ဖြေဆိုနိုင်ပါမည်။
+        </p>
+        <button type="button" class="go-access-tab-btn px-5 py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-amber-300 transition">
+          💳 KPay ပြေစာပို့ရန် သွားမည်
+        </button>
       </div>
 
       <div id="flashcardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -284,12 +295,12 @@
     <!-- TAB 3: ALINKA & STUDY NOTES (အလင်္ကာ / မှတ်စု)            -->
     <!-- ========================================================= -->
     <section id="tab-alinka" class="tab-panel hidden space-y-5 anim-up">
-      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-card border border-slate-200/80 space-y-4">
+      <div id="alinkaFilterHeader" class="bg-white rounded-3xl p-4 sm:p-6 shadow-card border border-slate-200/80 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
             <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">5M Alinka Bank • ဒွါဒသမတန်း</span>
             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">✨ မြန်မာစာ အလင်္ကာများ စုစည်းမှု</h2>
-            <p class="text-xs sm:text-sm text-slate-600">အလင်္ကာ အမျိုးအစား (၅) မျိုးနှင့် စကားပြေ / ကဗျာ / ရေသည်ပြဇာတ် အလိုက် ရှာဖွေလေ့လာနိုင်ပါသည်။</p>
+            <p class="text-xs sm:text-sm text-slate-600">ငွေသွင်းပြီး Admin ခွင့်ပြုထားသော ကျောင်းသားများသာ အလင်္ကာမေးခွန်းနှင့် မှတ်စုများကို ကြည့်ရှုဖြေဆိုနိုင်ပါသည်။</p>
           </div>
           <div class="w-full lg:w-72">
             <input type="text" id="alinkaSearchInput" placeholder="🔍 အလင်္ကာပုဒ် သို့မဟုတ် အဓိပ္ပာယ် ရှာရန်..." class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-slate-50" />
@@ -311,6 +322,17 @@
           <button type="button" data-asec="ကဗျာ" class="asec-btn px-3 py-1 rounded-lg text-xs font-bold transition">ကဗျာ</button>
           <button type="button" data-asec="ရေသည်ပြဇာတ်" class="asec-btn px-3 py-1 rounded-lg text-xs font-bold transition">ရေသည်ပြဇာတ်</button>
         </div>
+      </div>
+
+      <div id="alinkaLockedCard" class="hidden bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-amber-300 text-center space-y-3">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl font-bold">🔒</div>
+        <h3 class="text-lg font-extrabold text-slate-900">အလင်္ကာ မေးခွန်းများအတွက် ငွေသွင်းပြီး Admin ခွင့်ပြုချက် လိုအပ်ပါသည်</h3>
+        <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
+          KPay ငွေလွှဲပြေစာ တင်သွင်းပြီး Admin မှ ခွင့်ပြုချက်ပေးမှသာ အလင်္ကာအပိုင်းကို ဖွင့်ကြည့်ပြီး ဖြေဆိုနိုင်ပါမည်။
+        </p>
+        <button type="button" class="go-access-tab-btn px-5 py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-amber-300 transition">
+          💳 KPay ပြေစာပို့ရန် သွားမည်
+        </button>
       </div>
 
       <div id="alinkaResultsCount" class="text-xs font-bold text-slate-600 px-1"></div>
@@ -1018,9 +1040,9 @@
             contact: '09771112222',
             method: 'phone',
             status: 'active',
-            paymentStatus: 'paid',
+            paymentStatus: 'pending_admin',
             lastActive: 'ယနေ့',
-            permissions: createDefaultPermissions(true)
+            permissions: createDefaultPermissions(false)
           },
           {
             id: 'u-demo-2',
@@ -1492,7 +1514,7 @@
         const hasPending = state.currentUser && state.receipts.some(r => r.sender.toLowerCase() === state.currentUser.contact.toLowerCase() && r.status === 'pending_admin');
         document.getElementById('quizLockedTitle').textContent = hasPending
           ? 'ပြေစာ အလိုလျောက်စစ်ဆေးပြီးပါပြီ (pending_admin) — Admin ခွင့်ပြုချက် စောင့်ဆိုင်းနေပါသည်'
-          : (modObj ? `“${modObj.label}” မေးခွန်းအတွက် Admin ခွင့်ပြုချက် လိုအပ်ပါသည်` : 'မေးခွန်းများ ဖြေဆိုရန် Admin ခွင့်ပြုချက် လိုအပ်ပါသည်');
+          : (modObj ? `“${modObj.label}” မေးခွန်းအတွက် ငွေသွင်းပြီး Admin ခွင့်ပြုချက် လိုအပ်ပါသည်` : 'မေးခွန်းများ ဖြေဆိုရန် ငွေသွင်းပြီး Admin ခွင့်ပြုချက် လိုအပ်ပါသည်');
         document.getElementById('quizLockedDesc').textContent = 'ဖုန်းနံပါတ် သို့မဟုတ် Gmail တစ်ခါသုံးကုတ်ဖြင့် ဝင်ရောက်ပြီး KPay ပြေစာ ပို့ကာ အလိုလျောက်စစ်ဆေးပြီးနောက် Admin မှ ခွင့်ပြုချက် (approved) ပေးမှသာ မေးခွန်းများကို ဖြေဆိုနိုင်ပါမည်။';
         container.innerHTML = '';
         updateQuizScoreDisplay(0, 0);
@@ -1610,6 +1632,17 @@
 
     function renderFlashcardsTab() {
       const grid = document.getElementById('flashcardsGrid');
+      const lockedCard = document.getElementById('flashcardsLockedCard');
+
+      if (!canAccessModule('vocab')) {
+        lockedCard.classList.remove('hidden');
+        grid.innerHTML = '';
+        document.getElementById('flashLearnedCount').textContent = '0';
+        document.getElementById('flashTotalCount').textContent = '0';
+        return;
+      }
+
+      lockedCard.classList.add('hidden');
       const cards = state.flashcards.filter(c => c.grade === state.currentGrade);
       const displayCards = cards.length ? cards : state.flashcards;
       const learnedSet = new Set(state.learnedFlashIds || []);
@@ -1672,6 +1705,19 @@
     }
 
     function renderAlinkaTab() {
+      const grid = document.getElementById('alinkaCardsGrid');
+      const lockedCard = document.getElementById('alinkaLockedCard');
+      const countEl = document.getElementById('alinkaResultsCount');
+
+      if (!canAccessModule('alinka')) {
+        lockedCard.classList.remove('hidden');
+        grid.innerHTML = '';
+        countEl.textContent = '';
+        return;
+      }
+
+      lockedCard.classList.add('hidden');
+
       document.querySelectorAll('.atype-btn').forEach(b => {
         const active = b.dataset.atype === state.alinkaType;
         b.className = `atype-btn px-3 py-1.5 rounded-xl text-xs font-bold transition ${
@@ -1693,8 +1739,7 @@
         return true;
       });
 
-      document.getElementById('alinkaResultsCount').textContent = `တွေ့ရှိသော အလင်္ကာပုဒ် (${filtered.length}) ခု`;
-      const grid = document.getElementById('alinkaCardsGrid');
+      countEl.textContent = `တွေ့ရှိသော အလင်္ကာပုဒ် (${filtered.length}) ခု`;
       if (!filtered.length) {
         grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-8 text-center text-sm text-slate-500 border border-slate-200">ရှာဖွေမှုနှင့် ကိုက်ညီသော အလင်္ကာပုဒ် မတွေ့ပါ။</div>`;
         return;
@@ -1989,7 +2034,6 @@
         state.users.unshift(userRec);
       }
 
-      // Always require explicit Admin approval before granting quiz/past-paper access
       const shouldAutoApprove = false;
       const initialStatus = 'pending_admin';
       if (userRec.paymentStatus !== 'paid') {
@@ -2386,6 +2430,10 @@
 
       document.querySelectorAll('.nav-tab-btn, .mnav-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll('.go-access-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab('access'));
       });
 
       document.getElementById('headerAccountBtn').addEventListener('click', () => switchTab('access'));
