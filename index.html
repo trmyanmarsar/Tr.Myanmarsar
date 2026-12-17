@@ -1,0 +1,2634 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Tr.Myanmar" />
+  <title>Tr.Myanmar — မြန်မာစာ လေ့ကျင့်ရေးသင်ထောက်ကူ</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            myanmar: ['"Noto Sans Myanmar"', '"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Myanmar"', 'sans-serif'],
+          },
+          colors: {
+            indigoDeep: '#0f172a',
+            slateRoyal: '#1e293b',
+            amberGold: '#d97706',
+            amberWarm: '#f59e0b',
+            creamBase: '#faf8f5',
+          },
+          boxShadow: {
+            luxury: '0 20px 45px -15px rgba(15, 23, 42, 0.16), 0 4px 12px -4px rgba(217, 119, 6, 0.12)',
+            card: '0 10px 25px -8px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Noto Sans Myanmar', 'Plus Jakarta Sans', sans-serif;
+      background-color: #faf8f5;
+      background-image:
+        radial-gradient(at 8% 4%, rgba(245, 158, 11, 0.11) 0px, transparent 48%),
+        radial-gradient(at 92% 10%, rgba(30, 41, 59, 0.09) 0px, transparent 52%),
+        radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: #0f172a;
+      min-height: 100vh;
+      padding-bottom: 6.5rem;
+    }
+    @media (min-width: 768px) {
+      body { padding-bottom: 2.5rem; }
+    }
+    .glass-header {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+    }
+    .flip-scene { perspective: 1200px; }
+    .flip-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back { transform: rotateY(180deg); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-up { animation: fadeSlideUp 0.28s ease-out both; }
+  </style>
+</head>
+<body>
+  <!-- Sticky Glassmorphic Header -->
+  <header class="glass-header sticky top-0 z-40 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand + Circular Logo -->
+      <div class="flex items-center gap-3">
+        <div class="relative w-12 h-12 rounded-full p-0.5 bg-gradient-to-tr from-amber-500 via-amber-300 to-amber-600 shadow-md shrink-0">
+          <img
+            id="brandLogoImg"
+            src="1047.jpg"
+            alt="Tr.Myanmar Logo"
+            class="w-full h-full rounded-full object-cover bg-slate-900"
+            onerror="this.style.display='none'; document.getElementById('brandLogoFallback').classList.remove('hidden');"
+          />
+          <div id="brandLogoFallback" class="hidden w-full h-full rounded-full bg-slate-900 flex flex-col items-center justify-center text-amber-400 font-extrabold text-xs leading-tight">
+            <span>Tr.</span>
+            <span>MY</span>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Tr.Myanmar</h1>
+            <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+              <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="syncStatusText">Live Sync Ready</span>
+            </span>
+          </div>
+          <p class="text-xs text-amber-200/90 font-medium">မြန်မာစာ လေ့ကျင့်ရေးသင်ထောက်ကူ • Grade 10 / 11 / 12</p>
+        </div>
+      </div>
+
+      <!-- Grade Selector + Student / Admin Session Pill -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div class="inline-flex rounded-xl bg-slate-800/90 p-1 border border-slate-700/80" role="group" aria-label="Grade selector">
+          <button type="button" data-grade="Grade-10" class="grade-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition">G-10</button>
+          <button type="button" data-grade="Grade-11" class="grade-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition">G-11</button>
+          <button type="button" data-grade="Grade-12" class="grade-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition">G-12</button>
+        </div>
+
+        <button type="button" id="openInstallHelpBtn" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/35 transition">
+          <span>📱</span> ဖုန်းမှာသုံးရန်
+        </button>
+
+        <button type="button" id="headerAccountBtn" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 shadow transition">
+          <span id="headerAccountIcon">🔐</span>
+          <span id="headerAccountLabel">အကောင့်ဝင်ရန်</span>
+          <span id="inboxUnreadBadge" class="hidden px-1.5 py-0.2 rounded-full bg-slate-950 text-amber-300 text-[10px] font-extrabold">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Segmented Navigation -->
+    <nav class="hidden md:block border-t border-slate-800/90 bg-slate-900/75">
+      <div class="max-w-7xl mx-auto px-6 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1 py-1.5 overflow-x-auto no-scrollbar">
+          <button type="button" data-tab="quiz" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <span>📝</span> လေ့ကျင့်ခန်း (Quiz)
+          </button>
+          <button type="button" data-tab="flashcards" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <span>🃏</span> ခက်ဆစ်ကတ်များ
+          </button>
+          <button type="button" data-tab="alinka" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <span>✨</span> အလင်္ကာ / မှတ်စု
+          </button>
+          <button type="button" data-tab="pastpapers" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <span>📚</span> မေးခွန်းဟောင်း (၂၀၂၄-၂၀၂၆+)
+          </button>
+          <button type="button" data-tab="access" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <span>💳</span> ဝင်ခွင့် & KPay ပြေစာ
+          </button>
+          <button type="button" data-tab="admin" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <span>🛡️</span> Admin စီမံခန့်ခွဲမှု
+          </button>
+        </div>
+        <div class="text-[11px] text-slate-300 font-medium whitespace-nowrap">
+          လက်ရှိအတန်း: <strong id="headerCurrentGrade" class="text-amber-400">Grade-12</strong>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed top-20 right-3 sm:right-6 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-5 space-y-6">
+
+    <!-- Status / Access Banner -->
+    <section id="accessStatusStrip" class="rounded-2xl bg-slate-900 text-white p-4 sm:p-5 shadow-luxury border border-amber-400/25 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 anim-up">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30">
+            Tr.Myanmar Access Control
+          </span>
+          <span id="sessionRoleBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-200 border border-slate-700">
+            ဧည့်သည် / မဝင်ရောက်ရသေးပါ
+          </span>
+        </div>
+        <h2 id="accessBannerTitle" class="text-base sm:text-lg font-extrabold text-white">
+          ဖုန်းနံပါတ် သို့မဟုတ် Gmail ဖြင့် ဝင်ရောက်ပြီး Admin ခွင့်ပြုချက်ရမှ မေးခွန်းများကို ဖြေဆိုနိုင်ပါမည်
+        </h2>
+        <p id="accessBannerDesc" class="text-xs sm:text-sm text-slate-300">
+          တစ်ခါသုံးကုတ်ရရှိပြီးနောက် KPay ပြေစာ တင်သွင်းကာ ငွေလွှဲမှု အတည်ပြုခွင့်ပြုချက်ရရှိမှ သက်ဆိုင်ရာ မေးခွန်းအမျိုးအစားနှင့် နှစ်အလိုက် မေးခွန်းဟောင်းများ ပွင့်လာပါမည်။
+        </p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap shrink-0">
+        <button type="button" id="quickSignInBtn" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow transition">
+          🔑 ဖုန်း / Gmail ဖြင့် ဝင်မည်
+        </button>
+        <button type="button" id="quickKpayBtn" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/35 transition">
+          🧾 KPay ပြေစာပို့မည်
+        </button>
+        <button type="button" id="logoutBtn" class="hidden px-3.5 py-2.5 rounded-xl text-xs font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 transition">
+          ထွက်မည်
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: QUIZ (လေ့ကျင့်ခန်း)                               -->
+    <!-- ========================================================= -->
+    <section id="tab-quiz" class="tab-panel space-y-5 anim-up">
+      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-card border border-slate-200/80">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+              <span>📝</span> လေ့ကျင့်ခန်း (Quiz Engine)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              <strong id="quizGradeLabel" class="text-amber-700">Grade-12</strong> အတွက် မေးခွန်းအမျိုးအစား (၅) မျိုး — Admin ခွင့်ပြုထားသော အပိုင်းများကို ဖြေဆိုနိုင်ပါသည်။
+            </p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+              ရမှတ်: <strong id="quizScoreLive">0</strong> / <strong id="quizTotalLive">0</strong>
+            </span>
+            <button type="button" id="resetQuizBtn" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+              ↻ ပြန်စမည်
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="quizTypePills">
+          <button type="button" data-qtype="all" class="qtype-pill px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition">အားလုံး (All)</button>
+          <button type="button" data-qtype="tf" class="qtype-pill px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition">✓/✗ မှား/မှန်</button>
+          <button type="button" data-qtype="fill" class="qtype-pill px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition">✏️ ကွက်လပ်ဖြည့်</button>
+          <button type="button" data-qtype="mcq" class="qtype-pill px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition">🔘 ရွေးချယ်</button>
+          <button type="button" data-qtype="vocab" class="qtype-pill px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition">📖 ခက်ဆစ်</button>
+          <button type="button" data-qtype="alinka" class="qtype-pill px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition">✨ အလင်္ကာ</button>
+        </div>
+      </div>
+
+      <div id="quizLockedCard" class="hidden bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-amber-300 text-center space-y-3">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl font-bold">🔒</div>
+        <h3 id="quizLockedTitle" class="text-lg font-extrabold text-slate-900">ဤမေးခွန်းအမျိုးအစားအတွက် Admin ခွင့်ပြုချက် လိုအပ်ပါသည်</h3>
+        <p id="quizLockedDesc" class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
+          ဖုန်းနံပါတ် သို့မဟုတ် Gmail ဖြင့် ဝင်ရောက်ပြီး KPay ငွေလွှဲပြေစာ ပို့ထားပါက Admin က ငွေလွှဲအတည်ပြုပြီး သက်ဆိုင်ရာ မေးခွန်းအမျိုးအစားအလိုက် ခွင့်ပြုချက်ပေးမှသာ မေးခွန်းများကို ကြည့်ရှုဖြေဆိုနိုင်ပါမည်။
+        </p>
+        <div class="pt-2 flex items-center justify-center gap-3 flex-wrap">
+          <button type="button" id="lockedGoAccessBtn" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-amber-300 transition">
+            💳 ဝင်ခွင့်နှင့် KPay ပြေစာသို့ သွားမည်
+          </button>
+        </div>
+      </div>
+
+      <div id="quizQuestionsContainer" class="space-y-4"></div>
+
+      <div id="quizSummaryBox" class="hidden bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white rounded-3xl p-6 shadow-luxury border border-amber-400/30 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">လေ့ကျင့်ခန်း ရလဒ်</span>
+          <h3 id="quizSummaryTitle" class="text-xl font-extrabold mt-1">ဖြေဆိုပြီးစီးပါပြီ!</h3>
+          <p id="quizSummaryDetail" class="text-xs sm:text-sm text-slate-300 mt-1"></p>
+        </div>
+        <button type="button" id="summaryRetryBtn" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 transition shrink-0">
+          ထပ်မံဖြေဆိုမည်
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: VOCAB FLASHCARDS (ခက်ဆစ်ကတ်များ)                   -->
+    <!-- ========================================================= -->
+    <section id="tab-flashcards" class="tab-panel hidden space-y-5 anim-up">
+      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-card border border-slate-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">🃏 ခက်ဆစ် 3D Flashcards</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">ကတ်ကို နှိပ်၍ အဓိပ္ပာယ်ကို ကြည့်ရှုပြီး မှတ်မိပြီးကြောင်း မှတ်သားနိုင်ပါသည်။</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            မှတ်မိပြီး: <strong id="flashLearnedCount">0</strong> / <strong id="flashTotalCount">0</strong>
+          </span>
+        </div>
+      </div>
+
+      <div id="flashcardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: ALINKA & STUDY NOTES (အလင်္ကာ / မှတ်စု)            -->
+    <!-- ========================================================= -->
+    <section id="tab-alinka" class="tab-panel hidden space-y-5 anim-up">
+      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-card border border-slate-200/80 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">5M Alinka Bank • ဒွါဒသမတန်း</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">✨ မြန်မာစာ အလင်္ကာများ စုစည်းမှု</h2>
+            <p class="text-xs sm:text-sm text-slate-600">အလင်္ကာ အမျိုးအစား (၅) မျိုးနှင့် စကားပြေ / ကဗျာ / ရေသည်ပြဇာတ် အလိုက် ရှာဖွေလေ့လာနိုင်ပါသည်။</p>
+          </div>
+          <div class="w-full lg:w-72">
+            <input type="text" id="alinkaSearchInput" placeholder="🔍 အလင်္ကာပုဒ် သို့မဟုတ် အဓိပ္ပာယ် ရှာရန်..." class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-slate-50" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2" id="alinkaTypeFilters">
+          <button type="button" data-atype="all" class="atype-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">အားလုံး</button>
+          <button type="button" data-atype="မြည်သံစွဲအလင်္ကာ" class="atype-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">မြည်သံစွဲ</button>
+          <button type="button" data-atype="အတိသယဝုတ္တိအလင်္ကာ" class="atype-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">အတိသယဝုတ္တိ</button>
+          <button type="button" data-atype="ရူပကအလင်္ကာ" class="atype-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">ရူပက</button>
+          <button type="button" data-atype="ဥပမာအလင်္ကာ" class="atype-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">ဥပမာ</button>
+          <button type="button" data-atype="ဝင်္ကဝုတ္တိအလင်္ကာ" class="atype-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">ဝင်္ကဝုတ္တိ</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100" id="alinkaSectionFilters">
+          <button type="button" data-asec="all" class="asec-btn px-3 py-1 rounded-lg text-xs font-bold transition">ကဏ္ဍအားလုံး</button>
+          <button type="button" data-asec="စကားပြေ" class="asec-btn px-3 py-1 rounded-lg text-xs font-bold transition">စကားပြေ</button>
+          <button type="button" data-asec="ကဗျာ" class="asec-btn px-3 py-1 rounded-lg text-xs font-bold transition">ကဗျာ</button>
+          <button type="button" data-asec="ရေသည်ပြဇာတ်" class="asec-btn px-3 py-1 rounded-lg text-xs font-bold transition">ရေသည်ပြဇာတ်</button>
+        </div>
+      </div>
+
+      <div id="alinkaResultsCount" class="text-xs font-bold text-slate-600 px-1"></div>
+      <div id="alinkaCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: PAST PAPERS (မေးခွန်းဟောင်း ၂၀၂၄-၂၀၂၆+)          -->
+    <!-- ========================================================= -->
+    <section id="tab-pastpapers" class="tab-panel hidden space-y-5 anim-up">
+      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-card border border-slate-200/80 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-950 text-amber-300">Chronological Archive • နှစ်အလိုက်စဉ်</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">📚 တက္ကသိုလ်ဝင်စာမေးပွဲ မေးခွန်းဟောင်းများနှင့် အဖြေများ</h2>
+            <p class="text-xs sm:text-sm text-slate-600">၂၀၂၄၊ ၂၀၂၅၊ ၂၀၂၆ နှင့် နောက်လာမည့် နှစ်အလိုက် မေးခွန်းဟောင်းများကို နှစ်စဉ်အလိုက် စီစဉ်ထားပြီး ခွင့်ပြုချက်ရရှိထားသော နှစ်များကို ကြည့်ရှုနိုင်ပါသည်။</p>
+          </div>
+          <button type="button" id="toggleAddPastPaperFormBtn" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow transition self-start lg:self-auto">
+            + နှစ်အလိုက် မေးခွန်းဟောင်းအသစ်ထည့်ရန်
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 border-t border-slate-100" id="pastPaperYearPills"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">မေးခွန်းလွှာ / အစုံ ရွေးရန်</label>
+            <select id="pastPaperSetSelect" class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-amber-500"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">မေးခွန်းအမျိုးအစား စစ်ထုတ်ရန်</label>
+            <select id="pastPaperTypeSelect" class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <option value="all">အမျိုးအစားအားလုံး (မှား/မှန်၊ ကွက်လပ်၊ ရွေးချယ်၊ ခက်ဆစ်၊ အလင်္ကာ၊ စကားစပ်/ဆွေးနွေးချက်)</option>
+              <option value="tf">၁။ (က) မှား/မှန်</option>
+              <option value="fill">၁။ (ခ) ကွက်လပ်ဖြည့်</option>
+              <option value="mcq">၁။ (ဂ) ရွေးချယ်</option>
+              <option value="vocab">၂။ (က) ခက်ဆစ်အဖွင့်</option>
+              <option value="alinka">၂။ (ခ) အလင်္ကာခွဲခြားရှင်းပြချက်</option>
+              <option value="model">၂။ (ဂ-ဃ) & ၃-၇ စကားစပ် / သင်ခန်းစာ / စာစီကုံး</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="addPastPaperCard" class="hidden bg-white rounded-3xl p-5 sm:p-6 shadow-luxury border border-amber-300 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-slate-900">➕ နှစ်အလိုက် မေးခွန်းဟောင်းအသစ် ထည့်သွင်းခြင်း</h3>
+          <button type="button" id="closeAddPastPaperBtn" class="text-xs font-bold text-slate-500 hover:text-slate-800">✕ ပိတ်မည်</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ခုနှစ် (နှစ်အလိုက် စဉ်မည်)</label>
+            <input type="text" id="ppNewYear" placeholder="ဥပမာ - 2027 သို့မဟုတ် 2026" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">မေးခွန်းလွှာ / စုံ</label>
+            <input type="text" id="ppNewPaper" placeholder="ဥပမာ - မေးခွန်းလွှာ - ၁" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">မေးခွန်းအမျိုးအစား</label>
+            <select id="ppNewType" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 bg-white">
+              <option value="tf">မှား/မှန်</option>
+              <option value="fill">ကွက်လပ်ဖြည့်</option>
+              <option value="mcq">ရွေးချယ်</option>
+              <option value="vocab">ခက်ဆစ်</option>
+              <option value="alinka">အလင်္ကာ</option>
+              <option value="model">စကားစပ် / ဆွေးနွေးချက်</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">မေးခွန်းအမှတ်</label>
+            <input type="text" id="ppNewNum" placeholder="ဥပမာ - (၁၁)" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">မေးခွန်းစာသား</label>
+            <textarea id="ppNewPrompt" rows="2" placeholder="မေးခွန်းကို ရိုက်ထည့်ပါ..." class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">အဖြေ / ရှင်းလင်းချက်</label>
+            <textarea id="ppNewAnswer" rows="2" placeholder="အဖြေမှန်နှင့် ရှင်းလင်းချက်ကို ရိုက်ထည့်ပါ..." class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200"></textarea>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" id="savePastPaperItemBtn" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-amber-300 transition">
+            💾 မေးခွန်းဟောင်း သိမ်းဆည်းမည်
+          </button>
+        </div>
+      </div>
+
+      <div id="pastPaperLockedBox" class="hidden bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-amber-300 text-center space-y-2">
+        <div class="text-2xl">🔐</div>
+        <h3 id="pastPaperLockedTitle" class="text-base sm:text-lg font-extrabold text-slate-900">ဤနှစ် မေးခွန်းဟောင်းအတွက် Admin ခွင့်ပြုချက် လိုအပ်ပါသည်</h3>
+        <p id="pastPaperLockedDesc" class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
+          KPay ငွေလွှဲပြေစာ ပို့ပြီး Admin က ခွင့်ပြုချက်ပေးမှ ဤနှစ် မေးခွန်းဟောင်းနှင့် အဖြေများကို ဖတ်ရှုနိုင်ပါမည်။
+        </p>
+      </div>
+
+      <div id="pastPaperContentArea" class="space-y-4"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: ACCESS, ONE-TIME CODE & KPAY RECEIPT (ဝင်ခွင့် & KPay) -->
+    <!-- ========================================================= -->
+    <section id="tab-access" class="tab-panel hidden space-y-6 anim-up">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-slate-200/80 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-900">Step 1 • အကောင့်ဝင်ရောက်ခြင်း</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">ဖုန်းနံပါတ် သို့မဟုတ် Gmail ဖြင့် ဝင်ရန်</h3>
+            </div>
+            <span id="currentUserStatusPill" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">မဝင်ရသေးပါ</span>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-2">ဝင်ရောက်မည့် နည်းလမ်း ရွေးချယ်ပါ</label>
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-100">
+              <button type="button" id="authMethodPhoneBtn" class="py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5">
+                <span>📱</span> ဖုန်းနံပါတ် (SMS Code)
+              </button>
+              <button type="button" id="authMethodGmailBtn" class="py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5">
+                <span>✉️</span> Gmail (One-Time Code)
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">ကျောင်းသား အမည်</label>
+              <input type="text" id="studentNameInput" placeholder="ဥပမာ - မောင်မောင် / မသီတာ" class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+
+            <div id="phoneInputGroup">
+              <label class="block text-xs font-bold text-slate-700 mb-1">ဖုန်းနံပါတ်</label>
+              <div class="flex gap-2">
+                <input type="tel" id="studentPhoneInput" placeholder="09xxxxxxxxx" class="flex-1 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                <button type="button" id="sendOtpBtn" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-amber-300 whitespace-nowrap transition">
+                  ကုတ်ပို့မည်
+                </button>
+              </div>
+            </div>
+
+            <div id="gmailInputGroup" class="hidden">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Gmail လိပ်စာ</label>
+              <div class="flex gap-2">
+                <input type="email" id="studentGmailInput" placeholder="student@gmail.com" class="flex-1 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                <button type="button" id="sendGmailOtpBtn" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-amber-300 whitespace-nowrap transition">
+                  ကုတ်ပို့မည်
+                </button>
+              </div>
+            </div>
+
+            <div id="dispatchedOtpBox" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-amber-900">📩 တစ်ခါသုံးကုတ် ပေးပို့ပြီးပါပြီ</span>
+                <button type="button" id="fillOtpFromBannerBtn" class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 hover:bg-amber-400 transition">
+                  ကုတ်ထည့်မည်
+                </button>
+              </div>
+              <p id="dispatchedOtpText" class="text-xs text-amber-900 font-medium"></p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">တစ်ခါသုံးကုတ် (One-Time Access Code)</label>
+              <div class="flex gap-2">
+                <input type="text" id="otpCodeInput" placeholder="၆ လုံးကုတ် (ဥပမာ - 482910)" class="flex-1 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold tracking-wider border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                <button type="button" id="verifyOtpLoginBtn" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 shadow whitespace-nowrap transition">
+                  အတည်ပြု ဝင်မည်
+                </button>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">
+                တစ်ခါသုံးကုတ်ရရှိပြီး ဝင်ရောက်နိုင်သော်လည်း မေးခွန်းများ ကြည့်ရှုဖြေဆိုရန် KPay ငွေလွှဲမှု အတည်ပြုပြီး Admin ခွင့်ပြုချက် ရရှိရပါမည်။
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+                <span>✉️</span> ကျောင်းသား မက်ဆေ့ Inbox
+              </h4>
+              <button type="button" id="markInboxReadBtn" class="text-[11px] font-bold text-amber-700 hover:underline">အားလုံး ဖတ်ပြီးအဖြစ်မှတ်မည်</button>
+            </div>
+            <div id="studentInboxList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-slate-200/80 space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">Step 2 • KPay ပြေစာစစ်ဆေးခြင်း</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">KPay Scan & အလိုလျောက် ပြေစာစစ်ဆေးမှု</h3>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="paymentGateSteps">
+            <div id="gateStep1" class="p-2.5 rounded-2xl border text-center bg-slate-50 border-slate-200">
+              <div class="text-[10px] font-extrabold text-slate-400">အဆင့် ၁</div>
+              <div class="text-xs font-extrabold text-slate-800 mt-0.5">ကုတ်ဖြင့်ဝင်ရန်</div>
+            </div>
+            <div id="gateStep2" class="p-2.5 rounded-2xl border text-center bg-slate-50 border-slate-200">
+              <div class="text-[10px] font-extrabold text-slate-400">အဆင့် ၂</div>
+              <div class="text-xs font-extrabold text-slate-800 mt-0.5">ပြေစာပို့ရန်</div>
+            </div>
+            <div id="gateStep3" class="p-2.5 rounded-2xl border text-center bg-slate-50 border-slate-200">
+              <div class="text-[10px] font-extrabold text-slate-400">အဆင့် ၃</div>
+              <div class="text-xs font-extrabold text-slate-800 mt-0.5">ငွေလွှဲရောက်ရှိမှု</div>
+            </div>
+            <div id="gateStep4" class="p-2.5 rounded-2xl border text-center bg-slate-50 border-slate-200">
+              <div class="text-[10px] font-extrabold text-slate-400">အဆင့် ၄</div>
+              <div class="text-xs font-extrabold text-slate-800 mt-0.5">မေးခွန်းဖြေခွင့်</div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-slate-900 text-white p-4 flex flex-col sm:flex-row items-center gap-4 border border-amber-400/25">
+            <div class="w-28 h-28 rounded-2xl bg-white p-1.5 shrink-0 flex items-center justify-center overflow-hidden">
+              <img id="kpayQrDisplayImg" src="" alt="KPay QR" class="w-full h-full object-contain hidden" />
+              <svg id="kpayDefaultQrSvg" viewBox="0 0 120 120" class="w-full h-full text-slate-900">
+                <rect width="120" height="120" fill="#ffffff"/>
+                <rect x="10" y="10" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                <rect x="19" y="19" width="14" height="14" fill="currentColor"/>
+                <rect x="78" y="10" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                <rect x="87" y="19" width="14" height="14" fill="currentColor"/>
+                <rect x="10" y="78" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                <rect x="19" y="87" width="14" height="14" fill="currentColor"/>
+                <rect x="52" y="14" width="8" height="8" fill="currentColor"/>
+                <rect x="52" y="28" width="8" height="14" fill="currentColor"/>
+                <rect x="14" y="52" width="14" height="8" fill="currentColor"/>
+                <rect x="36" y="52" width="24" height="8" fill="currentColor"/>
+                <rect x="68" y="52" width="10" height="16" fill="currentColor"/>
+                <rect x="86" y="52" width="24" height="8" fill="currentColor"/>
+                <rect x="52" y="68" width="12" height="12" fill="currentColor"/>
+                <rect x="74" y="76" width="14" height="8" fill="currentColor"/>
+                <rect x="52" y="90" width="26" height="8" fill="currentColor"/>
+                <rect x="86" y="88" width="24" height="22" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="space-y-1 text-center sm:text-left flex-1">
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300">KBZPay Scan & Transfer</span>
+              <h4 id="kpayReceiverNameDisplay" class="text-sm font-extrabold text-white">Tr.Myanmar • မြန်မာစာသင်တန်း</h4>
+              <p class="text-xs text-amber-300 font-bold">KPay Ph: <span id="kpayReceiverPhoneDisplay">09-790-000-000</span></p>
+              <p class="text-xs text-slate-300">သတ်မှတ်သင်တန်းကြေး: <strong id="kpayExpectedFeeDisplay" class="text-white">5000</strong> MMK</p>
+              <label class="inline-flex items-center gap-1.5 mt-1 cursor-pointer text-[11px] font-bold text-amber-300 hover:underline">
+                <span>🖼️ ကိုယ့် KPay QR ပုံထည့်ရန်</span>
+                <input type="file" id="uploadKpayQrInput" accept="image/*" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">လွှဲပို့သည့် ဖုန်း / Gmail</label>
+                <input type="text" id="receiptSenderInput" placeholder="09xxxxxxxxx သို့မဟုတ် gmail" class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border border-slate-200" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">ငွေပမာဏ (MMK)</label>
+                <input type="number" id="receiptAmountInput" placeholder="5000" class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border border-slate-200" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Transaction / ပြေစာ နံပါတ် (နောက်ဆုံး ၆ လုံး+)</label>
+                <input type="text" id="receiptTxIdInput" placeholder="ဥပမာ - KP2026889911" class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border border-slate-200" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">KPay ပြေစာပုံ တင်ရန်</label>
+                <input type="file" id="receiptImageInput" accept="image/*" class="w-full px-2.5 py-2 rounded-xl text-xs border border-slate-200 bg-slate-50 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500 file:text-slate-950" />
+              </div>
+            </div>
+
+            <div id="receiptPreviewBox" class="hidden rounded-2xl border border-slate-200 p-2.5 bg-slate-50 flex items-center gap-3">
+              <img id="receiptPreviewImg" src="" alt="Receipt Preview" class="w-16 h-16 rounded-xl object-cover border border-slate-200 shrink-0" />
+              <div class="text-xs text-slate-700">
+                <div class="font-bold text-slate-900">ပြေစာပုံ ရွေးချယ်ပြီးပါပြီ</div>
+                <div id="receiptPreviewMeta" class="text-[11px] text-slate-500"></div>
+              </div>
+            </div>
+
+            <button type="button" id="submitReceiptAutoCheckBtn" class="w-full py-3 rounded-2xl text-xs sm:text-sm font-extrabold bg-slate-900 hover:bg-slate-800 text-amber-300 shadow transition">
+              ⚡ ပြေစာပို့ပြီး အလိုလျောက်စစ်ဆေးမည်
+            </button>
+          </div>
+
+          <div id="autoCheckResultBox" class="hidden rounded-2xl border p-4 space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 6: ADMIN DASHBOARD & ADD QUESTION (Admin စီမံခန့်ခွဲမှု) -->
+    <!-- ========================================================= -->
+    <section id="tab-admin" class="tab-panel hidden space-y-6 anim-up">
+      <div id="adminLoginGateCard" class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/80 max-w-xl mx-auto text-center space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center text-2xl font-extrabold shadow">🛡️</div>
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Admin ဝင်ရောက်ရန်</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            မေးခွန်းအသစ်ထည့်ရန်၊ ငွေလွှဲပြေစာ အတည်ပြုရန်၊ မေးခွန်းအမျိုးအစား/ခုနှစ်အလိုက် ခွင့်ပြုချက်ပေးရန်နှင့် အသုံးပြုသူများကို စီမံခန့်ခွဲရန် Admin PIN ဖြင့် ဝင်ပါ။
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2 max-w-sm mx-auto">
+          <input type="password" id="adminPinInput" placeholder="Admin PIN (မူလ: 2026)" class="flex-1 px-4 py-2.5 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500 text-center font-bold" />
+          <button type="button" id="adminUnlockBtn" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-900 hover:bg-slate-800 text-amber-300 transition">
+            ဝင်ရောက်မည်
+          </button>
+        </div>
+        <p class="text-[11px] text-slate-400">မူလ စမ်းသပ် PIN: <strong class="text-slate-600">2026</strong></p>
+      </div>
+
+      <div id="adminConsoleBody" class="hidden space-y-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-200/80">
+            <div class="text-[11px] font-bold text-slate-500">စုစုပေါင်း အသုံးပြုသူ</div>
+            <div id="kpiUsersCount" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-200/80">
+            <div class="text-[11px] font-bold text-slate-500">ငွေလွှဲရောက်ရှိ အတည်ပြုပြီး</div>
+            <div id="kpiPaidCount" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-200/80">
+            <div class="text-[11px] font-bold text-slate-500">စောင့်ဆိုင်းဆဲ ပြေစာများ</div>
+            <div id="kpiPendingReceipts" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-200/80">
+            <div class="text-[11px] font-bold text-slate-500">Shared မေးခွန်းအသစ်များ</div>
+            <div id="kpiSharedQuestions" class="text-2xl font-extrabold text-indigo-900 mt-1">0</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-slate-200/80 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <h3 class="text-base font-extrabold text-slate-900">⚙️ KPay သင်တန်းကြေးနှင့် အကောင့်သတ်မှတ်ချက်</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">လက်ခံအမည်</label>
+                <input type="text" id="cfgKpayName" class="w-full px-3 py-2 rounded-xl text-xs border border-slate-200" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">KPay ဖုန်းနံပါတ်</label>
+                <input type="text" id="cfgKpayPhone" class="w-full px-3 py-2 rounded-xl text-xs border border-slate-200" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">သတ်မှတ်ငွေပမာဏ (MMK)</label>
+                <input type="number" id="cfgExpectedFee" class="w-full px-3 py-2 rounded-xl text-xs border border-slate-200" />
+              </div>
+              <div class="flex items-end">
+                <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 py-2">
+                  <input type="checkbox" id="cfgAutoApproveOnValid" class="rounded text-amber-600 focus:ring-amber-500" />
+                  ပြေစာ ၁၀၀% မှန်လျှင် ငွေလွှဲရောက်ရှိ အလိုလျောက် အတည်ပြုမည်
+                </label>
+              </div>
+            </div>
+            <button type="button" id="saveKpayConfigBtn" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-amber-300 transition">
+              💾 သတ်မှတ်ချက် သိမ်းဆည်းမည်
+            </button>
+          </div>
+
+          <div class="space-y-3 border-t lg:border-t-0 lg:border-l border-slate-100 pt-4 lg:pt-0 lg:pl-6">
+            <h3 class="text-base font-extrabold text-slate-900">🎟️ တစ်ခါသုံးကုတ် (One-Time Access Code) ထုတ်ပေးရန်</h3>
+            <p class="text-xs text-slate-600">ကျောင်းသား ဖုန်းနံပါတ် သို့မဟုတ် Gmail အတွက် တစ်ခါသုံးကုတ် ထုတ်ပေးနိုင်ပါသည်။</p>
+            <div class="flex gap-2">
+              <input type="text" id="genOtpTargetInput" placeholder="09xxxxxxxxx သို့မဟုတ် student@gmail.com" class="flex-1 px-3 py-2 rounded-xl text-xs border border-slate-200" />
+              <button type="button" id="generateOtpBtn" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 whitespace-nowrap transition">
+                + ကုတ်ထုတ်မည်
+              </button>
+            </div>
+            <div id="adminOtpList" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-slate-200/80 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">🧾 KPay ငွေလွှဲပြေစာ စစ်ဆေးခြင်းနှင့် ငွေလွှဲရောက်ရှိ အတည်ပြုချက်</h3>
+            <span class="text-xs font-bold text-slate-500">အမှန်တကယ် ငွေလွှဲရောက်ရှိကြောင်း အတည်ပြုပြီး ခွင့်ပြုနိုင်သည်</span>
+          </div>
+          <div id="adminReceiptsContainer" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-slate-200/80 space-y-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">👥 အသုံးပြုသူများ စောင့်ကြည့်ခြင်းနှင့် မေးခွန်းအလိုက် / နှစ်အလိုက် ခွင့်ပြုချက်ပေးခြင်း</h3>
+            <p class="text-xs sm:text-sm text-slate-600">
+              စာရင်းမရှိသူ/ခွင့်ပြုချက်မရှိသူများကို <strong>ထုတ်ပယ်မည်</strong> ခလုတ်ဖြင့် ပိတ်နိုင်သလို၊ ခွင့်ပြုထားသူများအတွက် <strong>မှား/မှန်</strong>၊ <strong>ကွက်လပ်ဖြည့်</strong>၊ <strong>ရွေးချယ်</strong>၊ <strong>ခက်ဆစ်</strong>၊ <strong>အလင်္ကာ</strong> နှင့် <strong>၂၀၂၄ / ၂၀၂၅ / ၂၀၂၆ / နောက်လာမဲ့ မေးခွန်းဟောင်း</strong> ခွင့်ပြုချက်များကို တစ်ခုချင်းစီ ဖွင့်/ပိတ် ပေးနိုင်ပါသည်။
+            </p>
+          </div>
+          <div id="adminUsersContainer" class="space-y-4"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-slate-200/80 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">➕ မေးခွန်းအသစ်ထည့်ရန် (Grade & မေးခွန်းအမျိုးအစားအလိုက်)</h3>
+              <p class="text-xs text-slate-600">Grade-10, Grade-11, Grade-12 အတွက် မှား/မှန်၊ ကွက်လပ်ဖြည့်၊ ရွေးချယ်၊ ခက်ဆစ်၊ အလင်္ကာ မေးခွန်းများ တိုက်ရိုက်ထည့်သွင်းနိုင်ပါသည်။</p>
+            </div>
+          </div>
+
+          <form id="addQuestionForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Grade ရွေးချယ်ရန်</label>
+                <select id="qFormGrade" class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 bg-slate-50">
+                  <option value="Grade-10">Grade-10</option>
+                  <option value="Grade-11">Grade-11</option>
+                  <option value="Grade-12" selected>Grade-12</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">မေးခွန်းအမျိုးအစား (၅ မျိုး)</label>
+                <select id="qFormType" class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 bg-slate-50">
+                  <option value="tf">မှား/မှန် (True/False)</option>
+                  <option value="fill">ကွက်လပ်ဖြည့် (Fill in the blank)</option>
+                  <option value="mcq" selected>ရွေးချယ် (Multiple Choice)</option>
+                  <option value="vocab">ခက်ဆစ် (Vocabulary)</option>
+                  <option value="alinka">အလင်္ကာ (Alinka)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">မေးခွန်း</label>
+              <textarea id="qFormPrompt" rows="2" required placeholder="မေးခွန်းစာသားကို ရိုက်ထည့်ပါ..." class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+            </div>
+
+            <div id="qTypeDynamicFields"></div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">ရှင်းလင်းချက် / မှတ်စု</label>
+              <textarea id="qFormExplanation" rows="2" placeholder="အဖြေမှန် ရှင်းလင်းချက်ကို ရေးပါ..." class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit" class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 shadow transition">
+                ✓ မေးခွန်းအသစ် သိမ်းဆည်းမည်
+              </button>
+            </div>
+          </form>
+
+          <div class="pt-5 border-t border-slate-100 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <h4 class="text-sm font-extrabold text-slate-900">ထည့်သွင်းထားသော Shared မေးခွန်းများ</h4>
+              <div class="flex gap-2">
+                <select id="manageFilterGrade" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50">
+                  <option value="all">Grade အားလုံး</option>
+                  <option value="Grade-10">Grade-10</option>
+                  <option value="Grade-11">Grade-11</option>
+                  <option value="Grade-12">Grade-12</option>
+                </select>
+                <select id="manageFilterType" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50">
+                  <option value="all">အမျိုးအစားအားလုံး</option>
+                  <option value="tf">မှား/မှန်</option>
+                  <option value="fill">ကွက်လပ်ဖြည့်</option>
+                  <option value="mcq">ရွေးချယ်</option>
+                  <option value="vocab">ခက်ဆစ်</option>
+                  <option value="alinka">အလင်္ကာ</option>
+                </select>
+              </div>
+            </div>
+            <div id="sharedQuestionsManageList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Floating Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-3 left-3 right-3 z-40 rounded-2xl bg-slate-950/95 backdrop-blur-md border border-amber-400/25 shadow-luxury px-1.5 py-1.5 flex items-center justify-around text-white">
+    <button type="button" data-tab="quiz" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold">
+      <span class="text-base">📝</span>
+      <span>လေ့ကျင့်ခန်း</span>
+    </button>
+    <button type="button" data-tab="flashcards" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold">
+      <span class="text-base">🃏</span>
+      <span>ခက်ဆစ်</span>
+    </button>
+    <button type="button" data-tab="alinka" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold">
+      <span class="text-base">✨</span>
+      <span>အလင်္ကာ</span>
+    </button>
+    <button type="button" data-tab="pastpapers" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold">
+      <span class="text-base">📚</span>
+      <span>ဟောင်း</span>
+    </button>
+    <button type="button" data-tab="access" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold">
+      <span class="text-base">💳</span>
+      <span>KPay</span>
+    </button>
+    <button type="button" data-tab="admin" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold">
+      <span class="text-base">🛡️</span>
+      <span>Admin</span>
+    </button>
+  </nav>
+
+  <!-- Phone Install Help Modal -->
+  <div id="installHelpModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-luxury space-y-4 anim-up">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-900">📱 ဖုန်းထဲမှာ App လို သုံးနည်း</h3>
+        <button type="button" id="closeInstallHelpBtn" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <ol class="text-xs sm:text-sm text-slate-700 space-y-2.5 list-decimal list-inside">
+        <li>ဖိုင် (သို့မဟုတ် Link) ကို <strong>Chrome</strong> Browser ဖြင့် ဖွင့်ပါ။</li>
+        <li><strong>myanmar_study_app.html</strong> နှင့် <strong>1047.jpg</strong> ကို Folder တစ်ခုတည်းတွင် ထားပါ (သို့မဟုတ် Hosting Link မှ ဖွင့်ပါ)။</li>
+        <li>Chrome ၏ Menu (<strong>⋮</strong>) ကို နှိပ်ပြီး <strong>“Add to Home screen”</strong> သို့မဟုတ် <strong>“Install app”</strong> ကို ရွေးပါ။</li>
+        <li>ဖုန်း Home Screen ပေါ်ရှိ <strong>Tr.Myanmar</strong> Icon မှ ချက်ချင်း ဖွင့်သုံးနိုင်ပါသည်။</li>
+      </ol>
+      <button type="button" id="okInstallHelpBtn" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 text-amber-300">နားလည်ပါပြီ</button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION DATA, FIREBASE FIRESTORE SYNC & LOGIC          -->
+  <!-- ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCHGtodKq7OyBOX_KNGXnxVi1NtjsF1RL0",
+      authDomain: "trmyanmar.firebaseapp.com",
+      projectId: "trmyanmar",
+      storageBucket: "trmyanmar.firebasestorage.app",
+      messagingSenderId: "866763761523",
+      appId: "1:866763761523:web:0b9c9d08c3646d32654706"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const sharedDocRef = doc(db, "trmyanmar_state", "shared_v1");
+
+    const STORAGE_KEY = 'tr_myanmar_app_v1';
+    const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('tr_myanmar_sync_channel') : null;
+
+    const MODULES = [
+      { key: 'tf', label: 'မှား/မှန်' },
+      { key: 'fill', label: 'ကွက်လပ်ဖြည့်' },
+      { key: 'mcq', label: 'ရွေးချယ်' },
+      { key: 'vocab', label: 'ခက်ဆစ်' },
+      { key: 'alinka', label: 'အလင်္ကာ' }
+    ];
+
+    const DEFAULT_YEARS = ['2024', '2025', '2026', 'upcoming'];
+    function yearLabel(yr) {
+      if (yr === 'upcoming') return 'နောက်လာမဲ့ မေးခွန်းဟောင်း';
+      return yr + ' ခုနှစ် မေးခွန်းဟောင်း';
+    }
+
+    const DEFAULT_QUIZ_BANK = [
+      { id: 'q-g12-tf-1', grade: 'Grade-12', type: 'tf', prompt: 'အမျိုးသားများ၏ နိမ့်မြင့်သံသည် အမျိုးသမီးများနှင့် ကလေးများထက် ယေဘုယျအားဖြင့် ပိုမိုနိမ့်ကျပြီး ပိုမိုလေးနက်သည်။', answer: 'မှန်', explanation: 'အမျိုးသားများတွင် အသံကြိုး ပိုမိုရှည်လျားသဖြင့် နိမ့်မြင့်သံ ပိုမိုနိမ့်ကျပြီး လေးနက်သည်။' },
+      { id: 'q-g12-fill-1', grade: 'Grade-12', type: 'fill', prompt: 'စကားပြောနှုန်းကို ---------- အတွင်း ပြောသော စကားလုံးအရေအတွက်ဖြင့် တိုင်းတာရသည်။', answer: 'တစ်မိနစ်', explanation: 'စကားပြောနှုန်းကို တစ်မိနစ်အတွင်း ပြောဆိုသော စကားလုံးအရေအတွက်ဖြင့် တိုင်းတာသည်။' },
+      { id: 'q-g12-mcq-1', grade: 'Grade-12', type: 'mcq', prompt: 'ရေးဟန်၏ သွင်ပြင် ၃ ရပ်တွင် အရေးအပါဆုံး သွင်ပြင်မှာ မည်သည်နည်း။', options: ['ခေတ်၏ သွင်ပြင်', 'စာရေးသူ၏ ပင်ကိုစရိုက်သွင်ပြင်', 'စာရေးသူ၏ စေတနာသွင်ပြင်', 'ဒေသ၏ သွင်ပြင်'], answer: 'စာရေးသူ၏ ပင်ကိုစရိုက်သွင်ပြင်', explanation: 'စာရေးသူတိုင်းတွင် အခြားမည်သူနှင့်မျှ ထပ်တူထပ်မျှမတူသော ပင်ကိုစရိုက်သွင်ပြင်သည် အရေးအပါဆုံး ဖြစ်သည်။' },
+      { id: 'q-g12-vocab-1', grade: 'Grade-12', type: 'vocab', prompt: '“တပ်ရာမဲ့” ဟူသော ဝေါဟာရ၏ အဓိပ္ပာယ်ကို ရွေးပါ။', options: ['တပ်မက်စွဲလမ်းမှု ကင်းစွာ', 'အလွန်မြင့်မားစွာ', 'အချိန်ကိုက်စွာ', 'ပြည့်စုံကြွယ်ဝစွာ'], answer: 'တပ်မက်စွဲလမ်းမှု ကင်းစွာ', explanation: 'တပ်ရာမဲ့ ဆိုသည်မှာ တပ်မက်ခြင်း၊ စွဲလမ်းငြိတွယ်ခြင်း ကင်းစွာ ဖြစ်သည်။' },
+      { id: 'q-g12-alinka-1', grade: 'Grade-12', type: 'alinka', prompt: '“ခေတ်တည်းဟူသော စက်ကွင်း” သည် မည်သည့် အလင်္ကာမျိုး ဖြစ်သနည်း။', options: ['ရူပကအလင်္ကာ', 'မြည်သံစွဲအလင်္ကာ', 'အတိသယဝုတ္တိအလင်္ကာ', 'ဝင်္ကဝုတ္တိအလင်္ကာ'], answer: 'ရူပကအလင်္ကာ', explanation: '“ခေတ်”(အနှိုင်းခံ) နှင့် “စက်ကွင်း”(အနှိုင်း) တို့ကို ထပ်တူပြု ရေးဖွဲ့ထားသဖြင့် ရူပကအလင်္ကာ မြောက်သည်။' },
+      { id: 'q-g11-tf-1', grade: 'Grade-11', type: 'tf', prompt: 'မြန်မာစာအရေးအသားတွင် ဝါကျတစ်ခု၏ ဆိုလိုရင်း ရှင်းလင်းမှုသည် အခြေခံလိုအပ်ချက် ဖြစ်သည်။', answer: 'မှန်', explanation: 'စာဖတ်သူ အဓိပ္ပာယ်ရှင်းလင်းစွာ နားလည်နိုင်ရန် ရှင်းလင်းမှုရှိရန် လိုအပ်သည်။' },
+      { id: 'q-g11-fill-1', grade: 'Grade-11', type: 'fill', prompt: 'အကြောင်းအကျိုး ဆက်စပ်ပြသည့် စီစဉ်ပုံကို ---------- စဉ်ဟု ခေါ်သည်။', answer: 'ယုတ္တိ', explanation: 'အကြောင်းမှ အကျိုးသို့ ယုတ္တိရှိရှိ ဆက်စပ်စီစဉ်ခြင်းကို ယုတ္တိစဉ်ဟု ခေါ်သည်။' },
+      { id: 'q-g11-mcq-1', grade: 'Grade-11', type: 'mcq', prompt: 'ကဗျာဖွဲ့ဆိုရာတွင် အသံကို တုပ၍ ရေးဖွဲ့သော အလင်္ကာမှာ မည်သည်နည်း။', options: ['မြည်သံစွဲအလင်္ကာ', 'ဥပမာအလင်္ကာ', 'ဝင်္ကဝုတ္တိအလင်္ကာ', 'ရူပကအလင်္ကာ'], answer: 'မြည်သံစွဲအလင်္ကာ', explanation: 'သဘာဝ သို့မဟုတ် သက်ရှိတို့၏ မြည်သံကို ထည့်သွင်းဖွဲ့ဆိုခြင်းသည် မြည်သံစွဲအလင်္ကာ ဖြစ်သည်။' },
+      { id: 'q-g10-tf-1', grade: 'Grade-10', type: 'tf', prompt: 'မြန်မာစာလုံးပေါင်းသတ်ပုံ မှန်ကန်ခြင်းသည် စာပေအရည်အသွေးကို ထိန်းသိမ်းစေသည်။', answer: 'မှန်', explanation: 'သတ်ပုံသတ်ညွှန်း မှန်ကန်မှသာ အဓိပ္ပာယ်လွဲမှားမှု ကင်းဝေးစေသည်။' },
+      { id: 'q-g10-fill-1', grade: 'Grade-10', type: 'fill', prompt: 'ဆိုလိုချက်ကို စာလုံးရေအနည်းဆုံးနှင့် ပြည့်စုံစွာ ဖော်ပြခြင်းကို ---------- မှုဟု ခေါ်သည်။', answer: 'ကျစ်လျစ်', explanation: 'စကားလုံး ပိုလျှံမှုမရှိဘဲ လိုရင်းရောက်အောင် ဖော်ပြခြင်းမှာ ကျစ်လျစ်မှု ဖြစ်သည်။' },
+      { id: 'q-g10-mcq-1', grade: 'Grade-10', type: 'mcq', prompt: 'အနှိုင်းခံနှင့် အနှိုင်းတို့ကို ထပ်တူပြု ဖွဲ့ဆိုသော အလင်္ကာမှာ မည်သည်နည်း။', options: ['ရူပကအလင်္ကာ', 'မြည်သံစွဲအလင်္ကာ', 'အတိသယဝုတ္တိအလင်္ကာ', 'သဒ္ဒါလင်္ကာ'], answer: 'ရူပကအလင်္ကာ', explanation: 'အနှိုင်းခံနှင့် အနှိုင်းကို ထပ်တူပြု ရေးဖွဲ့ထားလျှင် ရူပကအလင်္ကာ ဖြစ်သည်။' }
+    ];
+
+    const DEFAULT_FLASHCARDS = [
+      { id: 'fc-1', grade: 'Grade-12', term: 'တပ်ရာမဲ့', pos: 'ဝေါဟာရ', meaning: 'တပ်မက်ခြင်း၊ စွဲလမ်းငြိတွယ်ခြင်း ကင်းစွာ ဖြစ်နေခြင်း။', example: 'လောကီအာရုံတို့၌ တပ်ရာမဲ့စွာ ကျင့်ကြံနေထိုင်သည်။' },
+      { id: 'fc-2', grade: 'Grade-12', term: 'မဟာဒါန်', pos: 'ဝေါဟာရ', meaning: 'ကြီးကျယ်မြင့်မြတ်သော အလှူဒါန။', example: 'တိုင်းပြည်နှင့် ပြည်သူအကျိုးပြု မဟာဒါန်ကြီးကို ပြုလုပ်ခဲ့သည်။' },
+      { id: 'fc-3', grade: 'Grade-12', term: 'ပါရဂူ', pos: 'ဝေါဟာရ', meaning: 'ပညာရပ်တစ်ခုခုတွင် အထူးကျွမ်းကျင် တတ်မြောက်သူ။', example: 'ထိုပညာရပ်၌ ပါရဂူမြောက်အောင် လေ့လာခဲ့သည်။' },
+      { id: 'fc-4', grade: 'Grade-12', term: 'ကုံလုံ', pos: 'ဝေါဟာရ', meaning: 'ပြည့်စုံကြွယ်ဝသည်။', example: 'စာရေးရန် အကြောင်းမျိုးစုံကို ကုံလုံကြွယ်ဝအောင် စုဆောင်းရမည်။' },
+      { id: 'fc-5', grade: 'Grade-11', term: 'ကရဝိက်', pos: 'ဝေါဟာရ', meaning: 'အသံအလွန်သာယာသော ကျမ်းဂန်လာငှက်တစ်မျိုး။', example: 'ကရဝိက်ငှက်၏ ကျူးရင့်သံကဲ့သို့ သာယာနာပျော်ဖွယ် ရှိသည်။' },
+      { id: 'fc-6', grade: 'Grade-10', term: 'စာဂ', pos: 'ဝေါဟာရ', meaning: 'စွန့်ကြဲပေးကမ်းခြင်း၊ စွန့်လွှတ်ခြင်း။', example: 'စာဂစိတ်ဓာတ် ထွန်းကားခြင်းသည် လူ့အဖွဲ့အစည်းကို ငြိမ်းချမ်းစေသည်။' }
+    ];
+
+    const DEFAULT_ALINKA_ITEMS = [
+      { type: 'မြည်သံစွဲအလင်္ကာ', section: 'စကားပြေ', title: 'တကြုတ်ကြုတ်', desc: 'ဝမ်းဗိုက်ထဲမှ ဆာလောင်မွတ်သိပ်မှုကြောင့် မြည်နေသည့် "ကြုတ်ကြုတ်" မြည်သံကို ထည့်သွင်းရေးဖွဲ့ထားသဖြင့် မြည်သံစွဲအလင်္ကာ မြောက်ပါသည်။' },
+      { type: 'မြည်သံစွဲအလင်္ကာ', section: 'စကားပြေ', title: 'တရှဲရှဲ', desc: 'မီးဖိုထဲတွင် ကြော်ချက်ရာမှ ထွက်ပေါ်လာသည့် "ရှဲရှဲ" မြည်သံကို ထည့်သွင်းကာ ရေးဖွဲ့ထားသဖြင့် မြည်သံစွဲအလင်္ကာ မြောက်ပါသည်။' },
+      { type: 'မြည်သံစွဲအလင်္ကာ', section: 'ကဗျာ', title: 'ဖောင်ဖောင်', desc: 'ပိုးထိုးနေသည့် ထုပ်သားတန်းကျိုးကျရာမှ ထွက်ပေါ်သည့် "ဖောင်ဖောင်" မြည်သံကို ထည့်သွင်းကာ ရေးဖွဲ့ထားသဖြင့် မြည်သံစွဲအလင်္ကာ မြောက်ပါသည်။' },
+      { type: 'မြည်သံစွဲအလင်္ကာ', section: 'ရေသည်ပြဇာတ်', title: 'ဂလုံဆန်အောင်', desc: 'ရေသည်မိန်းမသည် ကြမ်းတမ်းသောထမင်းကို ပီလောဟင်းချိုဖြင့် အတင်းမျိုချစားသောက်ရာမှ ထွက်ပေါ်လာသည့် "ဂလုံ" မြည်သံကို ထည့်သွင်းရေးဖွဲ့ထားသဖြင့် မြည်သံစွဲအလင်္ကာ မြောက်ပါသည်။' },
+      { type: 'မြည်သံစွဲအလင်္ကာ', section: 'ရေသည်ပြဇာတ်', title: 'ကျိုက်ကျိုက်ဆူ', desc: 'ရေသည်ယောက်ျား ပြေးလွှားရမည့် သဲမြေ၏ ပူပြင်းမှုကြောင့် ဆူပွက်ရာမှ ဖြစ်ပေါ်လာသည့် "ကျိုက်ကျိုက်" မြည်သံကို ထည့်သွင်းကာ ရေးဖွဲ့ထားသဖြင့် မြည်သံစွဲအလင်္ကာ မြောက်ပါသည်။' },
+      { type: 'အတိသယဝုတ္တိအလင်္ကာ', section: 'ကဗျာ', title: 'ပြိုက်ကျသွယ်ဖြည်း နှင်းထက်သည်း၍', desc: 'မျှော်ရသူမယ့်မှာ အလွမ်းမျက်ရည်များ အလွန်ပင်ယိုစီးကျနေသည်ဟု သာမန်မျှမရေးဖွဲ့ဘဲ "ပြိုက်ကျသွယ်ဖြည်း နှင်းထက်သည်း၍" ဟု အလွန်အကြူးတင်စားကာ ရေးဖွဲ့ထားသဖြင့် အတိသယဝုတ္တိအလင်္ကာ မြောက်ပါသည်။' },
+      { type: 'အတိသယဝုတ္တိအလင်္ကာ', section: 'ရေသည်ပြဇာတ်', title: 'ပြာတောင်ကြီးပေါက်', desc: 'ရေသည်ယောက်ျား အလွန်ဆင်းရဲမွဲတေသည်ဟု သာမန်မျှမရေးဖွဲ့ဘဲ "ပြာတောင်ကြီးပေါက်" ဟု အလွန်အကြူးတင်စားကာ ရေးဖွဲ့ထားသဖြင့် အတိသယဝုတ္တိအလင်္ကာ မြောက်ပါသည်။' },
+      { type: 'အတိသယဝုတ္တိအလင်္ကာ', section: 'ရေသည်ပြဇာတ်', title: 'လည်ချောင်းကို မြေလှန်', desc: 'ရေသည်မိန်းမသည် ကြမ်းတမ်းသောထမင်းနှင့် ဟင်းကို ခက်ခဲစွာမျိုချစားသောက်ရသည်ဟု သာမန်မျှမရေးဖွဲ့ဘဲ "လည်ချောင်းကို မြေလှန်" ဟု အလွန်အကြူးတင်စားကာ ရေးဖွဲ့ထားသဖြင့် အတိသယဝုတ္တိအလင်္ကာ မြောက်ပါသည်။' },
+      { type: 'အတိသယဝုတ္တိအလင်္ကာ', section: 'ရေသည်ပြဇာတ်', title: 'ယောင်ထန်းစေ့မှုတ်', desc: 'ရေသည်ယောက်ျား၏ ဆံယောင်(သျှောင်)ထုံး အရွယ်အစားသေးငယ်ပုံကို သာမန်မျှမရေးဖွဲ့ဘဲ "ယောင်ထန်းစေ့မှုတ်" ဟု အလွန်အကြူးတင်စားကာ ရေးဖွဲ့ထားသဖြင့် အတိသယဝုတ္တိအလင်္ကာ မြောက်ပါသည်။' },
+      { type: 'အတိသယဝုတ္တိအလင်္ကာ', section: 'ရေသည်ပြဇာတ်', title: 'ဆံထုံးတော်ကြီး တမာသီး', desc: 'ရေသည်မိန်းမ၏ ဆံထုံးအရွယ်အစား သေးငယ်ပုံကို သာမန်မျှမရေးဖွဲ့ဘဲ "ဆံထုံးတော်ကြီး တမာသီး" ဟု အလွန်အကြူးတင်စားကာ ရေးဖွဲ့ထားသဖြင့် အတိသယဝုတ္တိအလင်္ကာ မြောက်ပါသည်။' },
+      { type: 'အတိသယဝုတ္တိအလင်္ကာ', section: 'ရေသည်ပြဇာတ်', title: 'မြူဆံလောက်သေး / ဖြုတ်မျက်လုံးလောက်', desc: 'ရေသည်ယောက်ျားပိုင်ဆိုင်သည့် ငွေလေးရွေးပမာဏ နည်းပါးသေးငယ်ပုံကို သာမန်မျှမရေးဖွဲ့ဘဲ "မြူဆံလောက်သေး" / "ဖြုတ်မျက်လုံးလောက်" ဟု အလွန်အကြူးတင်စားကာ ရေးဖွဲ့ထားသဖြင့် အတိသယဝုတ္တိအလင်္ကာ မြောက်ပါသည်။' },
+      { type: 'ရူပကအလင်္ကာ', section: 'စကားပြေ', title: 'ခေတ်တည်းဟူသော စက်ကွင်း', desc: '"လူတို့ကျင်လည်နေရသည့် ခေတ်"(အနှိုင်းခံ)နှင့် "လည်ပတ်နေသည့် စက်ကွင်း"(အနှိုင်း) တို့ကို ဂုဏ်ရည်ချင်းတူစွာ ထပ်တူပြုရေးဖွဲ့ထားသဖြင့် ရူပကအလင်္ကာ မြောက်ပါသည်။' },
+      { type: 'ရူပကအလင်္ကာ', section: 'စကားပြေ', title: 'ဝေဒနာတည်းဟူသော အစုန်ရေကြော', desc: '"ဝေဒနာ"(အနှိုင်းခံ)နှင့် "အစုန်ရေကြော"(အနှိုင်း) တို့ကို ရုန်းကန်လွတ်မြောက်နိုင်စွမ်းမရှိဘဲ လိုက်ပါစီးမျောရသည့် ဂုဏ်ရည်ချင်းတူစွာ ထပ်တူပြုရေးဖွဲ့ထားသဖြင့် ရူပကအလင်္ကာ မြောက်ပါသည်။' },
+      { type: 'ရူပကအလင်္ကာ', section: 'စကားပြေ', title: 'မရဏပင်လယ်ကြီး / အချစ်မီး', desc: 'မရဏသေခြင်းကို ပင်လယ်ကြီးနှင့်လည်းကောင်း၊ အချစ်ကို ပူလောင်မြိုက်စေသော မီးနှင့်လည်းကောင်း အနှိုင်းခံနှင့် အနှိုင်းတို့ကို ထပ်တူပြု ရေးဖွဲ့ထားသဖြင့် ရူပကအလင်္ကာ မြောက်ပါသည်။' },
+      { type: 'ရူပကအလင်္ကာ', section: 'ကဗျာ', title: 'မိုးပန်း / ချစ်ဝန်', desc: 'မိုးကို ပန်းနှင့်လည်းကောင်း၊ အချစ်ကို ဝန်ထုပ်ဝန်ပိုးနှင့်လည်းကောင်း ထပ်တူပြု ရေးဖွဲ့ထားသဖြင့် ရူပကအလင်္ကာ မြောက်ပါသည်။' },
+      { type: 'ရူပကအလင်္ကာ', section: 'ရေသည်ပြဇာတ်', title: 'ရတနာချဉ်ပေါင် / မဂ်ငြမ်း / မာန်စွယ် / တဏှာချုံ', desc: 'အနှိုင်းခံနှင့် အနှိုင်းတို့ကို ဂုဏ်ရည်ချင်းတူစွာ ထပ်တူပြု ရေးဖွဲ့ထားသဖြင့် ရူပကအလင်္ကာ မြောက်ပါသည်။' },
+      { type: 'ဥပမာအလင်္ကာ', section: 'စကားပြေ', title: 'မိမိအသက်နှင့်တူ / မျက်စိမျက်ဆန်နှင့်တူ / လျှပ်ပြက်သလို', desc: 'အနှိုင်းခံကို အနှိုင်းနှင့် တင်စားခိုင်းနှိုင်းကာ ရေးဖွဲ့ထားသဖြင့် ဥပမာအလင်္ကာ မြောက်ပါသည်။' },
+      { type: 'ဥပမာအလင်္ကာ', section: 'ကဗျာ', title: 'ကြာညွတ်ဖယောင်း ၊ နေရှိန်ပြောင်းသို့ / ငှက်သွင်ပျံကြွမတတ်သော', desc: 'အနှိုင်းခံကို အနှိုင်းနှင့် ခိုင်းနှိုင်းဖွဲ့ဆိုထားသဖြင့် ဥပမာအလင်္ကာ မြောက်ပါသည်။' },
+      { type: 'ဥပမာအလင်္ကာ', section: 'ရေသည်ပြဇာတ်', title: 'ရွှေချသလို / ထီးလိုအုပ် / မီးနှင့်အတူ / ဘုရားကိုသတ်သကဲ့သို့', desc: 'အနှိုင်းခံကို အနှိုင်းနှင့် တင်စားခိုင်းနှိုင်းကာ ရေးဖွဲ့ထားသဖြင့် ဥပမာအလင်္ကာ မြောက်ပါသည်။' },
+      { type: 'ဝင်္ကဝုတ္တိအလင်္ကာ', section: 'စကားပြေ', title: 'ဦးမပြူ / မျက်စိနှစ်ဖက်လုံးချို့ / မိုးခါးရေသောက် / ဆန်ကုန်မြေလေး', desc: 'တိုက်ရိုက်မရေးဘဲ သွယ်ဝိုက်ကာ ရေးဖွဲ့ထားသဖြင့် ဝင်္ကဝုတ္တိအလင်္ကာ မြောက်ပါသည်။' },
+      { type: 'ဝင်္ကဝုတ္တိအလင်္ကာ', section: 'ရေသည်ပြဇာတ်', title: 'ဖွတ်မင်းနောင် / ကံမျက်စိလည် / အနဂ္ဃရတနာ / ကြင်သည်းအူ', desc: 'တိုက်ရိုက်မရေးဘဲ သွယ်ဝိုက်ကာ ရေးဖွဲ့ထားသဖြင့် ဝင်္ကဝုတ္တိအလင်္ကာ မြောက်ပါသည်။' }
+    ];
+
+    const DEFAULT_PAST_PAPERS = {
+      '2024': {
+        'မေးခွန်းလွှာ - ၁': [
+          { type: 'tf', num: '၁။ (က)(၁)', q: 'အမျိုးသားများ၏ နိမ့်မြင့်သံသည် အမျိုးသမီးများ၊ ကလေးများထက် ယေဘုယျအားဖြင့် ပိုမိုမြင့်မားပြီး ပိုမို၍ လေးနက်သည်။', a: '(မှား) — ယေဘုယျအားဖြင့် ပိုမိုနိမ့်ကျပြီး ပိုမို၍ လေးနက်သည်' },
+          { type: 'tf', num: '၁။ (က)(၅)', q: 'မောင်ခင်မင်(ဓနုဖြူ) ပထမဆုံးပြုစုရေးသားခဲ့သောစာအုပ်မှာ မြန်မာစကားမြန်မာစာရုပ်ပုံလွှာ ဖြစ်သည်။', a: '(မှန်)' },
+          { type: 'fill', num: '၁။ (ခ)(၁)', q: 'အသံကြိုးတုန်ခါမှု၏ကြိမ်နှုန်းသည် အသံကြိုး၏အလျား၊ ---------- နှင့် အသံကြိုး၏တင်းအားတို့ အပေါ်တွင် မူတည်ပါသည်။', a: 'အထူအပါး' },
+          { type: 'fill', num: '၁။ (ခ)(၇)', q: 'သစ္စာနှင့် ပညာစကားပြေကို ---------- မှ ကောက်နုတ်ထားသည်။', a: 'ပါရာယနဝတ္ထု' },
+          { type: 'mcq', num: '၁။ (ဂ)(၂)', q: 'အတ္ထဗေဒပညာရှင်လိချ်သည် ပြောသူနာသူတို့ အပြန်အလှန်ပြောဆိုရာတွင် ကျင့်သုံးရန် ယဉ်ကျေးချေငံမှု လမ်းညွှန် ---------- ကို ဖော်ထုတ်ပြသည်။ (က) လေးရပ် (ခ) ငါးရပ် (ဂ) ခြောက်ရပ်', a: '(ဂ) ခြောက်ရပ်' },
+          { type: 'vocab', num: '၂။ (က)(၁-၃)', q: 'တထစ်ချ / စေ့စုံ / အခန့်သင့်', a: 'တထစ်ချ = ပြတ်ပြတ်သားသား၊ သေချာစွာ • စေ့စုံ = အစုံအလင် ရှိသည် • အခန့်သင့် = အချိန်ကိုက် အဆင်ပြေစွာ' },
+          { type: 'alinka', num: '၂။ (ခ)(၁-၅)', q: 'တကြုတ်ကြုတ် / မြူဆံလောက်သေး / ဆလံမြှောက် / ရက်ကန်းရက်သလို / မဂ်ငြမ်း', a: 'တကြုတ်ကြုတ် = မြည်သံစွဲအလင်္ကာ • မြူဆံလောက်သေး / ရက်ကန်းရက်သလို = ဥပမာအလင်္ကာ • မဂ်ငြမ်း = ရူပကအလင်္ကာ' },
+          { type: 'model', num: '၃-၇', q: 'ဩဝါဒထူးပျို့ လူမှုဆက်ဆံရေးလမ်းညွှန်၊ ခေတ်စကားပြေ ကောင်း/ဆိုးခေတ်ဆန်ခြင်း၊ ရေသည်ပြဇာတ် သရုပ်ဖော်အဖွဲ့နှင့် စာစီကုံး/ဆွေးနွေးချက်', a: 'သတ်မှတ်သင်ခန်းစာအချက်အလက်များနှင့်အညီ ယုတ္တိရှိရှိ ရှင်းလင်းဆွေးနွေးဖြေဆိုရန်။' }
+        ],
+        'မေးခွန်းလွှာ - ၂': [
+          { type: 'tf', num: '၁။ (က)(၃)', q: 'စကားပြောနှုန်းကို တိုင်းတာရာတွင် တစ်စက္ကန့်အတွင်းပြောသောစကားလုံးအရေအတွက်ဖြင့် တိုင်းတာရပါသည်။', a: '(မှား) — တစ်မိနစ်အတွင်း ပြောသော စကားလုံးအရေအတွက်ဖြင့် တိုင်းတာရသည်' },
+          { type: 'fill', num: '၁။ (ခ)(၅)', q: 'ရှင်မဟာသီလဝံသ၏ ငယ်မည်မှာ ---------- ဖြစ်သည်။', a: 'မောင်ညို' },
+          { type: 'mcq', num: '၁။ (ဂ)(၅)', q: 'သစ္စာနှင့်ပညာ စကားပြေသည် ---------- ခေတ်တွင်ရေးသားခဲ့သော စကားပြေဖြစ်သည်။ (က) ပုဂံ (ခ) အင်းဝ (ဂ) ကုန်းဘောင်', a: '(ခ) အင်းဝ' },
+          { type: 'vocab', num: '၂။ (က)(၁-၃)', q: 'မဟာဒါန် / သင်တိုင်း / ပါရဂူ', a: 'မဟာဒါန် = ကြီးကျယ်သော အလှူဒါန • သင်တိုင်း = ရဟန်းသင်္ကန်းတစ်မျိုး • ပါရဂူ = ပညာရပ်တစ်ခုခုတွင် အထူးကျွမ်းကျင်သူ' },
+          { type: 'alinka', num: '၂။ (ခ)(၁-၅)', q: 'ခြောက်ပြစ်ကင်း / အင်ဂျင်နီယာငှက် / လရောင်ဆမ်း / ငှက်သွင်ပျံကြွ / ဂလုံဆန်', a: 'ငှက်သွင်ပျံကြွ = ဥပမာအလင်္ကာ • အင်ဂျင်နီယာငှက် / လရောင်ဆမ်း = ရူပက/တင်စားချက် • ဂလုံဆန် = မြည်သံစွဲ/သရုပ်ဖော်' }
+        ]
+      },
+      '2025': {
+        'မေးခွန်းလွှာ - ၁': [
+          { type: 'tf', num: '၁။ (က)(၃)', q: 'အနှေးနှုန်းဆိုသည်မှာ တစ်မိနစ်အတွင်း စာလုံးရေ ၁၁၀ အောက် နိမ့်သောပြောနှုန်းဖြစ်သည်။', a: '(မှန်)' },
+          { type: 'fill', num: '၁။ (ခ)(၅)', q: 'ဦးဖေမောင်တင် စကားပြေကို ---------- ရေးသည်။', a: 'မင်းယုဝေ' },
+          { type: 'mcq', num: '၁။ (ဂ)(၅)', q: 'ဒဂုန်ဦးစန်းငွေသည် ၁၉၃၃ ခုနှစ်မှစ၍ ဒဂုန်မဂ္ဂဇင်းတွင် ---------- အမည်ဖြင့် ကဗျာများ စရေးသည်။ (က) ဒဂုန်မောင်စံသူ (ခ) ပေါက္ကံမောင်တင် (ဂ) သီရိပစ္စယာစောအုံ', a: '(ခ) ပေါက္ကံမောင်တင်' },
+          { type: 'vocab', num: '၂။ (က)(၁-၃)', q: 'အံ့ချီး / မချိတင်ကဲ / ကြာချည်', a: 'အံ့ချီး = အံ့ဩချီးမွမ်းသည် • မချိတင်ကဲ = ရင်ထဲတွင် မခံမရပ်နိုင်အောင် ခံစားရခြင်း • ကြာချည် = ကြာရိုးမှ ဆွဲထုတ်ရသော ချည်မျှင်' },
+          { type: 'alinka', num: '၂။ (ခ)(၁-၅)', q: 'တကြုတ်ကြုတ် / ဦးမပြူ / နှင်းထက်သည်း / ငှက်သွင် / တဏှာချုံ', a: 'တကြုတ်ကြုတ် = မြည်သံစွဲအလင်္ကာ • နှင်းထက်သည်း / ငှက်သွင် = ဥပမာအလင်္ကာ • တဏှာချုံ = ရူပကအလင်္ကာ • ဦးမပြူ = ဝင်္ကဝုတ္တိ/အတိသယဝုတ္တိ' }
+        ],
+        'မေးခွန်းလွှာ - ၂': [
+          { type: 'tf', num: '၁။ (က)(၂)', q: 'မိမိ၏လေယူလေသိမ်းကထူးခြားနေလျှင် စကားပြောနှုန်းကို သတိထားရမည်။', a: '(မှန်)' },
+          { type: 'fill', num: '၁။ (ခ)(၈)', q: 'ခေတ်တစ်ခေတ်ဟူသောအတိုင်းအတာနယ်နိမိတ်ဖြင့် ---------- ဟူသော စကားကို သုံးတတ်ကြသည်။', a: 'ခေတ်၏သွင်ပြင် (သို့မဟုတ်) ရေးဟန်' },
+          { type: 'mcq', num: '၁။ (ဂ)(၂)', q: 'အနှေးနှုန်းဆိုသည်မှာ တစ်မိနစ်အတွင်း ပြောဆိုသော စကားလုံးအရေအတွက် ---------- နိမ့်ကျသော စကားပြောနှုန်းဖြစ်သည်။ (က) ၁၁၀ အောက် (ခ) ၈၀ အောက် (ဂ) ၉၀ အောက်', a: '(က) ၁၁၀ အောက်' },
+          { type: 'alinka', num: '၂။ (ခ)(၁-၅)', q: 'ရာဂီမြူမျှင် / ပဆစ်အိမ် / ဆံမြူခြမ်းမျှ / လျှပ်ပြက်သလို / တကြုတ်ကြုတ်', a: 'ရာဂီမြူမျှင် / ပဆစ်အိမ် = ရူပကအလင်္ကာ • ဆံမြူခြမ်းမျှ / လျှပ်ပြက်သလို = ဥပမာအလင်္ကာ • တကြုတ်ကြုတ် = မြည်သံစွဲအလင်္ကာ' }
+        ]
+      },
+      '2026': {
+        'ပထမစုံ (စက်မှု၊ စိုက်ပျိုး၊ မွေးမြူရေး)': [
+          { type: 'tf', num: '၁။ (က)(၁)', q: 'စကားပြောနှုန်းကို တိုင်းတာရာတွင် တစ်မိနစ်အတွင်းပြောသော စကားလုံးအရေအတွက်ဖြင့် တိုင်းတာရသည်။', a: '(မှန်)' },
+          { type: 'fill', num: '၁။ (ခ)(၂)', q: 'အဆိုတော်များသည် အသံကျယ်လိုလျှင် လည်မျိုကို အသုံးမပြုဘဲ ---------- ကိုသာ အသုံးပြုလေ့ရှိသည်။', a: 'ရင်ဝမ်းခြားကြွက်သားအင်အား' },
+          { type: 'mcq', num: '၁။ (ဂ)(၇)', q: 'ရေသည်ပြဇာတ်ကို ---------- ခေတ်တွင် ရေးသားခဲ့ပါသည်။ (က) ညောင်ရမ်း (ခ) တောင်ငူ (ဂ) ကုန်းဘောင်', a: '(ဂ) ကုန်းဘောင်' },
+          { type: 'vocab', num: '၂။ (က)(၁-၅)', q: 'တပ်ရာမဲ့ / ကရဝိက် / မာန်မထ / ဆိတ်ဖလူး / ချက်ကောင်း', a: 'တပ်ရာမဲ့ = စွဲလမ်းမှုကင်းစွာ • ကရဝိက် = သာယာသောငှက် • မာန်မထ = မာန်မာနမတက်ကြွ • ဆိတ်ဖလူး = ညပွင့်မွှေးပန်း • ချက်ကောင်း = အချက်အချာ/အခွင့်ကောင်း' }
+        ],
+        'ဒုတိယစုံ': [
+          { type: 'tf', num: '၁။ (က)(၁)', q: 'အသံကြိုးများကိုတင်းလိုက်ခြင်းအားဖြင့် နိမ့်မြင့်သံကို အမြင့်သံသို့ ရောက်အောင်မြှင့်တင်ပေးနိုင်သည်။', a: '(မှန်)' },
+          { type: 'fill', num: '၁။ (ခ)(၅)', q: 'သိပ္ပံမောင်ဝသည် မြန်မာသတင်းစာများတွင် ဆောင်းပါးများကို ---------- ကလောင်အမည်ဖြင့် ရေးသားခဲ့သည်။', a: 'ဝဇီရာတင့်' },
+          { type: 'mcq', num: '၁။ (ဂ)(၅)', q: 'ပဒေသာလက်ရာကဗျာကို ---------- ရေးသည်။ (က) ဗန်းမော်ညိုနွဲ့ (ခ) တက္ကသိုလ်တောသား (ဂ) မင်းသုဝဏ်', a: '(ဂ) မင်းသုဝဏ်' },
+          { type: 'vocab', num: '၂။ (က)(၁-၃)', q: 'တပ်ရာမဲ့ / ဇယားဆွဲ / ဆိုညွှန်း', a: 'တပ်ရာမဲ့ = စွဲလမ်းမှုကင်းစွာ • ဇယားဆွဲ = အချိန်ဇယားရေးဆွဲသည် • ဆိုညွှန်း = ညွှန်ပြပြောဆိုသည်' }
+        ],
+        'တတိယစုံ': [
+          { type: 'tf', num: '၁။ (က)(၇)', q: 'စိန္တကျော်သူဦးဩကို မောင်းထောင်ရွာတွင် ဖွားမြင်သည်။', a: '(မှန်)' },
+          { type: 'fill', num: '၁။ (ခ)(၇)', q: 'စလေဦးပုညရရှိခဲ့သော မင်းပေးဘွဲ့အမည်မှာ ---------- ဖြစ်သည်။', a: 'မင်းလှသင်္ခယာ' },
+          { type: 'mcq', num: '၁။ (ဂ)(၈)', q: 'အချက်အလက်စီစဉ်ရာတွင် အသုံးများသောစီစဉ်ပုံ ---------- ရှိသည်။ (က) ၅ ခု (ခ) ၃ ခု (ဂ) ၄ ခု', a: '(က) ၅ ခု' },
+          { type: 'vocab', num: '၂။ (က)(၁-၃)', q: 'သစ္စာ / ဒွိဟ / ဆိုညွှန်း', a: 'သစ္စာ = အမှန်တရား • ဒွိဟ = နှစ်ခွဖြစ်ခြင်း/သံသယ • ဆိုညွှန်း = ညွှန်ပြပြောဆိုသည်' }
+        ]
+      },
+      'upcoming': {
+        'နောက်လာမဲ့ မေးခွန်းဟောင်း (Sample / Upcoming)': [
+          { type: 'model', num: 'လမ်းညွှန်', q: 'နောက်လာမည့် မေးခွန်းဟောင်းများ ထည့်သွင်းရန် အဆင်သင့် ဖွဲ့စည်းထားသော အပိုင်းဖြစ်သည်။', a: 'အပေါ်ရှိ “+ နှစ်အလိုက် မေးခွန်းဟောင်းအသစ်ထည့်ရန်” ခလုတ်ဖြင့် နှစ်သစ် သို့မဟုတ် လေ့ကျင့်မေးခွန်းအသစ်များ ထည့်သွင်းနိုင်ပါသည်။' }
+        ]
+      }
+    };
+
+    function createDefaultPermissions(approved = false) {
+      return {
+        modules: { tf: approved, fill: approved, mcq: approved, vocab: approved, alinka: approved },
+        years: { '2024': approved, '2025': approved, '2026': approved, 'upcoming': approved }
+      };
+    }
+
+    function createDefaultState() {
+      return {
+        currentGrade: 'Grade-12',
+        activeTab: 'quiz',
+        quizType: 'all',
+        alinkaType: 'all',
+        alinkaSection: 'all',
+        alinkaQuery: '',
+        pastPaperYear: '2026',
+        pastPaperSet: '',
+        pastPaperType: 'all',
+        manageGrade: 'all',
+        manageType: 'all',
+        authMethod: 'phone',
+        pendingOtp: null,
+        currentUser: null,
+        adminUnlocked: false,
+        adminPin: '2026',
+        kpayConfig: {
+          receiverName: 'Tr.Myanmar • မြန်မာစာသင်တန်း',
+          receiverPhone: '09-790-000-000',
+          expectedFee: 5000,
+          qrDataUrl: '',
+          autoApproveOnValid: false
+        },
+        sharedQuestions: [],
+        flashcards: DEFAULT_FLASHCARDS.slice(),
+        pastPapers: JSON.parse(JSON.stringify(DEFAULT_PAST_PAPERS)),
+        otpCodes: [
+          { code: '123456', target: '09770001111', used: false, createdAt: new Date().toLocaleString() },
+          { code: '888999', target: 'student@gmail.com', used: false, createdAt: new Date().toLocaleString() }
+        ],
+        users: [
+          {
+            id: 'u-demo-1',
+            name: 'မောင်ကျော်ဇင်',
+            contact: '09771112222',
+            method: 'phone',
+            status: 'active',
+            paymentStatus: 'paid',
+            lastActive: 'ယနေ့',
+            permissions: createDefaultPermissions(true)
+          },
+          {
+            id: 'u-demo-2',
+            name: 'မအေးမြတ်',
+            contact: 'ayemyat.edu@gmail.com',
+            method: 'gmail',
+            status: 'active',
+            paymentStatus: 'pending_review',
+            lastActive: 'ယနေ့',
+            permissions: createDefaultPermissions(false)
+          }
+        ],
+        receipts: [
+          {
+            id: 'rcp-seed-1',
+            userId: 'u-demo-2',
+            userName: 'မအေးမြတ်',
+            sender: 'ayemyat.edu@gmail.com',
+            amount: 5000,
+            txId: 'KP2026554433',
+            imageDataUrl: '',
+            imageName: 'kpay_slip_sample.jpg',
+            autoCheck: { score: 85, passed: true, checks: ['ငွေပမာဏ 5000 MMK ကိုက်ညီသည်', 'Transaction ID ပုံစံမှန်ကန်သည်', 'ပြေစာအထောက်အထား ပါရှိသည်'] },
+            status: 'pending',
+            submittedAt: new Date().toLocaleString()
+          }
+        ],
+        messages: [
+          {
+            id: 'msg-welcome',
+            toContact: '*',
+            title: 'Tr.Myanmar မှ ကြိုဆိုပါသည်',
+            body: 'ဖုန်းနံပါတ် သို့မဟုတ် Gmail ဖြင့် တစ်ခါသုံးကုတ်ရယူဝင်ရောက်ပြီး KPay ပြေစာ ပို့ပေးပါ။ ငွေလွှဲရောက်ရှိကြောင်း အတည်ပြုပြီး Admin ခွင့်ပြုချက်ရရှိပါက သက်ဆိုင်ရာ မေးခွန်းများကို ဖြေဆိုနိုင်ပါမည်။',
+            type: 'info',
+            read: false,
+            time: new Date().toLocaleString()
+          }
+        ],
+        userAnswers: {},
+        quizSubmitted: false,
+        learnedFlashIds: [],
+        updatedAt: 0
+      };
+    }
+
+    let state = loadLocalState();
+    let isApplyingCloudSnapshot = false;
+    let cloudConnected = false;
+
+    function mergeWithDefaults(parsed) {
+      const def = createDefaultState();
+      return Object.assign({}, def, parsed || {}, {
+        kpayConfig: Object.assign({}, def.kpayConfig, (parsed && parsed.kpayConfig) || {}),
+        pastPapers: Object.assign({}, def.pastPapers, (parsed && parsed.pastPapers) || {})
+      });
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        return mergeWithDefaults(JSON.parse(raw));
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    function buildSharedCloudPayload() {
+      return {
+        kpayConfig: state.kpayConfig,
+        sharedQuestions: state.sharedQuestions,
+        pastPapers: state.pastPapers,
+        otpCodes: state.otpCodes,
+        users: state.users,
+        receipts: state.receipts,
+        messages: state.messages,
+        updatedAt: Date.now()
+      };
+    }
+
+    async function syncToCloud() {
+      if (isApplyingCloudSnapshot) return;
+      try {
+        const payload = buildSharedCloudPayload();
+        state.updatedAt = payload.updatedAt;
+        await setDoc(sharedDocRef, payload, { merge: true });
+        setSyncBadge(true, 'Firebase Cloud Sync');
+      } catch (err) {
+        setSyncBadge(false, 'Local Sync (Rules/Offline)');
+      }
+    }
+
+    function setSyncBadge(isCloud, label) {
+      cloudConnected = isCloud;
+      const textEl = document.getElementById('syncStatusText');
+      const dotEl = document.getElementById('syncStatusDot');
+      const badgeEl = document.getElementById('syncStatusBadge');
+      if (!textEl || !dotEl || !badgeEl) return;
+      textEl.textContent = label;
+      if (isCloud) {
+        badgeEl.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30';
+        dotEl.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+      } else {
+        badgeEl.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30';
+        dotEl.className = 'w-2 h-2 rounded-full bg-amber-400';
+      }
+    }
+
+    function saveState(broadcast = true, pushCloud = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      if (broadcast && channel) {
+        try { channel.postMessage({ type: 'STATE_UPDATE', ts: Date.now() }); } catch (e) {}
+      }
+      if (pushCloud) {
+        syncToCloud();
+      }
+    }
+
+    onSnapshot(
+      sharedDocRef,
+      (snap) => {
+        setSyncBadge(true, 'Firebase Live Sync');
+        if (!snap.exists()) {
+          syncToCloud();
+          return;
+        }
+        const remote = snap.data() || {};
+        if ((remote.updatedAt || 0) <= (state.updatedAt || 0) && state.updatedAt > 0) {
+          return;
+        }
+        isApplyingCloudSnapshot = true;
+        state = mergeWithDefaults(
+          Object.assign({}, state, {
+            kpayConfig: remote.kpayConfig || state.kpayConfig,
+            sharedQuestions: Array.isArray(remote.sharedQuestions) ? remote.sharedQuestions : state.sharedQuestions,
+            pastPapers: remote.pastPapers || state.pastPapers,
+            otpCodes: Array.isArray(remote.otpCodes) ? remote.otpCodes : state.otpCodes,
+            users: Array.isArray(remote.users) ? remote.users : state.users,
+            receipts: Array.isArray(remote.receipts) ? remote.receipts : state.receipts,
+            messages: Array.isArray(remote.messages) ? remote.messages : state.messages,
+            updatedAt: remote.updatedAt || Date.now()
+          })
+        );
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        renderAll();
+        isApplyingCloudSnapshot = false;
+      },
+      () => {
+        setSyncBadge(false, 'Local / Broadcast Sync');
+      }
+    );
+
+    if (channel) {
+      channel.onmessage = (ev) => {
+        if (ev.data && ev.data.type === 'STATE_UPDATE') {
+          state = loadLocalState();
+          renderAll();
+        }
+      };
+    }
+
+    window.addEventListener('storage', (ev) => {
+      if (ev.key === STORAGE_KEY && ev.newValue) {
+        state = loadLocalState();
+        renderAll();
+      }
+    });
+
+    function showToast(msg, tone = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-950 text-emerald-200 border-emerald-400/40',
+        warn: 'bg-amber-950 text-amber-200 border-amber-400/40',
+        error: 'bg-rose-950 text-rose-200 border-rose-400/40',
+        info: 'bg-slate-900 text-amber-200 border-amber-400/35'
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-luxury text-xs font-bold anim-up ${colors[tone] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    function pushStudentMessage(toContact, title, body, type = 'success') {
+      state.messages.unshift({
+        id: 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        toContact: (toContact || '').trim(),
+        title,
+        body,
+        type,
+        read: false,
+        time: new Date().toLocaleString()
+      });
+    }
+
+    function getCurrentUserRecord() {
+      if (!state.currentUser) return null;
+      return state.users.find(u => u.contact.toLowerCase() === state.currentUser.contact.toLowerCase()) || null;
+    }
+
+    function isUserRevoked() {
+      const rec = getCurrentUserRecord();
+      return Boolean(rec && rec.status === 'revoked');
+    }
+
+    function canAccessModule(modKey) {
+      if (state.adminUnlocked) return true;
+      const rec = getCurrentUserRecord();
+      if (!rec || rec.status === 'revoked') return false;
+      if (rec.paymentStatus !== 'paid') return false;
+      return Boolean(rec.permissions && rec.permissions.modules && rec.permissions.modules[modKey]);
+    }
+
+    function canAccessAnyQuiz() {
+      if (state.adminUnlocked) return true;
+      const rec = getCurrentUserRecord();
+      if (!rec || rec.status === 'revoked') return false;
+      if (rec.paymentStatus !== 'paid') return false;
+      const mods = (rec.permissions && rec.permissions.modules) || {};
+      return Object.values(mods).some(Boolean);
+    }
+
+    function canAccessYear(yr) {
+      if (state.adminUnlocked) return true;
+      const rec = getCurrentUserRecord();
+      if (!rec || rec.status === 'revoked') return false;
+      if (rec.paymentStatus !== 'paid') return false;
+      return Boolean(rec.permissions && rec.permissions.years && rec.permissions.years[yr]);
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      saveState(false, false);
+      renderTabsAndNav();
+    }
+
+    function renderTabsAndNav() {
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(p => {
+        p.classList.toggle('hidden', p.id !== 'tab-' + state.activeTab);
+      });
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.className = `nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
+          active ? 'bg-amber-500 text-slate-950 shadow' : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+        }`;
+      });
+      document.querySelectorAll('.mnav-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.className = `mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold transition ${
+          active ? 'bg-amber-500 text-slate-950' : 'text-slate-300 hover:text-white'
+        }`;
+      });
+    }
+
+    function renderGradePills() {
+      document.getElementById('headerCurrentGrade').textContent = state.currentGrade;
+      document.getElementById('quizGradeLabel').textContent = state.currentGrade;
+      document.querySelectorAll('.grade-pill').forEach(btn => {
+        const active = btn.dataset.grade === state.currentGrade;
+        btn.className = `grade-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${
+          active ? 'bg-amber-500 text-slate-950 shadow' : 'text-slate-300 hover:text-white'
+        }`;
+      });
+    }
+
+    function renderSessionAndBanner() {
+      const rec = getCurrentUserRecord();
+      const revoked = isUserRevoked();
+      const headerLabel = document.getElementById('headerAccountLabel');
+      const roleBadge = document.getElementById('sessionRoleBadge');
+      const bannerTitle = document.getElementById('accessBannerTitle');
+      const bannerDesc = document.getElementById('accessBannerDesc');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const statusPill = document.getElementById('currentUserStatusPill');
+
+      const unreadMsgs = state.messages.filter(m => {
+        const matchesTarget = m.toContact === '*' || (state.currentUser && m.toContact.toLowerCase() === state.currentUser.contact.toLowerCase());
+        return matchesTarget && !m.read;
+      });
+      const badgeEl = document.getElementById('inboxUnreadBadge');
+      if (unreadMsgs.length > 0) {
+        badgeEl.textContent = unreadMsgs.length;
+        badgeEl.classList.remove('hidden');
+      } else {
+        badgeEl.classList.add('hidden');
+      }
+
+      if (state.adminUnlocked) {
+        headerLabel.textContent = 'Admin Mode';
+        roleBadge.textContent = '🛡️ Admin ခွင့်ပြုထားသူ';
+        roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40';
+        bannerTitle.textContent = 'Admin စီမံခန့်ခွဲမှု ဖွင့်ထားပါသည်';
+        bannerDesc.textContent = 'မေးခွန်းအသစ်များ ထည့်နိုင်ပြီး ကျောင်းသားများ၏ KPay ပြေစာများကို အတည်ပြုကာ မေးခွန်းအမျိုးအစား/နှစ်အလိုက် ခွင့်ပြုချက်ပေးနိုင်ပါသည်။';
+        logoutBtn.classList.remove('hidden');
+        statusPill.textContent = 'Admin Active';
+        statusPill.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900';
+      } else if (!state.currentUser) {
+        headerLabel.textContent = 'အကောင့်ဝင်ရန်';
+        roleBadge.textContent = 'ဧည့်သည် / မဝင်ရောက်ရသေးပါ';
+        roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-200 border border-slate-700';
+        bannerTitle.textContent = 'ဖုန်းနံပါတ် သို့မဟုတ် Gmail ဖြင့် ဝင်ရောက်ပြီး Admin ခွင့်ပြုချက်ရမှ မေးခွန်းများကို ဖြေဆိုနိုင်ပါမည်';
+        bannerDesc.textContent = 'တစ်ခါသုံးကုတ်ရရှိပြီးနောက် KPay ပြေစာ တင်သွင်းကာ ငွေလွှဲမှု အတည်ပြုခွင့်ပြုချက်ရရှိမှ မေးခွန်းများ ပွင့်လာပါမည်။';
+        logoutBtn.classList.add('hidden');
+        statusPill.textContent = 'မဝင်ရသေးပါ';
+        statusPill.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600';
+      } else if (revoked) {
+        headerLabel.textContent = state.currentUser.contact;
+        roleBadge.textContent = '⛔ ဝင်ရောက်ခွင့် ပိတ်ပင်ခံထားရသည်';
+        roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-200 border border-rose-400/40';
+        bannerTitle.textContent = 'သင့်အကောင့် ဝင်ရောက်ခွင့်ကို Admin မှ ပိတ်သိမ်းထားပါသည်';
+        bannerDesc.textContent = 'စာရင်းမရှိသူ သို့မဟုတ် ခွင့်ပြုချက် ရုပ်သိမ်းခံထားရသူ ဖြစ်သဖြင့် မေးခွန်းများကို ကြည့်ရှုခွင့် ပိတ်ထားပါသည်။';
+        logoutBtn.classList.remove('hidden');
+        statusPill.textContent = 'ထုတ်ပယ်ခံထားရသည်';
+        statusPill.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+      } else {
+        headerLabel.textContent = state.currentUser.contact;
+        logoutBtn.classList.remove('hidden');
+        const paid = rec && rec.paymentStatus === 'paid';
+        if (paid) {
+          roleBadge.textContent = '✅ ငွေလွှဲအတည်ပြုပြီး • ခွင့်ပြုချက်အလိုက် ဖွင့်ထားသည်';
+          roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40';
+          bannerTitle.textContent = `ကြိုဆိုပါသည် ${rec.name || state.currentUser.contact}`;
+          bannerDesc.textContent = 'သင့်ငွေလွှဲမှုကို အတည်ပြုပြီးဖြစ်ပါသည်။ Admin ခွင့်ပြုပေးထားသော မေးခွန်းအမျိုးအစားနှင့် မေးခွန်းဟောင်းနှစ်များကို ဖြေဆို/ကြည့်ရှုနိုင်ပါသည်။';
+          statusPill.textContent = 'ငွေလွှဲအတည်ပြုပြီး';
+          statusPill.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+        } else {
+          roleBadge.textContent = '⏳ Admin ခွင့်ပြုချက် စောင့်ဆိုင်းဆဲ';
+          roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-200 border border-amber-400/40';
+          bannerTitle.textContent = `တစ်ခါသုံးကုတ်ဖြင့် ဝင်ရောက်ထားသည် (${state.currentUser.contact})`;
+          bannerDesc.textContent = 'မေးခွန်းများ မြင်နိုင်ရန် KPay ပြေစာ ပို့ပြီး ငွေလွှဲရောက်ရှိကြောင်း အတည်ပြုချက်နှင့် Admin ခွင့်ပြုချက်ကို စောင့်ဆိုင်းပါ။';
+          statusPill.textContent = 'ခွင့်ပြုချက် စောင့်ဆိုင်းဆဲ';
+          statusPill.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900';
+        }
+      }
+
+      const phoneBtn = document.getElementById('authMethodPhoneBtn');
+      const gmailBtn = document.getElementById('authMethodGmailBtn');
+      const phoneGroup = document.getElementById('phoneInputGroup');
+      const gmailGroup = document.getElementById('gmailInputGroup');
+      if (state.authMethod === 'phone') {
+        phoneBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-slate-900 text-amber-300 shadow';
+        gmailBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 text-slate-600';
+        phoneGroup.classList.remove('hidden');
+        gmailGroup.classList.add('hidden');
+      } else {
+        gmailBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-slate-900 text-amber-300 shadow';
+        phoneBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 text-slate-600';
+        gmailGroup.classList.remove('hidden');
+        phoneGroup.classList.add('hidden');
+      }
+
+      renderPaymentGateSteps();
+      renderStudentInbox();
+    }
+
+    function renderPaymentGateSteps() {
+      const rec = getCurrentUserRecord();
+      const hasLogin = Boolean(state.currentUser && !isUserRevoked());
+      const hasReceipt = Boolean(state.currentUser && state.receipts.some(r => r.sender.toLowerCase() === state.currentUser.contact.toLowerCase()));
+      const isPaid = Boolean(rec && rec.paymentStatus === 'paid' && rec.status !== 'revoked');
+      const hasApprovedContent = state.adminUnlocked || canAccessAnyQuiz();
+
+      const steps = [
+        { id: 'gateStep1', done: hasLogin },
+        { id: 'gateStep2', done: hasReceipt || isPaid },
+        { id: 'gateStep3', done: isPaid },
+        { id: 'gateStep4', done: hasApprovedContent }
+      ];
+      steps.forEach(s => {
+        const el = document.getElementById(s.id);
+        if (s.done) {
+          el.className = 'p-2.5 rounded-2xl border text-center bg-emerald-50 border-emerald-300 text-emerald-900';
+        } else {
+          el.className = 'p-2.5 rounded-2xl border text-center bg-slate-50 border-slate-200 text-slate-500';
+        }
+      });
+
+      document.getElementById('kpayReceiverNameDisplay').textContent = state.kpayConfig.receiverName;
+      document.getElementById('kpayReceiverPhoneDisplay').textContent = state.kpayConfig.receiverPhone;
+      document.getElementById('kpayExpectedFeeDisplay').textContent = state.kpayConfig.expectedFee;
+
+      const qrImg = document.getElementById('kpayQrDisplayImg');
+      const qrSvg = document.getElementById('kpayDefaultQrSvg');
+      if (state.kpayConfig.qrDataUrl) {
+        qrImg.src = state.kpayConfig.qrDataUrl;
+        qrImg.classList.remove('hidden');
+        qrSvg.classList.add('hidden');
+      } else {
+        qrImg.classList.add('hidden');
+        qrSvg.classList.remove('hidden');
+      }
+    }
+
+    function renderStudentInbox() {
+      const box = document.getElementById('studentInboxList');
+      const contact = state.currentUser ? state.currentUser.contact.toLowerCase() : '';
+      const list = state.messages.filter(m => m.toContact === '*' || (contact && m.toContact.toLowerCase() === contact));
+      if (!list.length) {
+        box.innerHTML = `<div class="text-xs text-slate-400 italic py-3">မက်ဆေ့ မရှိသေးပါ။</div>`;
+        return;
+      }
+      box.innerHTML = list.map(m => {
+        const isSuccess = m.type === 'success';
+        return `
+          <div class="p-3 rounded-2xl border ${isSuccess ? 'bg-emerald-50/90 border-emerald-200' : 'bg-slate-50 border-slate-200'} space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold ${isSuccess ? 'text-emerald-900' : 'text-slate-900'}">
+                ${isSuccess ? '✅ ' : '📩 '}${escapeHtml(m.title)}
+              </span>
+              <span class="text-[10px] text-slate-400">${escapeHtml(m.time)}</span>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(m.body)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getGradeFilteredQuestions() {
+      return DEFAULT_QUIZ_BANK.concat(state.sharedQuestions).filter(q => q.grade === state.currentGrade);
+    }
+
+    function renderQuizTab() {
+      const pills = document.querySelectorAll('.qtype-pill');
+      pills.forEach(p => {
+        const active = p.dataset.qtype === state.quizType;
+        p.className = `qtype-pill px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition ${
+          active ? 'bg-slate-900 text-amber-300 shadow' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+        }`;
+      });
+
+      const lockedCard = document.getElementById('quizLockedCard');
+      const container = document.getElementById('quizQuestionsContainer');
+
+      if (isUserRevoked()) {
+        lockedCard.classList.remove('hidden');
+        document.getElementById('quizLockedTitle').textContent = 'သင့်အကောင့် ဝင်ရောက်ခွင့် ပိတ်သိမ်းခံထားရပါသည်';
+        document.getElementById('quizLockedDesc').textContent = 'Admin မှ ဝင်ရောက်ခွင့် ပိတ်ပင်ထားသဖြင့် မေးခွန်းများကို ကြည့်ရှုခွင့် မရှိပါ။';
+        container.innerHTML = '';
+        updateQuizScoreDisplay(0, 0);
+        return;
+      }
+
+      const allowed = state.quizType === 'all' ? canAccessAnyQuiz() : canAccessModule(state.quizType);
+      if (!allowed) {
+        lockedCard.classList.remove('hidden');
+        const modObj = MODULES.find(m => m.key === state.quizType);
+        document.getElementById('quizLockedTitle').textContent = modObj ? `“${modObj.label}” မေးခွန်းအတွက် Admin ခွင့်ပြုချက် လိုအပ်ပါသည်` : 'မေးခွန်းများ ဖြေဆိုရန် Admin ခွင့်ပြုချက် လိုအပ်ပါသည်';
+        document.getElementById('quizLockedDesc').textContent = 'ဖုန်းနံပါတ် သို့မဟုတ် Gmail တစ်ခါသုံးကုတ်ဖြင့် ဝင်ရောက်ပြီး KPay ပြေစာ ပို့ကာ ငွေလွှဲအတည်ပြုချက်နှင့် သက်ဆိုင်ရာ မေးခွန်းအမျိုးအစား ခွင့်ပြုချက်ရရှိမှ ဖြေဆိုနိုင်ပါမည်။';
+        container.innerHTML = '';
+        updateQuizScoreDisplay(0, 0);
+        return;
+      }
+
+      lockedCard.classList.add('hidden');
+      let list = getGradeFilteredQuestions();
+      if (state.quizType !== 'all') {
+        list = list.filter(q => q.type === state.quizType);
+      }
+      if (!state.adminUnlocked && state.quizType === 'all') {
+        list = list.filter(q => canAccessModule(q.type));
+      }
+
+      updateQuizScoreDisplay(computeScore(list), list.length);
+
+      if (!list.length) {
+        container.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center text-sm text-slate-500 border border-slate-200">ဤအတန်းနှင့် မေးခွန်းအမျိုးအစားအတွက် မေးခွန်း မရှိသေးပါ။</div>`;
+        return;
+      }
+
+      const typeLabels = { tf: 'မှား/မှန်', fill: 'ကွက်လပ်ဖြည့်', mcq: 'ရွေးချယ်', vocab: 'ခက်ဆစ်', alinka: 'အလင်္ကာ' };
+      container.innerHTML = list.map((q, idx) => {
+        const chosen = state.userAnswers[q.id];
+        const isCorrect = chosen !== undefined && String(chosen).trim() === String(q.answer).trim();
+        let inputHtml = '';
+
+        if (q.type === 'tf') {
+          inputHtml = ['မှန်', 'မှား'].map(opt => {
+            const sel = chosen === opt;
+            return `<button type="button" data-qid="${q.id}" data-val="${escapeAttr(opt)}" class="quiz-choice-btn px-4 py-2 rounded-xl text-xs font-extrabold border transition ${
+              sel ? 'bg-slate-900 text-amber-300 border-slate-900' : 'bg-slate-50 text-slate-800 border-slate-200 hover:border-amber-400'
+            }">${opt}</button>`;
+          }).join('');
+        } else if (q.type === 'mcq' || q.type === 'vocab' || q.type === 'alinka') {
+          const opts = (q.options && q.options.length) ? q.options : [q.answer];
+          inputHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">` + opts.map(opt => {
+            const sel = chosen === opt;
+            return `<button type="button" data-qid="${q.id}" data-val="${escapeAttr(opt)}" class="quiz-choice-btn text-left px-3.5 py-2.5 rounded-xl text-xs font-bold border transition ${
+              sel ? 'bg-slate-900 text-amber-300 border-slate-900' : 'bg-slate-50 text-slate-800 border-slate-200 hover:border-amber-400'
+            }">${escapeHtml(opt)}</button>`;
+          }).join('') + `</div>`;
+        } else if (q.type === 'fill') {
+          inputHtml = `
+            <div class="flex flex-col sm:flex-row gap-2 max-w-md">
+              <input type="text" data-qid="${q.id}" value="${escapeAttr(chosen || '')}" placeholder="ကွက်လပ်ဖြည့် အဖြေ ရိုက်ထည့်ပါ..." class="quiz-fill-input flex-1 px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+          `;
+        }
+
+        const showFeedback = chosen !== undefined && String(chosen).trim() !== '';
+        const feedbackHtml = showFeedback ? `
+          <div class="mt-3 p-3 rounded-2xl text-xs ${isCorrect ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-rose-50 text-rose-900 border border-rose-200'}">
+            <div class="font-extrabold">${isCorrect ? '✓ မှန်ကန်ပါသည်' : '✗ အဖြေမှန်မှာ — ' + escapeHtml(q.answer)}</div>
+            ${q.explanation ? `<p class="mt-1 text-slate-700">${escapeHtml(q.explanation)}</p>` : ''}
+          </div>
+        ` : '';
+
+        return `
+          <article class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-slate-200/80 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-xl bg-slate-900 text-amber-300 text-xs font-extrabold flex items-center justify-center">${idx + 1}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">${typeLabels[q.type] || q.type}</span>
+                <span class="text-[11px] font-bold text-slate-500">${escapeHtml(q.grade)}</span>
+              </div>
+            </div>
+            <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${escapeHtml(q.prompt)}</p>
+            <div class="flex flex-wrap gap-2 pt-1">${inputHtml}</div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.quiz-choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.userAnswers[btn.dataset.qid] = btn.dataset.val;
+          saveState(false, false);
+          renderQuizTab();
+        });
+      });
+
+      container.querySelectorAll('.quiz-fill-input').forEach(inp => {
+        inp.addEventListener('change', () => {
+          state.userAnswers[inp.dataset.qid] = inp.value;
+          saveState(false, false);
+          renderQuizTab();
+        });
+      });
+
+      const answeredCount = list.filter(q => state.userAnswers[q.id] && String(state.userAnswers[q.id]).trim() !== '').length;
+      const summaryBox = document.getElementById('quizSummaryBox');
+      if (list.length > 0 && answeredCount === list.length) {
+        const sc = computeScore(list);
+        summaryBox.classList.remove('hidden');
+        document.getElementById('quizSummaryTitle').textContent = `ရမှတ် ${sc} / ${list.length} ရရှိပါသည်`;
+        document.getElementById('quizSummaryDetail').textContent = `တိကျမှုနှုန်း ${Math.round((sc / list.length) * 100)}% — ဆက်လက်လေ့ကျင့်နိုင်ပါသည်။`;
+      } else {
+        summaryBox.classList.add('hidden');
+      }
+    }
+
+    function computeScore(list) {
+      return list.reduce((acc, q) => {
+        const ans = state.userAnswers[q.id];
+        return acc + (ans && String(ans).trim() === String(q.answer).trim() ? 1 : 0);
+      }, 0);
+    }
+
+    function updateQuizScoreDisplay(score, total) {
+      document.getElementById('quizScoreLive').textContent = score;
+      document.getElementById('quizTotalLive').textContent = total;
+    }
+
+    function renderFlashcardsTab() {
+      const grid = document.getElementById('flashcardsGrid');
+      const cards = state.flashcards.filter(c => c.grade === state.currentGrade);
+      const displayCards = cards.length ? cards : state.flashcards;
+      const learnedSet = new Set(state.learnedFlashIds || []);
+      document.getElementById('flashLearnedCount').textContent = displayCards.filter(c => learnedSet.has(c.id)).length;
+      document.getElementById('flashTotalCount').textContent = displayCards.length;
+
+      grid.innerHTML = displayCards.map(c => {
+        const isLearned = learnedSet.has(c.id);
+        return `
+          <div class="flip-scene h-56 cursor-pointer" data-fcid="${c.id}">
+            <div class="flip-card w-full h-full">
+              <div class="flip-face absolute inset-0 bg-white rounded-3xl p-5 shadow-card border border-slate-200/80 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900 text-amber-300">${escapeHtml(c.grade)}</span>
+                  <span class="text-[11px] font-bold ${isLearned ? 'text-emerald-600' : 'text-slate-400'}">${isLearned ? '✓ မှတ်မိပြီး' : 'နှိပ်၍လှန်ပါ'}</span>
+                </div>
+                <div class="text-center my-auto">
+                  <div class="text-2xl font-extrabold text-slate-900">${escapeHtml(c.term)}</div>
+                  <div class="text-xs text-amber-700 font-bold mt-1">${escapeHtml(c.pos || 'ဝေါဟာရ')}</div>
+                </div>
+                <div class="text-center text-[11px] text-slate-400">အဖြေကြည့်ရန် ကတ်ကိုနှိပ်ပါ</div>
+              </div>
+              <div class="flip-face flip-back absolute inset-0 bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-5 shadow-luxury border border-amber-400/30 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-amber-300">${escapeHtml(c.term)}</span>
+                  <button type="button" data-learn-id="${c.id}" class="mark-learned-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${
+                    isLearned ? 'bg-emerald-500 text-slate-950' : 'bg-amber-400/20 text-amber-200 border border-amber-400/40'
+                  }">${isLearned ? '✓ မှတ်မိပြီး' : 'မှတ်မိပြီ'}</button>
+                </div>
+                <div class="space-y-1.5 my-auto">
+                  <p class="text-xs sm:text-sm font-bold text-white leading-relaxed">${escapeHtml(c.meaning)}</p>
+                  ${c.example ? `<p class="text-[11px] text-amber-200/90 italic">“${escapeHtml(c.example)}”</p>` : ''}
+                </div>
+                <div class="text-[10px] text-slate-400">ပြန်လှန်ရန် ကတ်ကို ထပ်နှိပ်ပါ</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.flip-scene').forEach(scene => {
+        scene.addEventListener('click', (e) => {
+          if (e.target.closest('.mark-learned-btn')) return;
+          scene.querySelector('.flip-card').classList.toggle('is-flipped');
+        });
+      });
+
+      grid.querySelectorAll('.mark-learned-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.learnId;
+          const arr = new Set(state.learnedFlashIds || []);
+          if (arr.has(id)) arr.delete(id);
+          else arr.add(id);
+          state.learnedFlashIds = Array.from(arr);
+          saveState(false, false);
+          renderFlashcardsTab();
+        });
+      });
+    }
+
+    function renderAlinkaTab() {
+      document.querySelectorAll('.atype-btn').forEach(b => {
+        const active = b.dataset.atype === state.alinkaType;
+        b.className = `atype-btn px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+          active ? 'bg-slate-900 text-amber-300 shadow' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+        }`;
+      });
+      document.querySelectorAll('.asec-btn').forEach(b => {
+        const active = b.dataset.asec === state.alinkaSection;
+        b.className = `asec-btn px-3 py-1 rounded-lg text-xs font-bold transition ${
+          active ? 'bg-amber-500 text-slate-950 font-extrabold' : 'bg-amber-50 text-amber-900 hover:bg-amber-100'
+        }`;
+      });
+
+      const q = (state.alinkaQuery || '').trim().toLowerCase();
+      const filtered = DEFAULT_ALINKA_ITEMS.filter(item => {
+        if (state.alinkaType !== 'all' && item.type !== state.alinkaType) return false;
+        if (state.alinkaSection !== 'all' && item.section !== state.alinkaSection) return false;
+        if (q && !item.title.toLowerCase().includes(q) && !item.desc.toLowerCase().includes(q) && !item.type.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById('alinkaResultsCount').textContent = `တွေ့ရှိသော အလင်္ကာပုဒ် (${filtered.length}) ခု`;
+      const grid = document.getElementById('alinkaCardsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-8 text-center text-sm text-slate-500 border border-slate-200">ရှာဖွေမှုနှင့် ကိုက်ညီသော အလင်္ကာပုဒ် မတွေ့ပါ။</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-slate-200/80 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900">${escapeHtml(item.type)}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">${escapeHtml(item.section)}</span>
+          </div>
+          <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(item.title)}</h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(item.desc)}</p>
+        </article>
+      `).join('');
+    }
+
+    function getSortedYears() {
+      const keys = Object.keys(state.pastPapers || {});
+      const numeric = keys.filter(k => /^\d+$/.test(k)).sort((a, b) => Number(a) - Number(b));
+      const others = keys.filter(k => !/^\d+$/.test(k) && k !== 'upcoming').sort();
+      const ordered = numeric.concat(others);
+      if (keys.includes('upcoming')) ordered.push('upcoming');
+      return ordered;
+    }
+
+    function renderPastPapersTab() {
+      const years = getSortedYears();
+      if (!years.includes(state.pastPaperYear)) {
+        state.pastPaperYear = years[0] || '2024';
+      }
+
+      const yearPills = document.getElementById('pastPaperYearPills');
+      yearPills.innerHTML = years.map(yr => {
+        const active = yr === state.pastPaperYear;
+        const unlocked = canAccessYear(yr);
+        return `
+          <button type="button" data-ppyear="${escapeAttr(yr)}" class="pp-year-pill px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition flex items-center gap-1.5 ${
+            active ? 'bg-slate-900 text-amber-300 shadow' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+          }">
+            <span>${escapeHtml(yearLabel(yr))}</span>
+            <span class="text-[10px] ${unlocked ? 'text-emerald-400' : 'text-amber-600'}">${unlocked ? '🔓' : '🔒'}</span>
+          </button>
+        `;
+      }).join('');
+
+      yearPills.querySelectorAll('.pp-year-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.pastPaperYear = btn.dataset.ppyear;
+          const sets = Object.keys(state.pastPapers[state.pastPaperYear] || {});
+          state.pastPaperSet = sets[0] || '';
+          saveState(false, false);
+          renderPastPapersTab();
+        });
+      });
+
+      const yearObj = state.pastPapers[state.pastPaperYear] || {};
+      const setNames = Object.keys(yearObj);
+      if (!setNames.includes(state.pastPaperSet)) {
+        state.pastPaperSet = setNames[0] || '';
+      }
+
+      const setSelect = document.getElementById('pastPaperSetSelect');
+      setSelect.innerHTML = setNames.length
+        ? setNames.map(s => `<option value="${escapeAttr(s)}" ${s === state.pastPaperSet ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')
+        : `<option value="">မေးခွန်းလွှာ မရှိသေးပါ</option>`;
+      document.getElementById('pastPaperTypeSelect').value = state.pastPaperType;
+
+      const lockedBox = document.getElementById('pastPaperLockedBox');
+      const contentArea = document.getElementById('pastPaperContentArea');
+
+      if (isUserRevoked() || !canAccessYear(state.pastPaperYear)) {
+        lockedBox.classList.remove('hidden');
+        document.getElementById('pastPaperLockedTitle').textContent = `${yearLabel(state.pastPaperYear)} အတွက် Admin ခွင့်ပြုချက် လိုအပ်ပါသည်`;
+        document.getElementById('pastPaperLockedDesc').textContent = 'ဖုန်းနံပါတ် သို့မဟုတ် Gmail ဖြင့် ဝင်ရောက်ပြီး KPay ငွေလွှဲပြေစာ ပို့ကာ Admin က ဤနှစ်အတွက် ခွင့်ပြုချက်ပေးမှ မေးခွန်းဟောင်းများကို ကြည့်ရှုနိုင်ပါမည်။';
+        contentArea.innerHTML = '';
+        return;
+      }
+
+      lockedBox.classList.add('hidden');
+      let items = yearObj[state.pastPaperSet] || [];
+      if (state.pastPaperType !== 'all') {
+        items = items.filter(it => it.type === state.pastPaperType);
+      }
+
+      if (!items.length) {
+        contentArea.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center text-sm text-slate-500 border border-slate-200">ရွေးချယ်ထားသော အမျိုးအစားအတွက် မေးခွန်းဟောင်း မရှိသေးပါ။</div>`;
+        return;
+      }
+
+      const ppTypeLabels = { tf: 'မှား/မှန်', fill: 'ကွက်လပ်ဖြည့်', mcq: 'ရွေးချယ်', vocab: 'ခက်ဆစ်အဖွင့်', alinka: 'အလင်္ကာခွဲခြားချက်', model: 'စကားစပ် / ဆွေးနွေးချက်' };
+      contentArea.innerHTML = items.map(it => `
+        <article class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-slate-200/80 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-slate-900 text-amber-300">${escapeHtml(it.num || '')}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">${ppTypeLabels[it.type] || it.type}</span>
+            </div>
+            <span class="text-[11px] font-bold text-slate-500">${escapeHtml(yearLabel(state.pastPaperYear))} • ${escapeHtml(state.pastPaperSet)}</span>
+          </div>
+          <p class="text-sm font-bold text-slate-900 leading-relaxed">${escapeHtml(it.q)}</p>
+          <div class="p-3 rounded-2xl bg-emerald-50/80 border border-emerald-200 text-xs sm:text-sm text-emerald-950 font-semibold">
+            <span class="font-extrabold text-emerald-800">အဖြေ — </span>${escapeHtml(it.a)}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function generateSixDigitOtp() {
+      return String(Math.floor(100000 + Math.random() * 900000));
+    }
+
+    function dispatchOtpForContact(contactRaw, nameRaw, channelType) {
+      const contact = (contactRaw || '').trim();
+      if (!contact) {
+        showToast(channelType === 'phone' ? 'ဖုန်းနံပါတ် ရိုက်ထည့်ပါ။' : 'Gmail လိပ်စာ ရိုက်ထည့်ပါ။', 'warn');
+        return;
+      }
+      if (channelType === 'gmail' && !contact.includes('@')) {
+        showToast('မှန်ကန်သော Gmail လိပ်စာ ရိုက်ထည့်ပါ။', 'warn');
+        return;
+      }
+      const code = generateSixDigitOtp();
+      state.otpCodes.unshift({ code, target: contact, used: false, createdAt: new Date().toLocaleString() });
+      state.pendingOtp = { channel: channelType, contact, name: (nameRaw || '').trim() || contact, code, expiresAt: Date.now() + 10 * 60 * 1000 };
+      pushStudentMessage(
+        contact,
+        channelType === 'phone' ? 'SMS တစ်ခါသုံးကုတ် ပေးပို့ထားသည်' : 'Gmail တစ်ခါသုံးကုတ် ပေးပို့ထားသည်',
+        `သင်၏ Tr.Myanmar တစ်ခါသုံးကုတ်မှာ ${code} ဖြစ်ပါသည်။ ဤကုတ်ဖြင့် ဝင်ရောက်နိုင်ပါသည်။`,
+        'info'
+      );
+      saveState(true, true);
+      renderSessionAndBanner();
+      renderAdminConsole();
+
+      const box = document.getElementById('dispatchedOtpBox');
+      box.classList.remove('hidden');
+      document.getElementById('dispatchedOtpText').textContent = `${channelType === 'phone' ? 'ဖုန်းနံပါတ်' : 'Gmail'} (${contact}) ဆီသို့ တစ်ခါသုံးကုတ် ${code} ပို့ပေးပြီးပါပြီ။`;
+      showToast(`တစ်ခါသုံးကုတ် (${code}) ပို့ပေးပြီးပါပြီ။`, 'success');
+    }
+
+    function verifyOtpAndLogin() {
+      const enteredCode = document.getElementById('otpCodeInput').value.trim();
+      const nameVal = document.getElementById('studentNameInput').value.trim();
+      const contactVal = (state.authMethod === 'phone' ? document.getElementById('studentPhoneInput').value : document.getElementById('studentGmailInput').value).trim();
+
+      if (!contactVal) {
+        showToast('ဖုန်းနံပါတ် သို့မဟုတ် Gmail ထည့်သွင်းပါ။', 'warn');
+        return;
+      }
+      if (!enteredCode) {
+        showToast('တစ်ခါသုံးကုတ် ရိုက်ထည့်ပါ။', 'warn');
+        return;
+      }
+
+      const matchingOtp = state.otpCodes.find(o => o.code === enteredCode && !o.used && (!o.target || o.target.toLowerCase() === contactVal.toLowerCase()));
+      const isPendingMatch = state.pendingOtp && state.pendingOtp.code === enteredCode && state.pendingOtp.contact.toLowerCase() === contactVal.toLowerCase();
+
+      if (!matchingOtp && !isPendingMatch) {
+        showToast('တစ်ခါသုံးကုတ် မှားယွင်းနေပါသည် သို့မဟုတ် အသုံးပြုပြီးဖြစ်ပါသည်။', 'error');
+        return;
+      }
+
+      if (matchingOtp) matchingOtp.used = true;
+      state.pendingOtp = null;
+
+      let userRec = state.users.find(u => u.contact.toLowerCase() === contactVal.toLowerCase());
+      if (!userRec) {
+        userRec = {
+          id: 'u-' + Date.now(),
+          name: nameVal || contactVal,
+          contact: contactVal,
+          method: state.authMethod,
+          status: 'active',
+          paymentStatus: 'unpaid',
+          lastActive: new Date().toLocaleString(),
+          permissions: createDefaultPermissions(false)
+        };
+        state.users.unshift(userRec);
+      } else {
+        if (nameVal) userRec.name = nameVal;
+        userRec.lastActive = new Date().toLocaleString();
+      }
+
+      state.currentUser = {
+        id: userRec.id,
+        name: userRec.name,
+        contact: userRec.contact,
+        method: userRec.method,
+        loggedInAt: new Date().toLocaleString()
+      };
+
+      document.getElementById('receiptSenderInput').value = contactVal;
+      saveState(true, true);
+      renderAll();
+      showToast('တစ်ခါသုံးကုတ်ဖြင့် ဝင်ရောက်ပြီးပါပြီ။ မေးခွန်းကြည့်ရန် KPay ပြေစာ ပို့ပေးပါ။', 'success');
+    }
+
+    let pendingReceiptImageData = '';
+    let pendingReceiptImageName = '';
+
+    function runAutomatedReceiptCheck(sender, amount, txId, hasImage) {
+      const checks = [];
+      let score = 0;
+
+      if (sender && sender.trim().length >= 5) {
+        score += 20;
+        checks.push('✓ ပေးပို့သူ ဖုန်း/Gmail အချက်အလက် ပါရှိသည်');
+      } else {
+        checks.push('✗ ပေးပို့သူ ဖုန်း/Gmail လိုအပ်ပါသည်');
+      }
+
+      const expected = Number(state.kpayConfig.expectedFee || 5000);
+      const amtNum = Number(amount || 0);
+      if (amtNum >= expected && amtNum > 0) {
+        score += 35;
+        checks.push(`✓ ငွေပမာဏ (${amtNum} MMK) သည် သတ်မှတ်ကြေး (${expected} MMK) နှင့် ကိုက်ညီသည်`);
+      } else {
+        checks.push(`✗ ငွေပမာဏ (${amtNum} MMK) သည် သတ်မှတ်ကြေး (${expected} MMK) ထက် နည်းနေပါသည်`);
+      }
+
+      const cleanTx = (txId || '').trim();
+      const isDuplicate = state.receipts.some(r => r.txId && r.txId.toLowerCase() === cleanTx.toLowerCase());
+      if (cleanTx.length >= 6 && !isDuplicate) {
+        score += 25;
+        checks.push('✓ Transaction / ပြေစာ နံပါတ် မှန်ကန်ပြီး ထပ်နေခြင်း မရှိပါ');
+      } else if (isDuplicate) {
+        checks.push('✗ ဤပြေစာနံပါတ်ကို ယခင်က အသုံးပြုပြီးဖြစ်ပါသည်');
+      } else {
+        checks.push('✗ Transaction / ပြေစာ နံပါတ် (အနည်းဆုံး ၆ လုံး) ထည့်သွင်းပါ');
+      }
+
+      if (hasImage) {
+        score += 20;
+        checks.push('✓ KPay ပြေစာပုံ ဖိုင် တင်သွင်းထားပါသည်');
+      } else {
+        checks.push('! ပြေစာပုံ မပါရှိသေးပါ (Admin မှ ထပ်မံစစ်ဆေးနိုင်သည်)');
+      }
+
+      return { score, passed: score >= 80 && !isDuplicate, checks };
+    }
+
+    function handleSubmitReceiptWithAutoCheck() {
+      if (isUserRevoked()) {
+        showToast('သင့်အကောင့် ဝင်ရောက်ခွင့် ပိတ်သိမ်းခံထားရပါသည်။', 'error');
+        return;
+      }
+      const sender = (document.getElementById('receiptSenderInput').value || (state.currentUser && state.currentUser.contact) || '').trim();
+      const amount = document.getElementById('receiptAmountInput').value;
+      const txId = document.getElementById('receiptTxIdInput').value.trim();
+
+      if (!sender || !amount || !txId) {
+        showToast('ပေးပို့သူ၊ ငွေပမာဏ နှင့် Transaction နံပါတ်တို့ကို ဖြည့်စွက်ပါ။', 'warn');
+        return;
+      }
+
+      const check = runAutomatedReceiptCheck(sender, amount, txId, Boolean(pendingReceiptImageData));
+      let userRec = state.users.find(u => u.contact.toLowerCase() === sender.toLowerCase());
+      if (!userRec) {
+        userRec = {
+          id: 'u-' + Date.now(),
+          name: (state.currentUser && state.currentUser.name) || sender,
+          contact: sender,
+          method: sender.includes('@') ? 'gmail' : 'phone',
+          status: 'active',
+          paymentStatus: 'pending_review',
+          lastActive: new Date().toLocaleString(),
+          permissions: createDefaultPermissions(false)
+        };
+        state.users.unshift(userRec);
+      }
+
+      const shouldAutoConfirmPaid = Boolean(state.kpayConfig.autoApproveOnValid && check.passed);
+      if (shouldAutoConfirmPaid) {
+        userRec.paymentStatus = 'paid';
+        userRec.permissions = createDefaultPermissions(true);
+      } else if (userRec.paymentStatus !== 'paid') {
+        userRec.paymentStatus = 'pending_review';
+      }
+
+      const receiptObj = {
+        id: 'rcp-' + Date.now(),
+        userId: userRec.id,
+        userName: userRec.name,
+        sender,
+        amount: Number(amount),
+        txId,
+        imageDataUrl: pendingReceiptImageData.length < 350000 ? pendingReceiptImageData : '',
+        imageName: pendingReceiptImageName,
+        autoCheck: check,
+        status: shouldAutoConfirmPaid ? 'confirmed_paid' : 'pending',
+        submittedAt: new Date().toLocaleString()
+      };
+      state.receipts.unshift(receiptObj);
+
+      if (shouldAutoConfirmPaid) {
+        pushStudentMessage(
+          sender,
+          'ငွေလွှဲမှု အောင်မြင်ကြောင်း အတည်ပြုမက်ဆေ့',
+          `သင်၏ KPay ငွေလွှဲပြေစာ (${txId} • ${amount} MMK) အလိုလျောက် စစ်ဆေးမှု အောင်မြင်ပြီး ငွေလွှဲရောက်ရှိကြောင်း အတည်ပြုပြီးပါပြီ။ မေးခွန်းများ ဖြေဆိုနိုင်ပါပြီ။`,
+          'success'
+        );
+      }
+
+      pendingReceiptImageData = '';
+      pendingReceiptImageName = '';
+      document.getElementById('receiptTxIdInput').value = '';
+      document.getElementById('receiptImageInput').value = '';
+      document.getElementById('receiptPreviewBox').classList.add('hidden');
+
+      saveState(true, true);
+      renderAll();
+
+      const resBox = document.getElementById('autoCheckResultBox');
+      resBox.classList.remove('hidden');
+      resBox.className = `rounded-2xl border p-4 space-y-2 text-xs ${
+        check.passed ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-amber-50 border-amber-300 text-amber-950'
+      }`;
+      resBox.innerHTML = `
+        <div class="font-extrabold text-sm">
+          ${check.passed ? '✓ အလိုလျောက် ပြေစာစစ်ဆေးမှု အောင်မြင်ပါသည်' : '⚠ ပြေစာ စစ်ဆေးမှု မှတ်ချက်'} (Score: ${check.score}/100)
+        </div>
+        <ul class="space-y-1">${check.checks.map(c => `<li>${escapeHtml(c)}</li>`).join('')}</ul>
+        <p class="font-bold pt-1">
+          ${shouldAutoConfirmPaid ? 'ငွေလွှဲရောက်ရှိကြောင်း အတည်ပြုပြီး ဖြစ်သဖြင့် မေးခွန်းများ ဖြေဆိုနိုင်ပါပြီ။' : 'အမှန်တကယ် ငွေလွှဲရောက်ရှိကြောင်း အတည်ပြုပြီး Admin ခွင့်ပြုချက်ပေးပြီးနောက် ငွေလွှဲမှု အောင်မြင်ကြောင်း မက်ဆေ့ ပေးပို့ပေးပါမည်။'}
+        </p>
+      `;
+    }
+
+    function renderAdminConsole() {
+      const gate = document.getElementById('adminLoginGateCard');
+      const body = document.getElementById('adminConsoleBody');
+      if (!state.adminUnlocked) {
+        gate.classList.remove('hidden');
+        body.classList.add('hidden');
+        return;
+      }
+      gate.classList.add('hidden');
+      body.classList.remove('hidden');
+
+      document.getElementById('kpiUsersCount').textContent = state.users.length;
+      document.getElementById('kpiPaidCount').textContent = state.users.filter(u => u.paymentStatus === 'paid' && u.status !== 'revoked').length;
+      document.getElementById('kpiPendingReceipts').textContent = state.receipts.filter(r => r.status === 'pending').length;
+      document.getElementById('kpiSharedQuestions').textContent = state.sharedQuestions.length;
+
+      document.getElementById('cfgKpayName').value = state.kpayConfig.receiverName;
+      document.getElementById('cfgKpayPhone').value = state.kpayConfig.receiverPhone;
+      document.getElementById('cfgExpectedFee').value = state.kpayConfig.expectedFee;
+      document.getElementById('cfgAutoApproveOnValid').checked = Boolean(state.kpayConfig.autoApproveOnValid);
+
+      const otpList = document.getElementById('adminOtpList');
+      otpList.innerHTML = state.otpCodes.slice(0, 8).map(o => `
+        <div class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <div>
+            <strong class="font-mono text-slate-900">${escapeHtml(o.code)}</strong>
+            <span class="text-slate-500 ml-2">${escapeHtml(o.target || 'Any')}</span>
+          </div>
+          <span class="text-[11px] font-bold ${o.used ? 'text-slate-400' : 'text-emerald-700'}">${o.used ? 'သုံးပြီး' : 'အသုံးပြုနိုင်'}</span>
+        </div>
+      `).join('');
+
+      const rcpContainer = document.getElementById('adminReceiptsContainer');
+      if (!state.receipts.length) {
+        rcpContainer.innerHTML = `<div class="text-xs text-slate-500 italic">ပြေစာ မရှိသေးပါ။</div>`;
+      } else {
+        rcpContainer.innerHTML = state.receipts.map(r => {
+          const stBadge = r.status === 'confirmed_paid'
+            ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800">ငွေလွှဲရောက်ရှိ အတည်ပြုပြီး</span>'
+            : r.status === 'rejected'
+              ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800">ပယ်ချထားသည်</span>'
+              : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900">စစ်ဆေးဆဲ</span>';
+
+          return `
+            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+              <div class="flex items-start gap-3">
+                ${r.imageDataUrl ? `<img src="${r.imageDataUrl}" alt="Receipt" class="w-16 h-16 rounded-xl object-cover border border-slate-300 shrink-0" />` : `<div class="w-16 h-16 rounded-xl bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0">Slip</div>`}
+                <div class="space-y-1 text-xs">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <strong class="text-sm text-slate-900">${escapeHtml(r.userName || r.sender)}</strong>
+                    <span class="text-slate-600">(${escapeHtml(r.sender)})</span>
+                    ${stBadge}
+                  </div>
+                  <div class="text-slate-700 font-semibold">
+                    ငွေပမာဏ: <strong class="text-slate-900">${escapeHtml(String(r.amount))} MMK</strong> • Tx ID: <strong class="font-mono text-slate-900">${escapeHtml(r.txId)}</strong>
+                  </div>
+                  <div class="text-[11px] text-slate-500">
+                    Auto-Check: ${r.autoCheck ? `${r.autoCheck.score}/100 (${r.autoCheck.passed ? 'မှန်ကန်' : 'စစ်ဆေးရန်'})` : 'N/A'} • ${escapeHtml(r.submittedAt)}
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap shrink-0">
+                <button type="button" data-rcp-confirm="${r.id}" class="rcp-confirm-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow transition">
+                  ✓ ငွေလွှဲရောက်ရှိ အတည်ပြုမည် (မက်ဆေ့ပို့မည်)
+                </button>
+                <button type="button" data-rcp-reject="${r.id}" class="rcp-reject-btn px-3 py-2 rounded-xl text-xs font-bold bg-rose-100 hover:bg-rose-200 text-rose-800 transition">
+                  ✗ ပယ်ချမည်
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        rcpContainer.querySelectorAll('.rcp-confirm-btn').forEach(btn => {
+          btn.addEventListener('click', () => confirmReceiptPaid(btn.dataset.rcpConfirm));
+        });
+        rcpContainer.querySelectorAll('.rcp-reject-btn').forEach(btn => {
+          btn.addEventListener('click', () => rejectReceipt(btn.dataset.rcpReject));
+        });
+      }
+
+      const usersContainer = document.getElementById('adminUsersContainer');
+      const years = getSortedYears();
+      usersContainer.innerHTML = state.users.map(u => {
+        const isRev = u.status === 'revoked';
+        const perms = u.permissions || createDefaultPermissions(false);
+        perms.modules = Object.assign({ tf: false, fill: false, mcq: false, vocab: false, alinka: false }, perms.modules || {});
+        perms.years = Object.assign({ '2024': false, '2025': false, '2026': false, 'upcoming': false }, perms.years || {});
+
+        const moduleBtnsHtml = MODULES.map(m => {
+          const on = Boolean(perms.modules[m.key]);
+          return `
+            <button type="button" data-uid="${u.id}" data-perm-kind="module" data-perm-key="${m.key}" class="perm-toggle-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border transition ${
+              on ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'
+            }">${on ? '✓ ' : '+ '}${m.label}</button>
+          `;
+        }).join('');
+
+        const yearBtnsHtml = years.map(yr => {
+          const on = Boolean(perms.years[yr]);
+          return `
+            <button type="button" data-uid="${u.id}" data-perm-kind="year" data-perm-key="${escapeAttr(yr)}" class="perm-toggle-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border transition ${
+              on ? 'bg-slate-900 text-amber-300 border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'
+            }">${on ? '✓ ' : '+ '}${escapeHtml(yearLabel(yr))}</button>
+          `;
+        }).join('');
+
+        return `
+          <div class="p-4 sm:p-5 rounded-3xl border ${isRev ? 'border-rose-200 bg-rose-50/40' : 'border-slate-200 bg-slate-50/50'} space-y-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2.5 border-b border-slate-200/80">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <strong class="text-sm font-extrabold text-slate-900">${escapeHtml(u.name || u.contact)}</strong>
+                  <span class="text-xs font-semibold text-slate-600">(${escapeHtml(u.contact)} • ${u.method === 'gmail' ? 'Gmail' : 'ဖုန်း'})</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                    isRev ? 'bg-rose-100 text-rose-800' : u.paymentStatus === 'paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'
+                  }">${isRev ? 'ထုတ်ပယ်ထားသည်' : u.paymentStatus === 'paid' ? 'ငွေလွှဲအတည်ပြုပြီး' : 'စောင့်ဆိုင်းဆဲ'}</span>
+                </div>
+                <div class="text-[11px] text-slate-500 mt-0.5">နောက်ဆုံးလှုပ်ရှားမှု: ${escapeHtml(u.lastActive || '-')}</div>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" data-approve-all-uid="${u.id}" class="approve-all-user-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
+                  အားလုံးခွင့်ပြုမည်
+                </button>
+                <button type="button" data-toggle-kick-uid="${u.id}" class="kick-user-btn px-3 py-1.5 rounded-xl text-xs font-extrabold ${
+                  isRev ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-rose-600 hover:bg-rose-500 text-white'
+                } transition">
+                  ${isRev ? 'ပြန်လည်ခွင့်ပြုမည်' : '⛔ ထုတ်ပယ်မည်'}
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-[11px] font-extrabold text-slate-700">မေးခွန်းအမျိုးအစားအလိုက် ခွင့်ပြုချက်:</div>
+              <div class="flex flex-wrap gap-1.5">${moduleBtnsHtml}</div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-[11px] font-extrabold text-slate-700">နှစ်အလိုက် မေးခွန်းဟောင်း ခွင့်ပြုချက်:</div>
+              <div class="flex flex-wrap gap-1.5">${yearBtnsHtml}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      usersContainer.querySelectorAll('.perm-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const u = state.users.find(x => x.id === btn.dataset.uid);
+          if (!u) return;
+          u.permissions = u.permissions || createDefaultPermissions(false);
+          const bucket = btn.dataset.permKind === 'module' ? u.permissions.modules : u.permissions.years;
+          const key = btn.dataset.permKey;
+          bucket[key] = !bucket[key];
+          if (bucket[key]) {
+            u.paymentStatus = 'paid';
+            u.status = 'active';
+          }
+          saveState(true, true);
+          renderAll();
+          showToast('ခွင့်ပြုချက် ပြင်ဆင်ပြီးပါပြီ။', 'success');
+        });
+      });
+
+      usersContainer.querySelectorAll('.approve-all-user-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const u = state.users.find(x => x.id === btn.dataset.approveAllUid);
+          if (!u) return;
+          u.status = 'active';
+          u.paymentStatus = 'paid';
+          u.permissions = createDefaultPermissions(true);
+          getSortedYears().forEach(yr => { u.permissions.years[yr] = true; });
+          pushStudentMessage(
+            u.contact,
+            'ငွေလွှဲမှု အောင်မြင်ပြီး မေးခွန်းများ ဖြေဆိုခွင့်ရရှိပါပြီ',
+            'Admin မှ သင့်ငွေလွှဲမှုကို အတည်ပြုပြီး မေးခွန်းအမျိုးအစားများနှင့် မေးခွန်းဟောင်းများကို ဖြေဆိုကြည့်ရှုခွင့် ပေးလိုက်ပါပြီ။',
+            'success'
+          );
+          saveState(true, true);
+          renderAll();
+          showToast(`${u.name || u.contact} အတွက် အားလုံး ခွင့်ပြုပြီး မက်ဆေ့ပို့လိုက်ပါပြီ။`, 'success');
+        });
+      });
+
+      usersContainer.querySelectorAll('.kick-user-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const u = state.users.find(x => x.id === btn.dataset.toggleKickUid);
+          if (!u) return;
+          if (u.status === 'revoked') {
+            u.status = 'active';
+            showToast(`${u.name || u.contact} ကို ပြန်လည် ခွင့်ပြုလိုက်ပါပြီ။`, 'success');
+          } else {
+            u.status = 'revoked';
+            u.permissions = createDefaultPermissions(false);
+            showToast(`${u.name || u.contact} ကို ဝင်ရောက်ခွင့်မှ ထုတ်ပယ်လိုက်ပါပြီ။`, 'warn');
+          }
+          saveState(true, true);
+          renderAll();
+        });
+      });
+
+      renderAddQuestionDynamicFields();
+      renderSharedQuestionsManageList();
+    }
+
+    function confirmReceiptPaid(rcpId) {
+      const r = state.receipts.find(x => x.id === rcpId);
+      if (!r) return;
+      r.status = 'confirmed_paid';
+      let u = state.users.find(x => x.id === r.userId || x.contact.toLowerCase() === r.sender.toLowerCase());
+      if (!u) {
+        u = {
+          id: 'u-' + Date.now(),
+          name: r.userName || r.sender,
+          contact: r.sender,
+          method: r.sender.includes('@') ? 'gmail' : 'phone',
+          status: 'active',
+          paymentStatus: 'paid',
+          lastActive: new Date().toLocaleString(),
+          permissions: createDefaultPermissions(true)
+        };
+        state.users.unshift(u);
+      } else {
+        u.status = 'active';
+        u.paymentStatus = 'paid';
+        u.permissions = createDefaultPermissions(true);
+        getSortedYears().forEach(yr => { u.permissions.years[yr] = true; });
+      }
+      pushStudentMessage(
+        r.sender,
+        'ငွေလွှဲမှု အောင်မြင်ကြောင်း မက်ဆေ့',
+        `သင်၏ KPay ငွေလွှဲပြေစာ (Tx ID: ${r.txId} • ${r.amount} MMK) လက်ခံရရှိပြီး ငွေလွှဲမှု အောင်မြင်ကြောင်း အတည်ပြုပြီးပါပြီ။ ယခု မေးခွန်းများကို ဖြေဆိုနိုင်ပါပြီ။`,
+        'success'
+      );
+      saveState(true, true);
+      renderAll();
+      showToast('ငွေလွှဲရောက်ရှိကြောင်း အတည်ပြုပြီး ကျောင်းသားဆီ မက်ဆေ့ပို့ပြီးပါပြီ။', 'success');
+    }
+
+    function rejectReceipt(rcpId) {
+      const r = state.receipts.find(x => x.id === rcpId);
+      if (!r) return;
+      r.status = 'rejected';
+      pushStudentMessage(
+        r.sender,
+        'KPay ပြေစာ ပြန်လည်စစ်ဆေးရန် အကြောင်းကြားချက်',
+        `ပြေစာ (${r.txId}) ကို အတည်ပြုမရသေးပါ။ ငွေပမာဏနှင့် ပြေစာအထောက်အထားကို ပြန်လည်စစ်ဆေးပြီး ထပ်မံပေးပို့ပါ။`,
+        'warn'
+      );
+      saveState(true, true);
+      renderAll();
+      showToast('ပြေစာကို ပယ်ချပြီး အကြောင်းကြားစာ ပို့လိုက်ပါပြီ။', 'info');
+    }
+
+    function renderAddQuestionDynamicFields() {
+      const qType = document.getElementById('qFormType').value;
+      const box = document.getElementById('qTypeDynamicFields');
+      if (qType === 'tf') {
+        box.innerHTML = `
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">အဖြေမှန် (မှန် / မှား)</label>
+            <select id="qDynAnswer" class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 bg-white">
+              <option value="မှန်">မှန်</option>
+              <option value="မှား">မှား</option>
+            </select>
+          </div>
+        `;
+      } else if (qType === 'fill') {
+        box.innerHTML = `
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ကွက်လပ်ဖြည့် အဖြေမှန်</label>
+            <input type="text" id="qDynAnswer" required placeholder="အဖြေမှန်ကို ရိုက်ထည့်ပါ..." class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border border-slate-200" />
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="text" id="qOpt0" required placeholder="ရွေးစရာ (၁)" class="px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200" />
+            <input type="text" id="qOpt1" required placeholder="ရွေးစရာ (၂)" class="px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200" />
+            <input type="text" id="qOpt2" required placeholder="ရွေးစရာ (၃)" class="px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200" />
+            <input type="text" id="qOpt3" required placeholder="ရွေးစရာ (၄)" class="px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200" />
+          </div>
+          <div class="mt-3">
+            <label class="block text-xs font-bold text-slate-700 mb-1">အဖြေမှန် (ရွေးစရာထဲမှ စာသားအတိုင်း ရိုက်ထည့်ပါ)</label>
+            <input type="text" id="qDynAnswer" required placeholder="အဖြေမှန်ကို ရိုက်ထည့်ပါ..." class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border border-slate-200" />
+          </div>
+        `;
+      }
+    }
+
+    function renderSharedQuestionsManageList() {
+      const listEl = document.getElementById('sharedQuestionsManageList');
+      const gFilter = document.getElementById('manageFilterGrade').value;
+      const tFilter = document.getElementById('manageFilterType').value;
+
+      const filtered = state.sharedQuestions.filter(q => {
+        if (gFilter !== 'all' && q.grade !== gFilter) return false;
+        if (tFilter !== 'all' && q.type !== tFilter) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="text-xs text-slate-400 italic py-2">သတ်မှတ်ထားသော Filter အတွက် Shared မေးခွန်း မရှိသေးပါ။</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(q => `
+        <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 flex items-start justify-between gap-3">
+          <div class="space-y-1 text-xs">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-lg font-extrabold bg-slate-900 text-amber-300">${escapeHtml(q.grade)}</span>
+              <span class="px-2 py-0.5 rounded-lg font-bold bg-amber-100 text-amber-900">${escapeHtml(q.type)}</span>
+            </div>
+            <div class="font-bold text-slate-900">${escapeHtml(q.prompt)}</div>
+            <div class="text-emerald-800 font-semibold">အဖြေ: ${escapeHtml(q.answer)}</div>
+          </div>
+          <button type="button" data-del-qid="${q.id}" class="del-shared-q-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-100 hover:bg-rose-200 text-rose-800 shrink-0">
+            ဖျက်မည်
+          </button>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('.del-shared-q-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.sharedQuestions = state.sharedQuestions.filter(x => x.id !== btn.dataset.delQid);
+          saveState(true, true);
+          renderAll();
+          showToast('မေးခွန်းကို ဖျက်သိမ်းပြီးပါပြီ။', 'info');
+        });
+      });
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('.grade-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.currentGrade = btn.dataset.grade;
+          saveState(false, false);
+          renderGradePills();
+          renderQuizTab();
+          renderFlashcardsTab();
+        });
+      });
+
+      document.querySelectorAll('.nav-tab-btn, .mnav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('headerAccountBtn').addEventListener('click', () => switchTab('access'));
+      document.getElementById('quickSignInBtn').addEventListener('click', () => switchTab('access'));
+      document.getElementById('quickKpayBtn').addEventListener('click', () => switchTab('access'));
+      document.getElementById('lockedGoAccessBtn').addEventListener('click', () => switchTab('access'));
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        state.currentUser = null;
+        state.adminUnlocked = false;
+        saveState(false, false);
+        renderAll();
+        showToast('အကောင့်မှ ထွက်ပြီးပါပြီ။', 'info');
+      });
+
+      document.getElementById('openInstallHelpBtn').addEventListener('click', () => {
+        document.getElementById('installHelpModal').classList.remove('hidden');
+      });
+      document.getElementById('closeInstallHelpBtn').addEventListener('click', () => {
+        document.getElementById('installHelpModal').classList.add('hidden');
+      });
+      document.getElementById('okInstallHelpBtn').addEventListener('click', () => {
+        document.getElementById('installHelpModal').classList.add('hidden');
+      });
+
+      document.querySelectorAll('.qtype-pill').forEach(p => {
+        p.addEventListener('click', () => {
+          state.quizType = p.dataset.qtype;
+          saveState(false, false);
+          renderQuizTab();
+        });
+      });
+      document.getElementById('resetQuizBtn').addEventListener('click', () => {
+        state.userAnswers = {};
+        saveState(false, false);
+        renderQuizTab();
+      });
+      document.getElementById('summaryRetryBtn').addEventListener('click', () => {
+        state.userAnswers = {};
+        saveState(false, false);
+        renderQuizTab();
+      });
+
+      document.querySelectorAll('.atype-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.alinkaType = b.dataset.atype;
+          renderAlinkaTab();
+        });
+      });
+      document.querySelectorAll('.asec-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.alinkaSection = b.dataset.asec;
+          renderAlinkaTab();
+        });
+      });
+      document.getElementById('alinkaSearchInput').addEventListener('input', (e) => {
+        state.alinkaQuery = e.target.value;
+        renderAlinkaTab();
+      });
+
+      document.getElementById('pastPaperSetSelect').addEventListener('change', (e) => {
+        state.pastPaperSet = e.target.value;
+        renderPastPapersTab();
+      });
+      document.getElementById('pastPaperTypeSelect').addEventListener('change', (e) => {
+        state.pastPaperType = e.target.value;
+        renderPastPapersTab();
+      });
+      document.getElementById('toggleAddPastPaperFormBtn').addEventListener('click', () => {
+        document.getElementById('addPastPaperCard').classList.toggle('hidden');
+      });
+      document.getElementById('closeAddPastPaperBtn').addEventListener('click', () => {
+        document.getElementById('addPastPaperCard').classList.add('hidden');
+      });
+      document.getElementById('savePastPaperItemBtn').addEventListener('click', () => {
+        const yr = (document.getElementById('ppNewYear').value || state.pastPaperYear || '2026').trim();
+        const ppr = (document.getElementById('ppNewPaper').value || 'မေးခွန်းလွှာ - ၁').trim();
+        const tp = document.getElementById('ppNewType').value;
+        const num = (document.getElementById('ppNewNum').value || 'အသစ်').trim();
+        const qTxt = document.getElementById('ppNewPrompt').value.trim();
+        const aTxt = document.getElementById('ppNewAnswer').value.trim();
+
+        if (!qTxt || !aTxt) {
+          showToast('မေးခွန်းနှင့် အဖြေကို ရိုက်ထည့်ပါ။', 'warn');
+          return;
+        }
+        if (!state.pastPapers[yr]) state.pastPapers[yr] = {};
+        if (!state.pastPapers[yr][ppr]) state.pastPapers[yr][ppr] = [];
+        state.pastPapers[yr][ppr].push({ type: tp, num, q: qTxt, a: aTxt });
+        state.pastPaperYear = yr;
+        state.pastPaperSet = ppr;
+
+        document.getElementById('ppNewPrompt').value = '';
+        document.getElementById('ppNewAnswer').value = '';
+        document.getElementById('addPastPaperCard').classList.add('hidden');
+        saveState(true, true);
+        renderPastPapersTab();
+        renderAdminConsole();
+        showToast(`${yearLabel(yr)} ထဲသို့ မေးခွန်းဟောင်း ထည့်သွင်းပြီးပါပြီ။`, 'success');
+      });
+
+      document.getElementById('authMethodPhoneBtn').addEventListener('click', () => {
+        state.authMethod = 'phone';
+        renderSessionAndBanner();
+      });
+      document.getElementById('authMethodGmailBtn').addEventListener('click', () => {
+        state.authMethod = 'gmail';
+        renderSessionAndBanner();
+      });
+      document.getElementById('sendOtpBtn').addEventListener('click', () => {
+        dispatchOtpForContact(
+          document.getElementById('studentPhoneInput').value,
+          document.getElementById('studentNameInput').value,
+          'phone'
+        );
+      });
+      document.getElementById('sendGmailOtpBtn').addEventListener('click', () => {
+        dispatchOtpForContact(
+          document.getElementById('studentGmailInput').value,
+          document.getElementById('studentNameInput').value,
+          'gmail'
+        );
+      });
+      document.getElementById('fillOtpFromBannerBtn').addEventListener('click', () => {
+        if (state.pendingOtp) {
+          document.getElementById('otpCodeInput').value = state.pendingOtp.code;
+        }
+      });
+      document.getElementById('verifyOtpLoginBtn').addEventListener('click', verifyOtpAndLogin);
+      document.getElementById('markInboxReadBtn').addEventListener('click', () => {
+        state.messages.forEach(m => { m.read = true; });
+        saveState(false, true);
+        renderSessionAndBanner();
+      });
+
+      document.getElementById('uploadKpayQrInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || '');
+          if (dataUrl.length < 350000) {
+            state.kpayConfig.qrDataUrl = dataUrl;
+            saveState(true, true);
+            showToast('KPay QR ပုံ ထည့်သွင်းပြီး Cloud တွင် သိမ်းဆည်းပြီးပါပြီ။', 'success');
+          } else {
+            state.kpayConfig.qrDataUrl = dataUrl;
+            saveState(true, false);
+            showToast('KPay QR ပုံ ဖိုင်ကြီးသဖြင့် ဤစက်ထဲတွင် သိမ်းဆည်းထားပါသည်။', 'warn');
+          }
+          renderPaymentGateSteps();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('receiptImageInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        pendingReceiptImageName = file.name;
+        const reader = new FileReader();
+        reader.onload = () => {
+          pendingReceiptImageData = String(reader.result || '');
+          document.getElementById('receiptPreviewBox').classList.remove('hidden');
+          document.getElementById('receiptPreviewImg').src = pendingReceiptImageData;
+          document.getElementById('receiptPreviewMeta').textContent = `${file.name} (${Math.round(file.size / 1024)} KB)`;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('submitReceiptAutoCheckBtn').addEventListener('click', handleSubmitReceiptWithAutoCheck);
+
+      document.getElementById('adminUnlockBtn').addEventListener('click', () => {
+        const pin = document.getElementById('adminPinInput').value.trim();
+        if (pin === state.adminPin) {
+          state.adminUnlocked = true;
+          saveState(false, false);
+          renderAll();
+          showToast('Admin စီမံခန့်ခွဲမှု ဖွင့်လှစ်ပြီးပါပြီ။', 'success');
+        } else {
+          showToast('Admin PIN မှားယွင်းနေပါသည်။ (မူလ PIN: 2026)', 'error');
+        }
+      });
+
+      document.getElementById('saveKpayConfigBtn').addEventListener('click', () => {
+        state.kpayConfig.receiverName = document.getElementById('cfgKpayName').value.trim() || state.kpayConfig.receiverName;
+        state.kpayConfig.receiverPhone = document.getElementById('cfgKpayPhone').value.trim() || state.kpayConfig.receiverPhone;
+        state.kpayConfig.expectedFee = Number(document.getElementById('cfgExpectedFee').value || 5000);
+        state.kpayConfig.autoApproveOnValid = document.getElementById('cfgAutoApproveOnValid').checked;
+        saveState(true, true);
+        renderPaymentGateSteps();
+        showToast('KPay သတ်မှတ်ချက်များ သိမ်းဆည်းပြီးပါပြီ။', 'success');
+      });
+
+      document.getElementById('generateOtpBtn').addEventListener('click', () => {
+        const target = document.getElementById('genOtpTargetInput').value.trim();
+        const code = generateSixDigitOtp();
+        state.otpCodes.unshift({ code, target: target || 'Any Student', used: false, createdAt: new Date().toLocaleString() });
+        if (target) {
+          pushStudentMessage(
+            target,
+            'Admin မှ တစ်ခါသုံးကုတ် ထုတ်ပေးထားသည်',
+            `သင့်အတွက် တစ်ခါသုံးကုတ်မှာ ${code} ဖြစ်ပါသည်။ အကောင့်ဝင်ရန် အသုံးပြုနိုင်ပါသည်။`,
+            'info'
+          );
+        }
+        document.getElementById('genOtpTargetInput').value = '';
+        saveState(true, true);
+        renderAdminConsole();
+        renderSessionAndBanner();
+        showToast(`တစ်ခါသုံးကုတ် ${code} ထုတ်ပေးပြီးပါပြီ။`, 'success');
+      });
+
+      document.getElementById('qFormType').addEventListener('change', renderAddQuestionDynamicFields);
+      document.getElementById('manageFilterGrade').addEventListener('change', renderSharedQuestionsManageList);
+      document.getElementById('manageFilterType').addEventListener('change', renderSharedQuestionsManageList);
+
+      document.getElementById('addQuestionForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const grade = document.getElementById('qFormGrade').value;
+        const type = document.getElementById('qFormType').value;
+        const prompt = document.getElementById('qFormPrompt').value.trim();
+        const explanation = document.getElementById('qFormExplanation').value.trim();
+        let options = [];
+        let answer = '';
+
+        if (type === 'tf' || type === 'fill') {
+          answer = document.getElementById('qDynAnswer').value.trim();
+        } else {
+          options = [
+            document.getElementById('qOpt0').value.trim(),
+            document.getElementById('qOpt1').value.trim(),
+            document.getElementById('qOpt2').value.trim(),
+            document.getElementById('qOpt3').value.trim()
+          ].filter(Boolean);
+          answer = document.getElementById('qDynAnswer').value.trim();
+        }
+
+        if (!prompt || !answer) {
+          showToast('မေးခွန်းနှင့် အဖြေကို ဖြည့်စွက်ပါ။', 'warn');
+          return;
+        }
+
+        state.sharedQuestions.unshift({ id: 'sq-' + Date.now(), grade, type, prompt, options, answer, explanation });
+        document.getElementById('qFormPrompt').value = '';
+        document.getElementById('qFormExplanation').value = '';
+        renderAddQuestionDynamicFields();
+        saveState(true, true);
+        renderAll();
+        showToast(`${grade} (${type}) မေးခွန်းအသစ် ထည့်သွင်းပြီးပါပြီ။`, 'success');
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    function renderAll() {
+      renderTabsAndNav();
+      renderGradePills();
+      renderSessionAndBanner();
+      renderQuizTab();
+      renderFlashcardsTab();
+      renderAlinkaTab();
+      renderPastPapersTab();
+      renderAdminConsole();
+    }
+
+    bindEvents();
+    renderAll();
+  </script>
+</body>
+</html>
