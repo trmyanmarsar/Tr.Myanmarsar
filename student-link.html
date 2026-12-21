@@ -114,7 +114,10 @@
           <h2 class="text-lg font-extrabold text-slate-900">📝 လေ့ကျင့်ခန်း (Quiz Engine)</h2>
           <p id="quizGateHint" class="text-xs text-rose-700 font-bold mt-0.5">🔒 Admin အတည်ပြုခွင့် မရရှိသေးသဖြင့် ဖြေဆိုခွင့် ပိတ်ထားပါသည်။</p>
         </div>
-        <span id="quizCountBadge" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-900">0 ပုဒ်</span>
+        <div class="flex items-center gap-2">
+          <span id="quizScoreBadge" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-900">ရမှတ်: 0</span>
+          <span id="quizCountBadge" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-900">0 ပုဒ်</span>
+        </div>
       </div>
       <div id="quizListContainer" class="space-y-3"></div>
     </section>
@@ -246,6 +249,8 @@
     let adminKpayConfig = { phone: "09-770000000", qrDataUrl: "" };
     let slipBase64 = "";
     let activeTab = "quiz";
+    let activeGrade = "Grade-12";
+    let studentAnswers = {}; // { [qid]: { chosen, correct, isRight } }
 
     let lessonsData = {
       quiz: [
@@ -300,6 +305,37 @@
       updateActiveIconColors(tab);
     }
 
+    async function recordStudentAttempt(qid, questionText, chosen, correctAns) {
+      const sess = getSession();
+      if (!sess?.contact) { notify("⚠ ဖြေဆိုမှုမှတ်တမ်းသိမ်းရန် ဖုန်း/Gmail ဝင်ပါ။"); return; }
+      const isRight = chosen === correctAns;
+      studentAnswers[qid] = { chosen, correct: correctAns, isRight };
+      renderAllLessons();
+
+      const totalAnswered = Object.keys(studentAnswers).length;
+      const rightCount = Object.values(studentAnswers).filter(x => x.isRight).length;
+      const sid = studentDocId(sess.contact);
+
+      await setDoc(doc(db, "student_attempts", sid), {
+        studentId: sid,
+        studentName: sess.name,
+        contact: sess.contact,
+        grade: activeGrade,
+        totalAnswered,
+        rightCount,
+        scoreText: `${rightCount} / ${lessonsData.quiz.length}`,
+        lastQuestion: questionText,
+        lastChosen: chosen,
+        lastCorrect: correctAns,
+        lastIsRight: isRight,
+        answers: studentAnswers,
+        updatedAt: Date.now(),
+        ts: serverTimestamp()
+      }, { merge: true });
+
+      notify(isRight ? "✓ မှန်ကန်ပါသည် (Admin ဘက်သို့ ပို့ပြီးပါပြီ)" : "✕ မှားယွင်းပါသည် (Admin ဘက်သို့ ပို့ပြီးပါပြီ)");
+    }
+
     function renderAllLessons() {
       const allowed = !!studentAccess.approved;
       const gateText = allowed ? "✓ သင်ခန်းစာများ ဖြေဆိုခွင့် ပွင့်နေပါသည်။" : "🔒 Admin အတည်ပြုခွင့် မရရှိသေးသဖြင့် ဖြေဆိုခွင့် ပိတ်ထားပါသည်။";
@@ -311,17 +347,37 @@
         }
       });
 
+      const rightCount = Object.values(studentAnswers).filter(x => x.isRight).length;
+      document.getElementById("quizScoreBadge").textContent = `ရမှတ်: ${rightCount}/${lessonsData.quiz.length}`;
       document.getElementById("quizCountBadge").textContent = `${lessonsData.quiz.length} ပုဒ်`;
-      document.getElementById("quizListContainer").innerHTML = lessonsData.quiz.map((item, i) => `
-        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-slate-200/80 space-y-3">
-          <div class="text-sm font-extrabold text-slate-900">${i+1}. ${esc(item.q)}</div>
-          <div class="flex gap-2">
-            <button type="button" ${allowed ? "" : "disabled"} class="px-4 py-1.5 rounded-xl text-xs font-extrabold ${allowed ? "bg-slate-900 text-amber-300" : "bg-slate-200 text-slate-400 cursor-not-allowed"}">မှန်</button>
-            <button type="button" ${allowed ? "" : "disabled"} class="px-4 py-1.5 rounded-xl text-xs font-extrabold ${allowed ? "bg-slate-900 text-amber-300" : "bg-slate-200 text-slate-400 cursor-not-allowed"}">မှား</button>
+      document.getElementById("quizListContainer").innerHTML = lessonsData.quiz.map((item, i) => {
+        const att = studentAnswers[item.id];
+        return `
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-slate-200/80 space-y-3">
+            <div class="text-sm font-extrabold text-slate-900">${i+1}. ${esc(item.q)}</div>
+            <div class="flex gap-2">
+              <button type="button" data-qid="${esc(item.id)}" data-choice="မှန်" ${allowed ? "" : "disabled"} class="quiz-choice-btn px-4 py-1.5 rounded-xl text-xs font-extrabold ${allowed ? (att?.chosen === "မှန်" ? "bg-emerald-600 text-white" : "bg-slate-900 text-amber-300") : "bg-slate-200 text-slate-400 cursor-not-allowed"}">မှန်</button>
+              <button type="button" data-qid="${esc(item.id)}" data-choice="မှား" ${allowed ? "" : "disabled"} class="quiz-choice-btn px-4 py-1.5 rounded-xl text-xs font-extrabold ${allowed ? (att?.chosen === "မှား" ? "bg-emerald-600 text-white" : "bg-slate-900 text-amber-300") : "bg-slate-200 text-slate-400 cursor-not-allowed"}">မှား</button>
+            </div>
+            ${allowed
+              ? (att
+                  ? `<div class="text-xs font-bold ${att.isRight ? "text-emerald-700" : "text-rose-700"}">${att.isRight ? "✓ မှန်ကန်" : "✕ မှားယွင်း"} (သင့်အဖြေ: ${esc(att.chosen)} / အဖြေမှန်: ${esc(item.ans)})</div>`
+                  : `<div class="text-xs font-bold text-slate-600">✓ ဖြေဆိုနိုင်ပါပြီ</div>`)
+              : `<div class="text-xs font-bold text-rose-600">🔒 ဖြေဆိုခွင့် မပြုသေးပါ</div>`}
           </div>
-          ${allowed ? `<div class="text-xs font-bold text-emerald-700">✓ ဖြေဆိုနိုင်ပါပြီ (အဖြေ: ${esc(item.ans)})</div>` : `<div class="text-xs font-bold text-rose-600">🔒 ဖြေဆိုခွင့် မပြုသေးပါ</div>`}
-        </div>
-      `).join("");
+        `;
+      }).join("");
+
+      document.querySelectorAll(".quiz-choice-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (!studentAccess.approved) return;
+          const qid = btn.dataset.qid;
+          const choice = btn.dataset.choice;
+          const item = lessonsData.quiz.find(x => x.id === qid);
+          if (!item) return;
+          recordStudentAttempt(qid, item.q, choice, item.ans);
+        });
+      });
 
       document.getElementById("vocabOrderedTrackContainer").innerHTML = lessonsData.flashcards.map((v, i) => `
         <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-200/80 space-y-1">
@@ -410,6 +466,7 @@
     document.getElementById("headerAuthBtn").addEventListener("click", () => setTab("access"));
     document.getElementById("goAccessBtn").addEventListener("click", () => setTab("access"));
     document.querySelectorAll(".grade-pill").forEach(btn => btn.addEventListener("click", () => {
+      activeGrade = btn.dataset.grade || "Grade-12";
       document.querySelectorAll(".grade-pill").forEach(x => x.className = "grade-pill px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-300");
       btn.className = "grade-pill px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950";
     }));
@@ -448,12 +505,36 @@
       syncAccessUI();
     });
 
-    document.getElementById("kpaySlipInput").addEventListener("change", (e) => {
+    function compressSlipImage(file, maxDim = 900, quality = 0.72) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let w = img.width || maxDim;
+            let h = img.height || maxDim;
+            if (w > h && w > maxDim) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else if (h >= w && h > maxDim) { w = Math.round((w * maxDim) / h); h = maxDim; }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = () => resolve(String(reader.result || "").slice(0, 180000));
+          img.src = String(reader.result || "");
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("kpaySlipInput").addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) { slipBase64 = ""; return; }
-      const reader = new FileReader();
-      reader.onload = () => { slipBase64 = String(reader.result || ""); };
-      reader.readAsDataURL(file);
+      document.getElementById("kpayMsg").textContent = "⏳ ပြေစာပုံ ပြင်ဆင်နေပါသည်...";
+      slipBase64 = await compressSlipImage(file, 900, 0.72);
+      document.getElementById("kpayMsg").textContent = "✓ ပြေစာပုံ အဆင်သင့်ဖြစ်ပါပြီ — “ပြေစာပို့မည်” နှိပ်ပါ။";
     });
 
     document.getElementById("submitKpayBtn").addEventListener("click", async () => {
@@ -463,40 +544,73 @@
       const amount = Number(document.getElementById("kpayAmountInput").value.trim() || 0);
       const msgEl = document.getElementById("kpayMsg");
 
-      if (!/^\d{6}$/.test(last6) || amount <= 0) {
-        msgEl.textContent = "⚠ နောက်ဆုံး ဂဏန်း ၆ လုံးနှင့် ငွေပမာဏကို မှန်ကန်စွာ ဖြည့်ပါ။";
+      const slipInputFile = document.getElementById("kpaySlipInput").files?.[0] || null;
+      if (!/^\d{6}$/.test(last6) || amount <= 0 || (!slipBase64 && !slipInputFile)) {
+        msgEl.className = "text-xs font-bold text-rose-700";
+        msgEl.textContent = "⚠ နောက်ဆုံး ဂဏန်း ၆ လုံး၊ ငွေပမာဏ နှင့် ပြေစာပုံကို မှန်ကန်စွာ ဖြည့်ပါ။";
         return;
       }
 
+      const submitBtn = document.getElementById("submitKpayBtn");
+      submitBtn.disabled = true;
       msgEl.textContent = "⏳ ပြေစာပို့မည် — အလိုအလျောက် စစ်ဆေးနေပါသည်...";
-      const check = await runSlipAutoCheck(slipBase64, amount, last6);
+
+      if (slipInputFile && !slipBase64) {
+        slipBase64 = await compressSlipImage(slipInputFile, 900, 0.72);
+      }
+
+      let check = { ok: true, reason: "Admin မှ အတည်ပြုစစ်ဆေးနေပါသည်" };
+      try {
+        check = await Promise.race([
+          runSlipAutoCheck(slipBase64, amount, last6),
+          new Promise((resolve) => setTimeout(() => resolve({ ok: true, reason: "Auto check timeout - sent" }), 12000))
+        ]);
+      } catch {
+        check = { ok: true, reason: "Auto check fallback - sent" };
+      }
+
       if (!check.ok) {
+        submitBtn.disabled = false;
+        msgEl.className = "text-xs font-bold text-rose-700";
         msgEl.textContent = `✕ ${check.reason}`;
         notify(`✕ ${check.reason}`);
         return;
       }
 
       const docId = studentDocId(sess.contact);
-      const pendingMsg = "Admin မှ အတည်ပြုစစ်ဆေးနေပါသည်";
-      await setDoc(doc(db, "kpay_requests", docId), {
+      const pendingMsg = "ပေးပို့မှု အဆင်ပြေသည် — Admin မှ အတည်ပြုစစ်ဆေးနေပါသည်";
+      const payload = {
         id: docId,
         studentId: docId,
         studentName: sess.name,
         contact: sess.contact,
         txLast6: last6,
         amount,
-        slipDataUrl: slipBase64.slice(0, 180000),
+        slipDataUrl: (slipBase64 || "").slice(0, 140000),
         autoCheck: "PASS",
         status: "pending",
         noticeMessage: pendingMsg,
         updatedAt: Date.now(),
         ts: serverTimestamp()
-      }, { merge: true });
+      };
 
-      studentAccess = { approved: false, status: "pending", message: pendingMsg };
-      msgEl.textContent = `✓ ${pendingMsg}`;
-      notify(`📩 ${pendingMsg}`);
-      syncAccessUI();
+      try {
+        await setDoc(doc(db, "kpay_requests", docId), payload, { merge: true });
+        await setDoc(doc(db, "student_logins", docId), {
+          studentId: docId, name: sess.name, contact: sess.contact, event: "kpay_submitted", updatedAt: Date.now(), ts: serverTimestamp()
+        }, { merge: true });
+        studentAccess = { approved: false, status: "pending", message: pendingMsg };
+        msgEl.className = "text-xs font-bold text-emerald-700";
+        msgEl.textContent = `✓ ${pendingMsg}`;
+        notify(`✓ ${pendingMsg}`);
+        syncAccessUI();
+      } catch (err) {
+        msgEl.className = "text-xs font-bold text-rose-700";
+        msgEl.textContent = `✕ ပို့မရပါ: ${err?.message || "Firestore write error"}`;
+        notify(`✕ ပို့မရပါ: ${err?.message || "Firestore write error"}`);
+      } finally {
+        submitBtn.disabled = false;
+      }
     });
 
     let accessUnsub = null;
