@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Tr.Myanmar — Admin စီမံခန့်ခွဲမှု</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root { color-scheme: light only; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans Myanmar', 'Plus Jakarta Sans', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      min-height: 100vh;
+    }
+  </style>
+</head>
+<body>
+  <header class="bg-slate-950 text-white border-b border-amber-400/30 sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-lg font-extrabold">Tr.Myanmar Admin</h1>
+          <span id="adminSyncBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Live Sync</span>
+        </div>
+        <p class="text-xs text-amber-200/80">KPay အတည်ပြုခြင်း နှင့် Lock ဖွင့်/ပိတ် စီမံခန့်ခွဲမှု</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">ကျောင်းသားဆိုက်ကြည့်ရန်</a>
+        <button type="button" id="adminLogoutBtn" class="hidden px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-600 text-white">ထွက်မည်</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <!-- Login Screen -->
+    <section id="adminLoginSection" class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200 max-w-md mx-auto space-y-4">
+      <div class="text-center space-y-1">
+        <div class="text-4xl">🛡️</div>
+        <h2 class="text-lg font-extrabold text-slate-900">Admin ဝင်ရောက်ရန်</h2>
+        <p class="text-xs text-slate-500">Admin Passcode ရိုက်ထည့်ပါ (Default: 2026)</p>
+      </div>
+      <input type="password" id="adminPasscodeInput" placeholder="Admin Passcode" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-amber-500" />
+      <p id="adminLoginError" class="hidden text-xs font-bold text-rose-600 text-center">Passcode မှားယွင်းနေပါသည်။</p>
+      <button type="button" id="adminLoginSubmitBtn" class="w-full py-3 rounded-xl text-sm font-extrabold bg-slate-900 text-amber-300 hover:bg-slate-800">ဝင်မည်</button>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="adminDashboardSection" class="hidden space-y-6">
+      <!-- 1. KPay Requests -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">💳 KPay ပြေစာ တောင်းဆိုမှုများ</h2>
+          <span id="kpayPendingCount" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900">0 စောင်</span>
+        </div>
+        <div id="kpayRequestsContainer" class="space-y-2.5 text-xs">
+          <div class="text-slate-500 py-4 text-center font-bold">ပြေစာများ ဖတ်ယူနေပါသည်...</div>
+        </div>
+      </div>
+
+      <!-- 2. Lock Controls -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow border border-slate-200 space-y-4">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">🔓 ခက်ဆစ် & အလင်္ကာ Lock ဖွင့်/ပိတ် (ကျောင်းသားအားလုံးအတွက်)</h2>
+        <div id="vocabLocksContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        <hr class="border-slate-100" />
+        <div id="chapterLocksContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, doc, onSnapshot, setDoc, collection, deleteField } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCHGtodKq7OyBOX_KNGXnxVi1NtjsF1RL0",
+      authDomain: "trmyanmar.firebaseapp.com",
+      projectId: "trmyanmar",
+      storageBucket: "trmyanmar.firebasestorage.app",
+      messagingSenderId: "866763761523",
+      appId: "1:866763761523:web:0b9c9d08c3646d32654706"
+    };
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const sharedDocRef = doc(db, "trmyanmar_state", "shared_v1");
+
+    const ADMIN_PASSCODE = "2026";
+    let isLoggedIn = false;
+    let sharedState = { adminVocabLocks: {}, adminChapterLocks: {}, vocabData: [], chaptersData: [] };
+
+    function esc(v) { return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+    function setLoggedIn(val) {
+      isLoggedIn = val;
+      document.getElementById("adminLoginSection").classList.toggle("hidden", val);
+      document.getElementById("adminDashboardSection").classList.toggle("hidden", !val);
+      document.getElementById("adminLogoutBtn").classList.toggle("hidden", !val);
+      if (val) renderLocks();
+    }
+
+    document.getElementById("adminLoginSubmitBtn").addEventListener("click", () => {
+      const val = document.getElementById("adminPasscodeInput").value.trim();
+      if (val === ADMIN_PASSCODE) {
+        document.getElementById("adminLoginError").classList.add("hidden");
+        document.getElementById("adminPasscodeInput").value = "";
+        setLoggedIn(true);
+      } else {
+        document.getElementById("adminLoginError").classList.remove("hidden");
+      }
+    });
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => setLoggedIn(false));
+
+    function renderLocks() {
+      const vCont = document.getElementById("vocabLocksContainer");
+      const cCont = document.getElementById("chapterLocksContainer");
+      const vData = sharedState.vocabData || [];
+      const cData = sharedState.chaptersData || [];
+
+      vCont.innerHTML = vData.length ? vData.map((t, i) => {
+        const ov = sharedState.adminVocabLocks?.[t.id];
+        return `<div class="flex items-center justify-between rounded-2xl border border-slate-200 px-3.5 py-2.5 bg-slate-50">
+          <div class="text-xs font-extrabold truncate pr-2">🃏 ${i+1}. ${esc(t.chapter)}</div>
+          <button type="button" data-vlock="${esc(t.id)}" class="vlock-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold shrink-0 ${ov === true ? "bg-emerald-600 text-white" : (ov === false ? "bg-rose-600 text-white" : "bg-slate-200 text-slate-700")}">${ov === true ? "🔓 Force Open" : (ov === false ? "🔒 Force Lock" : "Auto")}</button>
+        </div>`;
+      }).join("") : `<div class="text-xs text-slate-500">ခက်ဆစ်စာရင်း မတွေ့သေးပါ။</div>`;
+
+      cCont.innerHTML = cData.length ? cData.map((ch, i) => {
+        const ov = sharedState.adminChapterLocks?.[ch.id];
+        return `<div class="flex items-center justify-between rounded-2xl border border-slate-200 px-3.5 py-2.5 bg-slate-50">
+          <div class="text-xs font-extrabold truncate pr-2">✨ ${i+1}. ${esc(ch.chapter)}</div>
+          <button type="button" data-chlock="${esc(ch.id)}" class="chlock-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold shrink-0 ${ov === true ? "bg-emerald-600 text-white" : (ov === false ? "bg-rose-600 text-white" : "bg-slate-200 text-slate-700")}">${ov === true ? "🔓 Force Open" : (ov === false ? "🔒 Force Lock" : "Auto")}</button>
+        </div>`;
+      }).join("") : `<div class="text-xs text-slate-500">အလင်္ကာစာရင်း မတွေ့သေးပါ။</div>`;
+
+      vCont.querySelectorAll(".vlock-btn").forEach(btn => btn.addEventListener("click", async () => {
+        const id = btn.dataset.vlock; const cur = sharedState.adminVocabLocks?.[id];
+        const nextVal = cur === true ? false : (cur === false ? deleteField() : true);
+        await setDoc(sharedDocRef, { adminVocabLocks: { [id]: nextVal } }, { merge: true });
+      }));
+      cCont.querySelectorAll(".chlock-btn").forEach(btn => btn.addEventListener("click", async () => {
+        const id = btn.dataset.chlock; const cur = sharedState.adminChapterLocks?.[id];
+        const nextVal = cur === true ? false : (cur === false ? deleteField() : true);
+        await setDoc(sharedDocRef, { adminChapterLocks: { [id]: nextVal } }, { merge: true });
+      }));
+    }
+
+    onSnapshot(sharedDocRef, (snap) => {
+      if (snap.exists()) {
+        const d = snap.data();
+        sharedState.adminVocabLocks = d.adminVocabLocks || {};
+        sharedState.adminChapterLocks = d.adminChapterLocks || {};
+        sharedState.vocabData = d.vocabData || [];
+        sharedState.chaptersData = d.chaptersData || [];
+        if (isLoggedIn) renderLocks();
+      }
+    });
+
+    onSnapshot(collection(db, "kpay_requests"), (snap) => {
+      const items = [];
+      snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+      items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const pendingCount = items.filter(x => x.status === "pending").length;
+      document.getElementById("kpayPendingCount").textContent = `စောင့်ဆိုင်းနေဆဲ ${pendingCount} စောင်`;
+      const cont = document.getElementById("kpayRequestsContainer");
+      cont.innerHTML = items.length ? items.map(it => {
+        const stColor = it.status === "approved" ? "bg-emerald-100 text-emerald-800" : (it.status === "rejected" ? "bg-rose-100 text-rose-800" : "bg-amber-100 text-amber-900");
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-slate-200 p-4 bg-slate-50">
+            <div class="space-y-1">
+              <div class="font-extrabold text-slate-900">${esc(it.studentName)} • ${esc(it.phone)} <span class="ml-1 px-2 py-0.5 rounded-full text-[10px] ${stColor}">${esc(it.status)}</span></div>
+              <div class="text-slate-600">TX: <strong>${esc(it.txLast6)}</strong> • ပမာဏ: <strong>${esc(it.amount)} ကျပ်</strong> • ${esc(it.grade || "Grade-12")}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-id="${esc(it.id)}" data-st="approved" class="kpay-act px-3 py-1.5 rounded-xl font-extrabold bg-emerald-600 text-white hover:bg-emerald-500">✓ အတည်ပြုမည်</button>
+              <button type="button" data-id="${esc(it.id)}" data-st="rejected" class="kpay-act px-3 py-1.5 rounded-xl font-extrabold bg-rose-600 text-white hover:bg-rose-500">✕ ပယ်ချမည်</button>
+            </div>
+          </div>`;
+      }).join("") : `<div class="text-slate-500 py-4 text-center font-bold">KPay ပြေစာ တောင်းဆိုမှု မရှိသေးပါ။</div>`;
+
+      cont.querySelectorAll(".kpay-act").forEach(btn => btn.addEventListener("click", async () => {
+        await setDoc(doc(db, "kpay_requests", btn.dataset.id), { status: btn.dataset.st, updatedAt: Date.now() }, { merge: true });
+      }));
+    });
+  </script>
+</body>
+</html>

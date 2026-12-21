@@ -2,13 +2,13 @@
 <html lang="my">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light only" />
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Tr.Myanmar" />
-  <title>Tr.Myanmar — မြန်မာစာ လေ့ကျင့်ရေးသင်ထောက်ကူ</title>
+  <title>Tr.Myanmar — မြန်မာစာ လေ့ကျင့်ရေးသင်ထောက်ကူ (ကျောင်းသား)</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,6 +35,11 @@
   <style>
     :root { color-scheme: light only; }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
     body {
       font-family: 'Noto Sans Myanmar', 'Plus Jakarta Sans', sans-serif;
       background-color: #faf8f5;
@@ -80,8 +85,8 @@
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
               <span id="syncStatusText">Live Sync Ready</span>
             </span>
-            <span id="adminBadge" class="hidden inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">
-              🛡️ Admin Mode
+            <span id="paidBadge" class="hidden inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950">
+              ✓ ဝင်ခွင့်ပွင့်ပြီး
             </span>
           </div>
           <p class="text-xs text-amber-200/90 font-medium">မြန်မာစာ လေ့ကျင့်ရေးသင်ထောက်ကူ • Grade 10 / 11 / 12</p>
@@ -95,7 +100,7 @@
           <button type="button" data-grade="Grade-12" class="grade-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-amber-500 text-slate-950">G-12</button>
         </div>
         <button type="button" id="headerAccountBtn" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 shadow transition">
-          <span>🔐</span><span id="headerAccountLabel">အကောင့်ဝင်ရန်</span>
+          <span>🎓</span><span id="headerAccountLabel">အကောင့်ဝင်ရန်</span>
         </button>
       </div>
     </div>
@@ -103,12 +108,11 @@
     <nav class="hidden md:block border-t border-slate-800/90 bg-slate-900/75">
       <div class="max-w-7xl mx-auto px-6 flex items-center justify-between gap-2">
         <div class="flex items-center gap-1 py-1.5 overflow-x-auto no-scrollbar">
-          <button type="button" data-tab="quiz" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-amber-500 text-slate-950"><span id="navQuizIcon">📝</span><span>လေ့ကျင့်ခန်း (Quiz)</span></button>
+          <button type="button" data-tab="quiz" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-amber-500 text-slate-950"><span>📝</span><span>လေ့ကျင့်ခန်း (Quiz)</span></button>
           <button type="button" data-tab="flashcards" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-200 hover:bg-slate-800"><span id="navVocabIcon">🔒</span><span>ခက်ဆစ်ကတ်များ</span></button>
           <button type="button" data-tab="alinka" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-200 hover:bg-slate-800"><span id="navAlinkarIcon">🔒</span><span>အလင်္ကာ / မှတ်စု</span></button>
-          <button type="button" data-tab="pastpapers" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-200 hover:bg-slate-800"><span>📚</span> မေးခွန်းဟောင်း (၂၀၂၄-၂၀၂၆+)</button>
-          <button type="button" data-tab="access" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-200 hover:bg-slate-800"><span>💳</span> ဝင်ခွင့် & KPay ပြေစာ</button>
-          <button type="button" data-tab="admin" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-200 hover:bg-slate-800"><span>🛡️</span> Admin စီမံခန့်ခွဲမှု</button>
+          <button type="button" data-tab="pastpapers" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-200 hover:bg-slate-800"><span>📚</span><span>မေးခွန်းဟောင်း (၂၀၂၄-၂၀၂၆)</span></button>
+          <button type="button" data-tab="access" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-200 hover:bg-slate-800"><span>💳</span><span>ဝင်ခွင့် & KPay ပြေစာ</span></button>
         </div>
         <div class="text-[11px] text-slate-300 font-medium whitespace-nowrap">
           လက်ရှိအတန်း: <strong id="headerCurrentGrade" class="text-amber-400">Grade-12</strong>
@@ -128,10 +132,7 @@
               ဖိုင်အားလုံးမှ မှား/မှန် • ကွက်လပ်ဖြည့် • ရွေးချယ်မေးခွန်းများ စုစည်းထားမှု • သင်ခန်းစာအလိုက် စစ်ထုတ်နိုင်သည်။
             </p>
           </div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <span id="quizCountBadge" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300">0 ပုဒ်</span>
-            <button type="button" id="addQuizBtn" class="hidden px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-amber-300">+ မေးခွန်းအသစ်ထည့်ရန်</button>
-          </div>
+          <span id="quizCountBadge" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300 self-start">0 ပုဒ်</span>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -158,13 +159,10 @@
           <div>
             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">🃏 ခက်ဆစ်ကတ်များ (Grade-12)</h2>
             <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
-              စကားပြေ ၈ ပိုင်း (28,21,15,20,14,6,15,37) + ကဗျာ ၈ ပိုင်း (27,11,24,20,12,17,13,25) + ရေသည်ပြဇာတ် (157) • <strong>80 / 100 မှတ်</strong> အောင်မှတ်။
+              စကားပြေ ၈ ပိုင်း + ကဗျာ ၈ ပိုင်း + ရေသည်ပြဇာတ် • <strong>80 / 100 မှတ်</strong> အောင်မှတ်။
             </p>
           </div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <span id="vocabProgressBadge" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300">🔒 ခက်ဆစ် 1 / 17 ပွင့်</span>
-            <button type="button" id="addVocabBtn" class="hidden px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-amber-300">+ ခက်ဆစ်ထည့်ရန်</button>
-          </div>
+          <span id="vocabProgressBadge" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300 self-start">🔒 ခက်ဆစ် 1 / 17 ပွင့်</span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" data-vsec="ALL" class="vocab-sec-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-amber-300">အားလုံး (၁၇ ပိုင်း)</button>
@@ -183,12 +181,11 @@
           <div>
             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">✨ အလင်္ကာ / မှတ်စု (Grade-12)</h2>
             <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
-              အလင်္ကာ ၅ မျိုး (5, 10, 16, 83, 34) နှင့် သင်ခန်းစာအလိုက် စကားပြေ ၈ ပိုင်း + ကဗျာ ၈ ပိုင်း + ရေသည်ပြဇာတ် (94) အလင်္ကာများ။
+              အလင်္ကာ ၅ မျိုး နှင့် သင်ခန်းစာအလိုက် စကားပြေ ၈ ပိုင်း + ကဗျာ ၈ ပိုင်း + ရေသည်ပြဇာတ် အလင်္ကာများ။
             </p>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
             <span id="alinkaScoreBadge" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300">🔒 မြည်သံစွဲ: 0 / 100</span>
-            <button type="button" id="addAlinkaBtn" class="hidden px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-amber-300">+ အလင်္ကာထည့်ရန်</button>
             <button type="button" data-alinka-view="types" class="alinka-view-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-amber-300">အလင်္ကာ ၅ မျိုး</button>
             <button type="button" data-alinka-view="chapters" class="alinka-view-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 border border-slate-200">သင်ခန်းစာအလိုက်အလင်္ကာများ</button>
           </div>
@@ -206,14 +203,11 @@
     <!-- 4. PAST PAPERS TAB -->
     <section id="tab-pastpapers" class="tab-panel hidden space-y-5 anim-up">
       <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-card border border-slate-200/80 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div>
-            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">📚 မေးခွန်းဟောင်းနှင့်အဖြေများ (၂၀၂၄ - ၂၀၂၆)</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
-              1. 2024 မေးခွန်းဟောင်းအပြည့်အစုံ • 2. 2025 မေးခွန်းဟောင်းအပြည့်အစုံ • 3. 2026 မေးခွန်းဟောင်းအပြည့်အစုံ
-            </p>
-          </div>
-          <button type="button" id="addPastPaperBtn" class="hidden px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-amber-300">+ မေးခွန်းဟောင်းထည့်ရန်</button>
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">📚 မေးခွန်းဟောင်းနှင့်အဖြေများ (၂၀၂၄ - ၂၀၂၆)</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            1. 2024 မေးခွန်းဟောင်းအပြည့်အစုံ • 2. 2025 မေးခွန်းဟောင်းအပြည့်အစုံ • 3. 2026 မေးခွန်းဟောင်းအပြည့်အစုံ
+          </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" data-year="2024" class="pp-year-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-amber-300">1. 2024 မေးခွန်းဟောင်းနှင့်အဖြေများ</button>
@@ -224,104 +218,83 @@
       <div id="pastPapersContainer" class="space-y-4"></div>
     </section>
 
+    <!-- 5. ACCESS & KPAY TAB -->
     <section id="tab-access" class="tab-panel hidden space-y-4 anim-up">
-      <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-200/80 space-y-4">
-        <h2 class="text-lg font-extrabold text-slate-900">💳 ဝင်ခွင့် & KPay ပြေစာ</h2>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          Grade-12 မြန်မာစာ သင်ထောက်ကူအပြည့်အစုံ (၂၀၂၄–၂၀၂၆ မေးခွန်းဟောင်း၊ စကားပြေ ၈ ပိုင်း + ကဗျာ ၈ ပိုင်း + ရေသည်ပြဇာတ် ခက်ဆစ်နှင့် အလင်္ကာများ) ကို လေ့လာရန် KPay ပြေစာပေးပို့ပြီး Admin ထံမှ ဝင်ခွင့်ရယူနိုင်ပါသည်။
-        </p>
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-slate-200/80 space-y-5">
+        <div class="space-y-1">
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">💳 ဝင်ခွင့် & KPay ပြေစာပေးပို့ရန်</h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Grade-12 မြန်မာစာ သင်ထောက်ကူအပြည့်အစုံကို လေ့လာရန် အရင်ဆုံး <strong>အကောင့်ဝင်</strong> ပြီး KPay ငွေလွှဲပြေစာ အချက်အလက်ကို ပေးပို့ပါ။ Admin အတည်ပြုပြီးသည်နှင့် Lock အားလုံး အလိုအလျောက် ပွင့်သွားပါမည်။
+          </p>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 space-y-1">
             <div class="font-extrabold text-amber-950">📌 ဆရာ ဦးရန်နောင်စိုး (B.A, M.A - Myanmar)</div>
             <p class="text-slate-700">Grade-10 / Grade-11 / Grade-12 မြန်မာစာ သင်ကြားရေး</p>
           </div>
           <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-1">
-            <div class="font-extrabold text-slate-900">🛡️ Admin Lock & Content Sync</div>
-            <p class="text-slate-700">ခက်ဆစ်နှင့် အလင်္ကာ Lock များကို Admin Tab မှ တိုက်ရိုက်ထိန်းချုပ်နိုင်သည်။</p>
+            <div class="font-extrabold text-slate-900">🔐 လက်ရှိ အကောင့်အခြေအနေ</div>
+            <p id="accessStatusSummary" class="text-slate-700 font-bold">အကောင့် မဝင်ရသေးပါ။</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-4">
+          <h3 class="text-sm font-extrabold text-slate-900">📤 KPay ပြေစာ တင်ရန် Form</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-700 mb-1">ငွေလွှဲသူ အမည်</label>
+              <input id="kpaySenderName" type="text" placeholder="ဥပမာ - မောင်မောင်" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:outline-none focus:border-amber-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Transaction ID / နောက်ဆုံး ၆ လုံး</label>
+              <input id="kpayTxLast6" type="text" placeholder="ဥပမာ - 123456" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:outline-none focus:border-amber-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-700 mb-1">ငွေပမာဏ (ကျပ်)</label>
+              <input id="kpayAmount" type="number" placeholder="ဥပမာ - 10000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:outline-none focus:border-amber-500" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" id="submitKpayBtn" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow">
+              ✓ ပြေစာ ပေးပို့မည်
+            </button>
+            <button type="button" id="openLoginFromKpayBtn" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-amber-300">
+              🎓 အကောင့်ဝင် / ပြောင်းမည်
+            </button>
+            <span id="kpayStatusMsg" class="text-xs font-bold text-slate-700"></span>
           </div>
         </div>
       </div>
     </section>
-
-    <section id="tab-admin" class="tab-panel hidden space-y-5 anim-up">
-      <div id="adminPanelRoot" class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-slate-200/80 space-y-5"></div>
-    </section>
   </main>
 
+  <!-- Mobile Bottom Nav (Student - 5 tabs, no Admin) -->
   <nav class="md:hidden fixed bottom-3 left-3 right-3 z-40 rounded-2xl bg-slate-950/95 backdrop-blur-md border border-amber-400/25 shadow-luxury px-1.5 py-1.5 flex items-center justify-around text-white">
-    <button type="button" data-tab="quiz" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold transition bg-amber-400/20 text-amber-400 ring-1 ring-amber-400/50"><span id="mnavQuizIcon" class="text-base">📝</span><span>လေ့ကျင့်ခန်း</span></button>
+    <button type="button" data-tab="quiz" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold transition bg-amber-400/20 text-amber-400 ring-1 ring-amber-400/50"><span class="text-base">📝</span><span>လေ့ကျင့်ခန်း</span></button>
     <button type="button" data-tab="flashcards" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold transition"><span id="mnavVocabIcon" class="text-base">🔒</span><span>ခက်ဆစ်</span></button>
     <button type="button" data-tab="alinka" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold transition"><span id="mnavAlinkarIcon" class="text-base">🔒</span><span>အလင်္ကာ</span></button>
     <button type="button" data-tab="pastpapers" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold transition"><span class="text-base">📚</span><span>ဟောင်း</span></button>
     <button type="button" data-tab="access" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold transition"><span class="text-base">💳</span><span>KPay</span></button>
-    <button type="button" data-tab="admin" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold transition"><span class="text-base">🛡️</span><span>Admin</span></button>
   </nav>
 
-  <!-- Admin Login Modal -->
-  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- Student Login Modal -->
+  <div id="studentLoginModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-luxury border border-amber-300/60 space-y-4 anim-up">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-slate-900">🔐 Admin ဝင်ရောက်ရန်</h3>
-        <button type="button" id="closeAdminModalBtn" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+        <h3 class="text-base font-extrabold text-slate-900">🎓 ကျောင်းသား အကောင့်ဝင်ရန်</h3>
+        <button type="button" id="closeStudentLoginBtn" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
       </div>
-      <input type="password" id="adminPasscodeInput" placeholder="Admin Passcode (2026)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-amber-500" />
-      <p id="adminLoginError" class="hidden text-xs font-bold text-rose-600">Passcode မှားယွင်းနေပါသည်။</p>
-      <div class="flex items-center justify-end gap-2">
-        <button type="button" id="cancelAdminModalBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">မလုပ်တော့ပါ</button>
-        <button type="button" id="submitAdminLoginBtn" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-amber-300">ဝင်မည်</button>
+      <div class="space-y-2.5">
+        <input type="text" id="studentNameInput" placeholder="ကျောင်းသား အမည် (ဥပမာ - အောင်အောင်)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-amber-500" />
+        <input type="tel" id="studentPhoneInput" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09xxxxxxxxx)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-amber-500" />
       </div>
-    </div>
-  </div>
-
-  <!-- Universal Admin Edit & HTML Snippet Modal -->
-  <div id="editModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-luxury border border-amber-300/60 space-y-4 anim-up max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h3 id="editModalTitle" class="text-base font-extrabold text-slate-900">✏️ Edit လုပ်ရန်</h3>
-        <button type="button" id="closeEditModalBtn" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
-      </div>
-      <div class="space-y-3">
-        <div>
-          <label id="editLabel1" class="block text-xs font-extrabold text-slate-700 mb-1">ခေါင်းစဉ် / ပုဒ်</label>
-          <input type="text" id="editInput1" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-amber-500" />
-        </div>
-        <div id="editChapterWrap" class="hidden">
-          <label class="block text-xs font-extrabold text-slate-700 mb-1">သင်ခန်းစာ</label>
-          <select id="editChapterSelect" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold"></select>
-        </div>
-        <div id="editSourceWrap" class="hidden">
-          <label class="block text-xs font-extrabold text-slate-700 mb-1">အရင်းအမြစ်</label>
-          <select id="editSourceSelect" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold">
-            <option value="သင်ရိုးစာအုပ်များမှ">သင်ရိုးစာအုပ်များမှ</option>
-            <option value="မေးခွန်း file များမှ">မေးခွန်း file များမှ</option>
-          </select>
-        </div>
-        <div id="editPartWrap" class="hidden">
-          <label class="block text-xs font-extrabold text-slate-700 mb-1">အပိုင်း</label>
-          <input type="text" id="editPartInput" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
-        </div>
-        <div id="editOptsWrap" class="hidden">
-          <label class="block text-xs font-extrabold text-slate-700 mb-1">ရွေးချယ်စရာများ (ကော်မာခွဲရန်)</label>
-          <input type="text" id="editOptsInput" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-        </div>
-        <div id="editAnsWrap" class="hidden">
-          <label class="block text-xs font-extrabold text-slate-700 mb-1">အဖြေမှန်</label>
-          <input type="text" id="editAnsInput" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
-        </div>
-        <div>
-          <label id="editLabel2" class="block text-xs font-extrabold text-slate-700 mb-1">ရှင်းပြချက် / အဓိပ္ပာယ်</label>
-          <textarea id="editInput2" rows="3" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500"></textarea>
-        </div>
-        <div id="editHtmlWrap">
-          <label class="block text-xs font-extrabold text-slate-700 mb-1">HTML Code Snippet (သက်ဆိုင်ရာ Tab အလိုက် ထပ်ထည့်ရန်)</label>
-          <textarea id="editHtmlInput" rows="3" placeholder='<div class="rounded-2xl bg-amber-50 p-3 text-xs font-bold">...</div>' class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-mono text-xs focus:outline-none focus:border-amber-500"></textarea>
-        </div>
-      </div>
-      <div class="flex items-center justify-between gap-2 pt-1">
-        <button type="button" id="deleteEditModalBtn" class="hidden px-3.5 py-2 rounded-xl text-xs font-extrabold bg-rose-50 text-rose-700 border border-rose-200">🗑️ ဖျက်မည်</button>
+      <p id="studentLoginError" class="hidden text-xs font-bold text-rose-600">အမည်နှင့် ဖုန်းနံပါတ်ကို ပြည့်စုံစွာ ဖြည့်ပါ။</p>
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" id="logoutStudentBtn" class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">ထွက်မည်</button>
         <div class="flex items-center gap-2 ml-auto">
-          <button type="button" id="cancelEditModalBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">မလုပ်တော့ပါ</button>
-          <button type="button" id="saveEditModalBtn" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950">💾 သိမ်းမည်</button>
+          <button type="button" id="cancelStudentLoginBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">ပိတ်မည်</button>
+          <button type="button" id="saveStudentLoginBtn" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-amber-300">ဝင်မည်</button>
         </div>
       </div>
     </div>
@@ -329,7 +302,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getFirestore, doc, onSnapshot, setDoc, deleteField } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, doc, onSnapshot, setDoc, collection, query, where } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCHGtodKq7OyBOX_KNGXnxVi1NtjsF1RL0",
@@ -343,34 +316,20 @@
     const db = getFirestore(app);
     const sharedDocRef = doc(db, "trmyanmar_state", "shared_v1");
 
-    const ADMIN_PASSCODE = "2026";
     const PASS_SCORE = 80;
-    const STORAGE_KEY = "tr_myanmar_app_v26_exact_counts_html";
+    const STORAGE_KEY = "tr_myanmar_student_v1";
+    const STUDENT_AUTH_KEY = "tr_myanmar_student_auth_v1";
 
     const VOCAB_COUNTS = {
       prose: [
-        ["ညောင်ရမ်းကြီးသမီး", 28],
-        ["သစ္စာနှင့်ပညာ", 21],
-        ["ခေတ်", 15],
-        ["မလုပ်မစား", 20],
-        ["စာဘူးတောင်း", 14],
-        ["ဦးဖေမောင်တင်", 6],
-        ["အဖြူနှင့်အနက်", 15],
-        ["စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း", 37]
+        ["ညောင်ရမ်းကြီးသမီး", 28], ["သစ္စာနှင့်ပညာ", 21], ["ခေတ်", 15], ["မလုပ်မစား", 20],
+        ["စာဘူးတောင်း", 14], ["ဦးဖေမောင်တင်", 6], ["အဖြူနှင့်အနက်", 15], ["စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း", 37]
       ],
       poem: [
-        ["ပေါ်နွေလလျှင်", 27],
-        ["ငါ့ကိုလွယ် အမယ်ကြီးနှင့်", 11],
-        ["ဩဝါဒထူးပျို့", 24],
-        ["ပေါင်းရှစ်ယောက် ကောက်စိုက်သူ", 20],
-        ["အညာမင်္ဂလာဆောင်", 12],
-        ["ကမ္ဗောဇသို့", 17],
-        ["လက်ဖက်ရည်ကြမ်းဝိုင်း", 13],
-        ["ပဒေသာလက်ရာ", 25]
+        ["ပေါ်နွေလလျှင်", 27], ["ငါ့ကိုလွယ် အမယ်ကြီးနှင့်", 11], ["ဩဝါဒထူးပျို့", 24], ["ပေါင်းရှစ်ယောက် ကောက်စိုက်သူ", 20],
+        ["အညာမင်္ဂလာဆောင်", 12], ["ကမ္ဗောဇသို့", 17], ["လက်ဖက်ရည်ကြမ်းဝိုင်း", 13], ["ပဒေသာလက်ရာ", 25]
       ],
-      play: [
-        ["ရေသည်ပြဇာတ်", 157]
-      ]
+      play: [["ရေသည်ပြဇာတ်", 157]]
     };
 
     const ALINKAR_TYPE_COUNTS = [
@@ -383,119 +342,65 @@
 
     const ALINKAR_CHAPTER_COUNTS = {
       prose: [
-        ["ညောင်ရမ်းကြီးသမီး", 5],
-        ["သစ္စာနှင့်ပညာ", 6],
-        ["ခေတ်", 16],
-        ["မလုပ်မစား", 13],
-        ["စာဘူးတောင်း", 16],
-        ["ဦးဖေမောင်တင်", 0],
-        ["အဖြူနှင့်အနက်", 6],
-        ["စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း", 6]
+        ["ညောင်ရမ်းကြီးသမီး", 5], ["သစ္စာနှင့်ပညာ", 6], ["ခေတ်", 16], ["မလုပ်မစား", 13],
+        ["စာဘူးတောင်း", 16], ["ဦးဖေမောင်တင်", 0], ["အဖြူနှင့်အနက်", 6], ["စိတ်ဓာတ်ရင့်ကျက်တည်ငြိမ်ခြင်း", 6]
       ],
       poem: [
-        ["ပေါ်နွေလလျှင်", 20],
-        ["ငါ့ကိုလွယ် အမယ်ကြီးနှင့်", 6],
-        ["ဩဝါဒထူးပျို့", 9],
-        ["ပေါင်းရှစ်ယောက် ကောက်စိုက်သူ", 8],
-        ["အညာမင်္ဂလာဆောင်", 4],
-        ["ကမ္ဗောဇသို့", 6],
-        ["လက်ဖက်ရည်ကြမ်းဝိုင်း", 8],
-        ["ပဒေသာလက်ရာ", 5]
+        ["ပေါ်နွေလလျှင်", 20], ["ငါ့ကိုလွယ် အမယ်ကြီးနှင့်", 6], ["ဩဝါဒထူးပျို့", 9], ["ပေါင်းရှစ်ယောက် ကောက်စိုက်သူ", 8],
+        ["အညာမင်္ဂလာဆောင်", 4], ["ကမ္ဗောဇသို့", 6], ["လက်ဖက်ရည်ကြမ်းဝိုင်း", 8], ["ပဒေသာလက်ရာ", 5]
       ],
-      play: [
-        ["ရေသည်ပြဇာတ်", 94]
-      ]
+      play: [["ရေသည်ပြဇာတ်", 94]]
     };
 
     const CHAPTERS_LIST = [
       "အခန်း-၁ မွမ်းမံသံများ", "အခန်း-၂ အပြောနည်းလမ်းများ", "အခန်း-၃ အပြောပရိယာယ်များ",
-      ...VOCAB_COUNTS.prose.map(x => x[0]),
-      ...VOCAB_COUNTS.poem.map(x => x[0]),
-      ...VOCAB_COUNTS.play.map(x => x[0]),
+      ...VOCAB_COUNTS.prose.map(x => x[0]), ...VOCAB_COUNTS.poem.map(x => x[0]), ...VOCAB_COUNTS.play.map(x => x[0]),
       "စာရေးသားခြင်းအခန်း"
     ];
 
     function expandVocabCards(chapter, section, totalCount, seeds = []) {
       const out = [];
       for (let i = 1; i <= totalCount; i++) {
-        const seed = seeds[i - 1];
-        out.push(seed || {
-          term: `${chapter} — ခက်ဆစ် အမှတ် (${i})`,
-          meaning: `${section} (${chapter}) ခက်ဆစ် နံပါတ် ${i} (မူရင်းဖိုင်မှ အဓိပ္ပာယ် ဖြည့်စွက်ရန်)`
-        });
+        out.push(seeds[i - 1] || { term: `${chapter} — ခက်ဆစ် အမှတ် (${i})`, meaning: `${section} (${chapter}) ခက်ဆစ် နံပါတ် ${i}` });
       }
       return out;
     }
-
     function expandAlinkarItems(chapter, section, totalCount, seeds = []) {
       const out = [];
       for (let i = 1; i <= totalCount; i++) {
-        const seed = seeds[i - 1];
-        out.push(seed || {
-          term: `${i}။ ${chapter} အလင်္ကာ (${i})`,
-          desc: `${section} (${chapter}) အလင်္ကာ အမှတ် ${i} (မူရင်းဖိုင်မှ ခွဲခြမ်းစိတ်ဖြာချက် ဖြည့်စွက်ရန်)`
-        });
+        out.push(seeds[i - 1] || { term: `${i}။ ${chapter} အလင်္ကာ (${i})`, desc: `${section} (${chapter}) အလင်္ကာ အမှတ် ${i}` });
       }
       return out;
     }
 
     const DEFAULT_QUIZ_DATA = {
       tf: [
-        { id: "tf-1", chapter: "အခန်း-၁ မွမ်းမံသံများ", source: "သင်ရိုးစာအုပ်များမှ", q: "အမျိုးသားများ၏ နိမ့်မြင့်သံသည် အမျိုးသမီးများ၊ ကလေးများထက် ယေဘုယျအားဖြင့် ပိုမိုမြင့်မားပြီး လေးနက်သည်။", ans: "မှား", note: "ယေဘုယျအားဖြင့် ပိုမိုနိမ့်ကျပြီး ပိုမို၍ လေးနက်သည်။", htmlSnippet: "" },
-        { id: "tf-2", chapter: "အခန်း-၂ အပြောနည်းလမ်းများ", source: "မေးခွန်း file များမှ", q: "တင်စားသောစကားလုံးများဖြင့် ပြောဆိုခြင်းသည် စကားလုံးရိုးရိုးထက် ပရိသတ်ကို ပိုမိုနားလည်စေနိုင်သည်။", ans: "မှား", note: "စကားလုံးရိုးရိုးဖြင့် ပြောဆိုခြင်းသည် ပိုမိုနားလည်စေနိုင်သည်။", htmlSnippet: "" },
-        { id: "tf-3", chapter: "အခန်း-၃ အပြောပရိယာယ်များ", source: "သင်ရိုးစာအုပ်များမှ", q: "အငြင်းပွားဖွယ်ရာကိစ္စများတွင် သဘောတူညီချက်များကို ဦးစွာဖော်ပြခြင်းက သဘောထားကွဲလွဲမှုကို လျော့နည်းစေသည်။", ans: "မှန်", note: "အပြောပရိယာယ် သဘောတရား။", htmlSnippet: "" },
-        { id: "tf-4", chapter: "ညောင်ရမ်းကြီးသမီး", source: "သင်ရိုးစာအုပ်များမှ", q: "ညောင်ရမ်းကြီးသမီး စကားပြေသည် ရှေးခေတ်မြန်မာ့ယဉ်ကျေးမှုနှင့် မိသားစုတန်ဖိုးကို ဖော်ညွှန်းသည်။", ans: "မှန်", note: "စကားပြေ အပိုင်း (၁)။", htmlSnippet: "" },
-        { id: "tf-5", chapter: "သစ္စာနှင့်ပညာ", source: "မေးခွန်း file များမှ", q: "သစ္စာနှင့်ပညာ စကားပြေတွင် သစ္စာတရားထက် ဥစ္စာဓနကိုသာ အဓိကထားသည်။", ans: "မှား", note: "သစ္စာနှင့်ပညာကို အဓိကထား ဖော်ပြသည်။", htmlSnippet: "" },
-        { id: "tf-6", chapter: "ရေသည်ပြဇာတ်", source: "မေးခွန်း file များမှ", q: "“ရတနာချဉ်ပေါင်” သည် ရေသည်ပြဇာတ်မှ ထင်ရှားသော ရူပကအလင်္ကာဖြစ်သည်။", ans: "မှန်", note: "အနှိုင်းခံနှင့် အနှိုင်း ထပ်တူပြုထားသည်။", htmlSnippet: "" }
+        { id: "tf-1", chapter: "အခန်း-၁ မွမ်းမံသံများ", source: "သင်ရိုးစာအုပ်များမှ", q: "အမျိုးသားများ၏ နိမ့်မြင့်သံသည် အမျိုးသမီးများ၊ ကလေးများထက် ယေဘုယျအားဖြင့် ပိုမိုမြင့်မားပြီး လေးနက်သည်။", ans: "မှား", note: "ယေဘုယျအားဖြင့် ပိုမိုနိမ့်ကျပြီး ပိုမို၍ လေးနက်သည်။" },
+        { id: "tf-2", chapter: "အခန်း-၂ အပြောနည်းလမ်းများ", source: "မေးခွန်း file များမှ", q: "တင်စားသောစကားလုံးများဖြင့် ပြောဆိုခြင်းသည် စကားလုံးရိုးရိုးထက် ပရိသတ်ကို ပိုမိုနားလည်စေနိုင်သည်။", ans: "မှား", note: "စကားလုံးရိုးရိုးဖြင့် ပြောဆိုခြင်းသည် ပိုမိုနားလည်စေနိုင်သည်။" },
+        { id: "tf-3", chapter: "ရေသည်ပြဇာတ်", source: "မေးခွန်း file များမှ", q: "“ရတနာချဉ်ပေါင်” သည် ရေသည်ပြဇာတ်မှ ထင်ရှားသော ရူပကအလင်္ကာဖြစ်သည်။", ans: "မှန်", note: "အနှိုင်းခံနှင့် အနှိုင်း ထပ်တူပြုထားသည်။" }
       ],
       fill: [
-        { id: "fl-1", chapter: "အခန်း-၁ မွမ်းမံသံများ", source: "မေးခွန်း file များမှ", q: "အသံကြိုးတုန်ခါမှု၏ကြိမ်နှုန်းသည် အသံကြိုး၏အလျား၊ ……… နှင့် တင်းအားတို့အပေါ် မူတည်သည်။", ans: "အထူအပါး", note: "၂၀၂၄ မေးခွန်းဟောင်း။", htmlSnippet: "" },
-        { id: "fl-2", chapter: "ညောင်ရမ်းကြီးသမီး", source: "သင်ရိုးစာအုပ်များမှ", q: "စွဲလမ်းတပ်မက်ခြင်းကင်းစွာ နေထိုင်ခြင်းကို ……… ဟု ခေါ်သည်။", ans: "တပ်ရာမဲ့", note: "ညောင်ရမ်းကြီးသမီး ခက်ဆစ်။", htmlSnippet: "" },
-        { id: "fl-3", chapter: "သစ္စာနှင့်ပညာ", source: "သင်ရိုးစာအုပ်များမှ", q: "ဦးခေါင်းမျှ မပေါ်ထွက်ခြင်းကို ……… ဟု ဆိုသည်။", ans: "ဦးမပြူ", note: "သစ္စာနှင့်ပညာ ခက်ဆစ်။", htmlSnippet: "" },
-        { id: "fl-4", chapter: "ခေတ်", source: "မေးခွန်း file များမှ", q: "အများနည်းတူ လိုက်လျောပြုမူဆောင်ရွက်ခြင်းကို ……… ဟု တင်စားသည်။", ans: "မိုးခါးရေသောက်", note: "ခေတ် ခက်ဆစ်။", htmlSnippet: "" },
-        { id: "fl-5", chapter: "မလုပ်မစား", source: "သင်ရိုးစာအုပ်များမှ", q: "လောကကြီးတွင် အသုံးမကျသူကို ……… ဟု ခေါ်သည်။", ans: "ဆန်ကုန်မြေလေး", note: "မလုပ်မစား ခက်ဆစ်။", htmlSnippet: "" },
-        { id: "fl-6", chapter: "ရေသည်ပြဇာတ်", source: "မေးခွန်း file များမှ", q: "“ပြာတောင်ကြီးပေါက်” သည် ……… အလင်္ကာဖြစ်သည်။", ans: "အတိသယဝုတ္တိ", note: "အလွန်အကြူး တင်စားထားသည်။", htmlSnippet: "" }
+        { id: "fl-1", chapter: "အခန်း-၁ မွမ်းမံသံများ", source: "မေးခွန်း file များမှ", q: "အသံကြိုးတုန်ခါမှု၏ကြိမ်နှုန်းသည် အသံကြိုး၏အလျား၊ ……… နှင့် တင်းအားတို့အပေါ် မူတည်သည်။", ans: "အထူအပါး", note: "၂၀၂၄ မေးခွန်းဟောင်း။" },
+        { id: "fl-2", chapter: "ညောင်ရမ်းကြီးသမီး", source: "သင်ရိုးစာအုပ်များမှ", q: "စွဲလမ်းတပ်မက်ခြင်းကင်းစွာ နေထိုင်ခြင်းကို ……… ဟု ခေါ်သည်။", ans: "တပ်ရာမဲ့", note: "ညောင်ရမ်းကြီးသမီး ခက်ဆစ်။" }
       ],
       mcq: [
-        { id: "mq-1", chapter: "အခန်း-၂ အပြောနည်းလမ်းများ", source: "မေးခွန်း file များမှ", q: "အသံကြည်လင်ပီသမှုရှိစေရန် မေးရိုးများကို ……… အနေအထားတွင် ထားရသည်။", opts: ["ပုံသေ", "ပွင့်နေသော", "တင်းတင်းကျပ်ကျပ်"], ans: "ပွင့်နေသော", note: "၂၀၂၄ မေးခွန်းဟောင်း။", htmlSnippet: "" },
-        { id: "mq-2", chapter: "အခန်း-၁ မွမ်းမံသံများ", source: "မေးခွန်း file များမှ", q: "အသံ၏ ပြင်းအားကို တိုင်းတာရာတွင် သုံးသော ယူနစ်မှာ အဘယ်နည်း။", opts: ["ဒက်စီဘယ်", "ကီလိုဂရမ်", "မီတာ"], ans: "ဒက်စီဘယ်", note: "၂၀၂၅ မေးခွန်းဟောင်း။", htmlSnippet: "" },
-        { id: "mq-3", chapter: "ရေသည်ပြဇာတ်", source: "မေးခွန်း file များမှ", q: "“ရတနာချဉ်ပေါင်” သည် မည်သည့်အလင်္ကာမျိုးနည်း။", opts: ["ရူပကအလင်္ကာ", "မြည်သံစွဲအလင်္ကာ", "ဥပမာအလင်္ကာ"], ans: "ရူပကအလင်္ကာ", note: "၂၀၂၆ မေးခွန်းဟောင်း။", htmlSnippet: "" },
-        { id: "mq-4", chapter: "မလုပ်မစား", source: "သင်ရိုးစာအုပ်များမှ", q: "“တကြုတ်ကြုတ်” သည် မည်သည့်အလင်္ကာမျိုးနည်း။", opts: ["မြည်သံစွဲအလင်္ကာ", "ဥပမာအလင်္ကာ", "ဝင်္ကဝုတ္တိအလင်္ကာ"], ans: "မြည်သံစွဲအလင်္ကာ", note: "အသံထည့်သွင်း ဖွဲ့ဆိုခြင်း။", htmlSnippet: "" }
+        { id: "mq-1", chapter: "အခန်း-၂ အပြောနည်းလမ်းများ", source: "မေးခွန်း file များမှ", q: "အသံကြည်လင်ပီသမှုရှိစေရန် မေးရိုးများကို ……… အနေအထားတွင် ထားရသည်။", opts: ["ပုံသေ", "ပွင့်နေသော", "တင်းတင်းကျပ်ကျပ်"], ans: "ပွင့်နေသော", note: "၂၀၂၄ မေးခွန်းဟောင်း။" },
+        { id: "mq-2", chapter: "ရေသည်ပြဇာတ်", source: "မေးခွန်း file များမှ", q: "“ရတနာချဉ်ပေါင်” သည် မည်သည့်အလင်္ကာမျိုးနည်း။", opts: ["ရူပကအလင်္ကာ", "မြည်သံစွဲအလင်္ကာ", "ဥပမာအလင်္ကာ"], ans: "ရူပကအလင်္ကာ", note: "၂၀၂၆ မေးခွန်းဟောင်း။" }
       ]
     };
 
     function buildDefaultVocabTracks() {
       const tracks = [];
-      VOCAB_COUNTS.prose.forEach(([chapter, count], i) => {
-        const seeds = chapter === "ညောင်ရမ်းကြီးသမီး"
-          ? [{ term: "တပ်ရာမဲ့", meaning: "စွဲလမ်းတပ်မက်ခြင်းကင်းစွာ၊ ငဲ့ကွက်မှုမရှိဘဲ။" }]
-          : chapter === "သစ္စာနှင့်ပညာ"
-          ? [{ term: "ဦးမပြူ", meaning: "ဦးခေါင်းမျှမပေါ်၊ မပေါ်ထွက်။" }]
-          : [];
-        tracks.push({ id: `voc-p-${i + 1}`, chapter, section: "စကားပြေ", targetCount: count, cards: expandVocabCards(chapter, "စကားပြေ", count, seeds), htmlSnippet: "" });
-      });
-      VOCAB_COUNTS.poem.forEach(([chapter, count], i) => {
-        tracks.push({ id: `voc-m-${i + 1}`, chapter, section: "ကဗျာ", targetCount: count, cards: expandVocabCards(chapter, "ကဗျာ", count), htmlSnippet: "" });
-      });
-      VOCAB_COUNTS.play.forEach(([chapter, count], i) => {
-        const seeds = [{ term: "ရတနာချဉ်ပေါင်", meaning: "ချဉ်ပေါင်ဟင်းကို ရတနာနှင့် ထပ်တူပြု တင်စားထားသော စကား။" }];
-        tracks.push({ id: `voc-r-${i + 1}`, chapter, section: "ရေသည်ပြဇာတ်", targetCount: count, cards: expandVocabCards(chapter, "ရေသည်ပြဇာတ်", count, seeds), htmlSnippet: "" });
-      });
+      VOCAB_COUNTS.prose.forEach(([ch, c], i) => tracks.push({ id: `voc-p-${i+1}`, chapter: ch, section: "စကားပြေ", targetCount: c, cards: expandVocabCards(ch, "စကားပြေ", c) }));
+      VOCAB_COUNTS.poem.forEach(([ch, c], i) => tracks.push({ id: `voc-m-${i+1}`, chapter: ch, section: "ကဗျာ", targetCount: c, cards: expandVocabCards(ch, "ကဗျာ", c) }));
+      VOCAB_COUNTS.play.forEach(([ch, c], i) => tracks.push({ id: `voc-r-${i+1}`, chapter: ch, section: "ရေသည်ပြဇာတ်", targetCount: c, cards: expandVocabCards(ch, "ရေသည်ပြဇာတ်", c) }));
       return tracks;
     }
-
     function buildDefaultChapterAlinkar() {
       const list = [];
-      ALINKAR_CHAPTER_COUNTS.prose.forEach(([chapter, count], i) => {
-        list.push({ id: `ch-p-${i + 1}`, chapter, section: "စကားပြေ", targetCount: count, items: expandAlinkarItems(chapter, "စကားပြေ", count), htmlSnippet: "" });
-      });
-      ALINKAR_CHAPTER_COUNTS.poem.forEach(([chapter, count], i) => {
-        list.push({ id: `ch-m-${i + 1}`, chapter, section: "ကဗျာ", targetCount: count, items: expandAlinkarItems(chapter, "ကဗျာ", count), htmlSnippet: "" });
-      });
-      ALINKAR_CHAPTER_COUNTS.play.forEach(([chapter, count], i) => {
-        const seeds = [{ term: "၁။ ရတနာချဉ်ပေါင် (ရူပကအလင်္ကာ)", desc: "ချဉ်ပေါင်ဟင်း (အနှိုင်းခံ) နှင့် ရတနာ (အနှိုင်း) တို့ကို ထပ်တူပြုထားသည်။" }];
-        list.push({ id: `ch-r-${i + 1}`, chapter, section: "ရေသည်ပြဇာတ်", targetCount: count, items: expandAlinkarItems(chapter, "ရေသည်ပြဇာတ်", count, seeds), htmlSnippet: "" });
-      });
+      ALINKAR_CHAPTER_COUNTS.prose.forEach(([ch, c], i) => list.push({ id: `ch-p-${i+1}`, chapter: ch, section: "စကားပြေ", targetCount: c, items: expandAlinkarItems(ch, "စကားပြေ", c) }));
+      ALINKAR_CHAPTER_COUNTS.poem.forEach(([ch, c], i) => list.push({ id: `ch-m-${i+1}`, chapter: ch, section: "ကဗျာ", targetCount: c, items: expandAlinkarItems(ch, "ကဗျာ", c) }));
+      ALINKAR_CHAPTER_COUNTS.play.forEach(([ch, c], i) => list.push({ id: `ch-r-${i+1}`, chapter: ch, section: "ရေသည်ပြဇာတ်", targetCount: c, items: expandAlinkarItems(ch, "ရေသည်ပြဇာတ်", c) }));
       return list;
     }
 
@@ -503,9 +408,7 @@
       ...grp,
       items: Array.from({ length: grp.count }, (_, i) => ({
         term: i === 0 && grp.id === "sound" ? "တကြုတ်ကြုတ် (မြည်သံစွဲ)" : `${grp.title} — အမှတ် (${i + 1})`,
-        desc: i === 0 && grp.id === "sound"
-          ? 'ဝမ်းဗိုက်ထဲမှ ဆာလောင်မွတ်သိပ်မှုကြောင့် မြည်နေသည့် "ကြုတ်ကြုတ်" မြည်သံကို ထည့်သွင်းရေးဖွဲ့ထားသည်။'
-          : `${grp.title} စာရင်း အမှတ် ${i + 1} (မူရင်းဖိုင်မှ ဖြည့်စွက်ရန်)`
+        desc: i === 0 && grp.id === "sound" ? 'ဝမ်းဗိုက်ထဲမှ ဆာလောင်မွတ်သိပ်မှုကြောင့် မြည်နေသည့် "ကြုတ်ကြုတ်" မြည်သံကို ထည့်သွင်းရေးဖွဲ့ထားသည်။' : `${grp.title} စာရင်း အမှတ် ${i + 1}`
       }))
     }));
 
@@ -518,51 +421,23 @@
     ];
 
     const DEFAULT_PAST_PAPERS = {
-      "2024": [
-        { id: "pp-24-1", part: "1(က) မှား/မှန်", q: "အမျိုးသားများ၏ နိမ့်မြင့်သံသည် အမျိုးသမီးများ၊ ကလေးများထက် ပိုမိုမြင့်မားပြီး လေးနက်သည်။", ans: "မှား", note: "2024 မေးခွန်းဟောင်း — ပိုမိုနိမ့်ကျပြီး လေးနက်သည်။", htmlSnippet: "" },
-        { id: "pp-24-2", part: "1(ခ) ကွက်လပ်ဖြည့်", q: "အသံကြိုးတုန်ခါမှု၏ကြိမ်နှုန်းသည် အသံကြိုး၏အလျား၊ ……… နှင့် တင်းအားတို့အပေါ် မူတည်သည်။", ans: "အထူအပါး", note: "2024 မေးခွန်းဟောင်း။", htmlSnippet: "" },
-        { id: "pp-24-3", part: "1(ဂ) ရွေးချယ်", q: "အသံကြည်လင်ပီသမှုရှိစေရန် မေးရိုးများကို ……… အနေအထားတွင် ထားရသည်။", ans: "ပွင့်နေသော", note: "2024 မေးခွန်းဟောင်း။", htmlSnippet: "" }
-      ],
-      "2025": [
-        { id: "pp-25-1", part: "1(က) မှား/မှန်", q: "အနှေးနှုန်းဆိုသည်မှာ တစ်မိနစ်အတွင်း စာလုံးရေ ၁၁၀ အောက် နိမ့်သောပြောနှုန်းဖြစ်သည်။", ans: "မှန်", note: "2025 မေးခွန်းဟောင်း။", htmlSnippet: "" },
-        { id: "pp-25-2", part: "1(ခ) ကွက်လပ်ဖြည့်", q: "စကားဝိုင်းဆွေးနွေးပွဲများတွင် အခြားသူ၏ အမြင်ကို ……… နားထောင်ရသည်။", ans: "လေးစားစွာ", note: "2025 မေးခွန်းဟောင်း။", htmlSnippet: "" },
-        { id: "pp-25-3", part: "1(ဂ) ရွေးချယ်", q: "အသံ၏ ပြင်းအားကို တိုင်းတာရာတွင် အသုံးပြုသော ယူနစ်မှာ အဘယ်နည်း။", ans: "ဒက်စီဘယ် (Decibel)", note: "2025 မေးခွန်းဟောင်း။", htmlSnippet: "" }
-      ],
-      "2026": [
-        { id: "pp-26-1", part: "1(က) မှား/မှန်", q: "အသံကြိုးများကို တင်းလိုက်ခြင်းအားဖြင့် နိမ့်မြင့်သံကို မြှင့်တင်ပေးနိုင်သည်။", ans: "မှန်", note: "2026 မေးခွန်းဟောင်း။", htmlSnippet: "" },
-        { id: "pp-26-2", part: "1(ခ) ကွက်လပ်ဖြည့်", q: "မြန်မာစကားပြေ၏ အနှစ်သာရကို ပေါ်လွင်စေရန် ……… ကို စနစ်တကျ စိစစ်ရသည်။", ans: "ဝေါဟာရ", note: "2026 မေးခွန်းဟောင်း။", htmlSnippet: "" },
-        { id: "pp-26-3", part: "အလင်္ကာ/ခက်ဆစ်", q: "“ရတနာချဉ်ပေါင်” သည် မည်သည့်အလင်္ကာမျိုးနည်း။", ans: "ရူပကအလင်္ကာ", note: "2026 မေးခွန်းဟောင်း။", htmlSnippet: "" }
-      ]
+      "2024": [{ id: "pp-24-1", part: "1(က) မှား/မှန်", q: "အမျိုးသားများ၏ နိမ့်မြင့်သံသည် အမျိုးသမီးများ၊ ကလေးများထက် ပိုမိုမြင့်မားပြီး လေးနက်သည်။", ans: "မှား", note: "2024 မေးခွန်းဟောင်း" }],
+      "2025": [{ id: "pp-25-1", part: "1(က) မှား/မှန်", q: "အနှေးနှုန်းဆိုသည်မှာ တစ်မိနစ်အတွင်း စာလုံးရေ ၁၁၀ အောက် နိမ့်သောပြောနှုန်းဖြစ်သည်။", ans: "မှန်", note: "2025 မေးခွန်းဟောင်း" }],
+      "2026": [{ id: "pp-26-1", part: "အလင်္ကာ/ခက်ဆစ်", q: "“ရတနာချဉ်ပေါင်” သည် မည်သည့်အလင်္ကာမျိုးနည်း။", ans: "ရူပကအလင်္ကာ", note: "2026 မေးခွန်းဟောင်း" }]
     };
 
-    const VALID_TABS = new Set(["quiz", "flashcards", "alinka", "pastpapers", "access", "admin"]);
+    const VALID_TABS = new Set(["quiz", "flashcards", "alinka", "pastpapers", "access"]);
 
     const state = {
-      grade: "Grade-12",
-      activeTab: "quiz",
-      quizType: "tf",
-      quizSource: "ALL",
-      quizChapter: "ALL",
-      quizReveal: {},
-      quizUserAnswers: {},
-      vocabSection: "ALL",
-      alinkarSection: "ALL",
-      pastPaperYear: "2024",
-      alinkaViewMode: "chapters",
-      expandedTypeId: "sound",
-      expandedChapterId: "ch-p-1",
-      expandedVocabId: "voc-p-1",
-      isAdmin: false,
-      soundGateScore: 0,
-      soundGateAnswers: {},
-      soundGateChecked: false,
-      chapterScores: {},
-      adminTypeLocks: {},
-      adminChapterLocks: {},
-      adminVocabLocks: {},
-      vocabScores: {},
-      vocabAnswers: {},
-      vocabChecked: {},
+      grade: "Grade-12", activeTab: "quiz", quizType: "tf", quizSource: "ALL", quizChapter: "ALL",
+      quizReveal: {}, quizUserAnswers: {}, vocabSection: "ALL", alinkarSection: "ALL",
+      pastPaperYear: "2024", alinkaViewMode: "chapters", expandedTypeId: "sound",
+      expandedChapterId: "ch-p-1", expandedVocabId: "voc-p-1",
+      soundGateScore: 0, soundGateAnswers: {}, soundGateChecked: false,
+      chapterScores: {}, adminTypeLocks: {}, adminChapterLocks: {}, adminVocabLocks: {},
+      vocabScores: {}, vocabAnswers: {}, vocabChecked: {},
+      isPaidUnlocked: false,
+      kpayStatus: "none", // none | pending | approved | rejected
       quizData: structuredClone(DEFAULT_QUIZ_DATA),
       chaptersData: buildDefaultChapterAlinkar(),
       vocabData: buildDefaultVocabTracks(),
@@ -570,86 +445,43 @@
     };
 
     function escapeHtml(val) {
-      return String(val ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+      return String(val ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
-    function sanitizeHtmlSnippet(html) {
-      const raw = String(html ?? "").trim();
-      if (!raw) return "";
-      const tpl = document.createElement("template");
-      tpl.innerHTML = raw;
-      tpl.content.querySelectorAll("script, iframe, object, embed, link, meta, style").forEach(el => el.remove());
-      tpl.content.querySelectorAll("*").forEach(el => {
-        for (const attr of [...el.attributes]) {
-          const name = attr.name.toLowerCase();
-          const val = attr.value.trim().toLowerCase();
-          if (name.startsWith("on") || ((name === "href" || name === "src") && val.startsWith("javascript:"))) {
-            el.removeAttribute(attr.name);
-          }
-        }
-      });
-      return tpl.innerHTML;
+    function getStudentAuth() {
+      try { return JSON.parse(localStorage.getItem(STUDENT_AUTH_KEY) || "null"); } catch { return null; }
+    }
+    function setStudentAuth(auth) {
+      if (auth) localStorage.setItem(STUDENT_AUTH_KEY, JSON.stringify(auth));
+      else localStorage.removeItem(STUDENT_AUTH_KEY);
+      updateStudentHeader();
     }
 
+    // Safe localStorage load (prevents UI lock)
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      if (saved && typeof saved === "object") Object.assign(state, saved);
-    } catch (err) {
-      console.warn("Local storage load error:", err);
-    }
-
-    if (!Array.isArray(state.chaptersData) || state.chaptersData.length < 17) state.chaptersData = buildDefaultChapterAlinkar();
-    if (!Array.isArray(state.vocabData) || state.vocabData.length < 17) state.vocabData = buildDefaultVocabTracks();
-    if (!state.quizData || typeof state.quizData !== "object") state.quizData = structuredClone(DEFAULT_QUIZ_DATA);
-    if (!state.pastPapersData || typeof state.pastPapersData !== "object") state.pastPapersData = structuredClone(DEFAULT_PAST_PAPERS);
-    if (!VALID_TABS.has(state.activeTab)) state.activeTab = "quiz";
+      if (saved && typeof saved === "object") {
+        if (saved.grade) state.grade = saved.grade;
+        if (VALID_TABS.has(saved.activeTab)) state.activeTab = saved.activeTab;
+        if (saved.soundGateScore) state.soundGateScore = saved.soundGateScore;
+        if (saved.chapterScores) state.chapterScores = saved.chapterScores;
+        if (saved.vocabScores) state.vocabScores = saved.vocabScores;
+        if (saved.quizUserAnswers) state.quizUserAnswers = saved.quizUserAnswers;
+      }
+    } catch {}
 
     const saveLocal = () => {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) { console.warn("Local save error:", err); }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          grade: state.grade, activeTab: state.activeTab,
+          soundGateScore: state.soundGateScore, chapterScores: state.chapterScores,
+          vocabScores: state.vocabScores, quizUserAnswers: state.quizUserAnswers
+        }));
+      } catch {}
     };
 
-    function buildLockPayload(lockMap) {
-      const out = {};
-      for (const [k, v] of Object.entries(lockMap || {})) out[k] = v === undefined ? deleteField() : v;
-      return out;
-    }
-
-    async function syncSharedToFirebase(deletedLocks = {}) {
-      saveLocal();
-      try {
-        await setDoc(sharedDocRef, {
-          adminTypeLocks: { ...buildLockPayload(state.adminTypeLocks), ...(deletedLocks.type || {}) },
-          adminChapterLocks: { ...buildLockPayload(state.adminChapterLocks), ...(deletedLocks.chapter || {}) },
-          adminVocabLocks: { ...buildLockPayload(state.adminVocabLocks), ...(deletedLocks.vocab || {}) },
-          quizData: state.quizData,
-          chaptersData: state.chaptersData,
-          vocabData: state.vocabData,
-          pastPapersData: state.pastPapersData,
-          updatedAt: Date.now()
-        }, { merge: true });
-        document.getElementById("syncStatusText").textContent = "Firebase Live Sync";
-      } catch (err) {
-        console.error("Firebase sync failed:", err);
-        document.getElementById("syncStatusText").textContent = "Sync Error (Local)";
-      }
-    }
-
-    function updateGradeUI() {
-      const g = state.grade || "Grade-12";
-      document.getElementById("headerCurrentGrade").textContent = g;
-      document.querySelectorAll(".grade-pill").forEach(btn => {
-        const active = btn.dataset.grade === g;
-        btn.className = `grade-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${active ? "bg-amber-500 text-slate-950" : "text-slate-300"}`;
-      });
-    }
-
     function isVocabUnlocked(track, idx) {
-      if (state.isAdmin) return true;
+      if (state.isPaidUnlocked) return true;
       const ov = state.adminVocabLocks?.[track.id];
       if (ov === true) return true;
       if (ov === false) return false;
@@ -657,9 +489,8 @@
       const prev = state.vocabData[idx - 1];
       return prev ? (state.vocabScores?.[prev.id] ?? 0) >= PASS_SCORE : true;
     }
-
     function isChapterUnlocked(ch, idx) {
-      if (state.isAdmin) return true;
+      if (state.isPaidUnlocked) return true;
       const ov = state.adminChapterLocks?.[ch.id];
       if (ov === true) return true;
       if (ov === false) return false;
@@ -667,9 +498,8 @@
       const prev = state.chaptersData[idx - 1];
       return prev ? (state.chapterScores?.[prev.id] ?? 0) >= PASS_SCORE : true;
     }
-
     function isTypeGroupUnlocked(group, idx) {
-      if (state.isAdmin) return true;
+      if (state.isPaidUnlocked) return true;
       const ov = state.adminTypeLocks?.[group.id];
       if (ov === true) return true;
       if (ov === false) return false;
@@ -677,28 +507,74 @@
       return (state.soundGateScore ?? 0) >= PASS_SCORE;
     }
 
+    function updateStudentHeader() {
+      const auth = getStudentAuth();
+      const lbl = document.getElementById("headerAccountLabel");
+      const summary = document.getElementById("accessStatusSummary");
+      const paidBadge = document.getElementById("paidBadge");
+      const logoutBtn = document.getElementById("logoutStudentBtn");
+      if (lbl) lbl.textContent = auth?.phone ? `${auth.name || "ကျောင်းသား"} (${auth.phone.slice(-4)})` : "အကောင့်ဝင်ရန်";
+      if (logoutBtn) logoutBtn.classList.toggle("hidden", !auth?.phone);
+      if (paidBadge) paidBadge.classList.toggle("hidden", !state.isPaidUnlocked);
+      if (summary) {
+        if (!auth?.phone) summary.textContent = "အကောင့် မဝင်ရသေးပါ။";
+        else if (state.isPaidUnlocked) summary.textContent = `${auth.name} (${auth.phone}) — ဝင်ခွင့် အတည်ပြုပြီး ✓`;
+        else if (state.kpayStatus === "pending") summary.textContent = `${auth.name} (${auth.phone}) — ပြေစာ စစ်ဆေးနေဆဲ (Pending)`;
+        else if (state.kpayStatus === "rejected") summary.textContent = `${auth.name} (${auth.phone}) — ပြေစာ ပယ်ချခံရပါသည်၊ ပြန်တင်ပါ။`;
+        else summary.textContent = `${auth.name} (${auth.phone}) — KPay ပြေစာ မတင်ရသေးပါ။`;
+      }
+      updateLockBadges();
+    }
+
+    function updateGradeUI() {
+      document.getElementById("headerCurrentGrade").textContent = state.grade;
+      document.querySelectorAll(".grade-pill").forEach(btn => {
+        const active = btn.dataset.grade === state.grade;
+        btn.className = `grade-pill px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${active ? "bg-amber-500 text-slate-950" : "text-slate-300"}`;
+      });
+    }
+
     function updateLockBadges() {
       const totalQuiz = (state.quizData?.tf?.length || 0) + (state.quizData?.fill?.length || 0) + (state.quizData?.mcq?.length || 0);
       const badgeEl = document.getElementById("quizCountBadge");
       if (badgeEl) badgeEl.textContent = `စုစုပေါင်း ${totalQuiz} ပုဒ်`;
-
-      const unlockedVocabCount = state.vocabData.filter((t, i) => isVocabUnlocked(t, i)).length;
-      document.getElementById("vocabProgressBadge").textContent = state.isAdmin
-        ? "🛡️ Admin: ခက်ဆစ် Lock အားလုံး ထိန်းချုပ်နိုင်သည်"
-        : `🔓 ခက်ဆစ် ${unlockedVocabCount} / ${state.vocabData.length} ပွင့်`;
-      document.getElementById("navVocabIcon").textContent = unlockedVocabCount > 1 || state.isAdmin ? "🔓" : "🔒";
-      document.getElementById("mnavVocabIcon").textContent = unlockedVocabCount > 1 || state.isAdmin ? "🔓" : "🔒";
-      document.getElementById("addVocabBtn").classList.toggle("hidden", !state.isAdmin);
-      document.getElementById("addQuizBtn").classList.toggle("hidden", !state.isAdmin);
-      document.getElementById("addAlinkaBtn").classList.toggle("hidden", !state.isAdmin);
-      document.getElementById("addPastPaperBtn").classList.toggle("hidden", !state.isAdmin);
-
-      const unlockedAlinkar = state.isAdmin || (state.soundGateScore ?? 0) >= PASS_SCORE || Object.values(state.adminChapterLocks || {}).some(v => v === true);
-      document.getElementById("navAlinkarIcon").textContent = unlockedAlinkar ? "🔓" : "🔒";
-      document.getElementById("mnavAlinkarIcon").textContent = unlockedAlinkar ? "🔓" : "🔒";
-      document.getElementById("alinkaScoreBadge").textContent = state.isAdmin
-        ? "🛡️ Admin: Lock အားလုံး ဖွင့်/ပိတ် ရနိုင်သည်"
+      const unlockedVocab = state.vocabData.filter((t, i) => isVocabUnlocked(t, i)).length;
+      document.getElementById("vocabProgressBadge").textContent = state.isPaidUnlocked
+        ? "🔓 ဝင်ခွင့်ပွင့်ပြီး (အားလုံးလေ့လာနိုင်)"
+        : `🔓 ခက်ဆစ် ${unlockedVocab} / ${state.vocabData.length} ပွင့်`;
+      document.getElementById("navVocabIcon").textContent = unlockedVocab > 1 || state.isPaidUnlocked ? "🔓" : "🔒";
+      document.getElementById("mnavVocabIcon").textContent = unlockedVocab > 1 || state.isPaidUnlocked ? "🔓" : "🔒";
+      const unlockedAl = state.isPaidUnlocked || (state.soundGateScore ?? 0) >= PASS_SCORE;
+      document.getElementById("navAlinkarIcon").textContent = unlockedAl ? "🔓" : "🔒";
+      document.getElementById("mnavAlinkarIcon").textContent = unlockedAl ? "🔓" : "🔒";
+      document.getElementById("alinkaScoreBadge").textContent = state.isPaidUnlocked
+        ? "🔓 ဝင်ခွင့်ပွင့်ပြီး"
         : `🔒 မြည်သံစွဲ: ${state.soundGateScore || 0}/100`;
+    }
+
+    let kpayUnsub = null;
+    function watchStudentKpay() {
+      if (kpayUnsub) { kpayUnsub(); kpayUnsub = null; }
+      const auth = getStudentAuth();
+      if (!auth?.phone) {
+        state.isPaidUnlocked = false; state.kpayStatus = "none";
+        updateStudentHeader(); return;
+      }
+      const q = query(collection(db, "kpay_requests"), where("phone", "==", auth.phone));
+      kpayUnsub = onSnapshot(q, (snap) => {
+        let approved = false, pending = false, rejected = false;
+        snap.forEach(d => {
+          const st = d.data()?.status;
+          if (st === "approved") approved = true;
+          else if (st === "pending") pending = true;
+          else if (st === "rejected") rejected = true;
+        });
+        state.isPaidUnlocked = approved;
+        state.kpayStatus = approved ? "approved" : (pending ? "pending" : (rejected ? "rejected" : "none"));
+        updateStudentHeader();
+        if (state.activeTab === "flashcards") renderVocab();
+        if (state.activeTab === "alinka") renderAlinkar();
+      }, () => {});
     }
 
     function renderQuiz() {
@@ -711,93 +587,58 @@
         const active = btn.dataset.qsrc === state.quizSource;
         btn.className = `quiz-src-btn px-3 py-1.5 rounded-xl text-xs font-bold ${active ? "bg-amber-500 text-slate-950" : "bg-slate-100 text-slate-700 border border-slate-200"}`;
       });
-
       const baseList = state.quizData[state.quizType] || [];
       const srcFiltered = state.quizSource === "ALL" ? baseList : baseList.filter(x => (x.source || "သင်ရိုးစာအုပ်များမှ") === state.quizSource);
       const chapters = ["ALL", ...new Set([...CHAPTERS_LIST, ...srcFiltered.map(x => x.chapter)].filter(ch => ch === "ALL" || srcFiltered.some(x => x.chapter === ch)))];
       if (!chapters.includes(state.quizChapter)) state.quizChapter = "ALL";
-
       document.getElementById("quizChapterFilterBar").innerHTML = chapters.map(ch => {
         const active = state.quizChapter === ch;
         const count = ch === "ALL" ? srcFiltered.length : srcFiltered.filter(x => x.chapter === ch).length;
         return `<button type="button" data-qch="${escapeHtml(ch)}" class="qch-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold ${active ? "bg-amber-500 text-slate-950" : "bg-slate-100 text-slate-700 border border-slate-200"}">${ch === "ALL" ? `သင်ခန်းစာအားလုံး (${count})` : `${escapeHtml(ch)} (${count})`}</button>`;
       }).join("");
-
-      document.querySelectorAll(".qch-btn").forEach(btn => btn.addEventListener("click", () => {
-        state.quizChapter = btn.dataset.qch; saveLocal(); renderQuiz();
-      }));
-
+      document.querySelectorAll(".qch-btn").forEach(btn => btn.addEventListener("click", () => { state.quizChapter = btn.dataset.qch; renderQuiz(); }));
       const filtered = state.quizChapter === "ALL" ? srcFiltered : srcFiltered.filter(x => x.chapter === state.quizChapter);
       const container = document.getElementById("quizListContainer");
-
       container.innerHTML = filtered.length ? filtered.map((item, idx) => {
         const revealed = !!state.quizReveal[item.id];
         const userAns = state.quizUserAnswers[item.id] || "";
-        const snippetHtml = sanitizeHtmlSnippet(item.htmlSnippet);
         return `
           <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-slate-200/80 space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 mb-1 mr-1">${escapeHtml(item.chapter)}</span>
-                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 mb-1">${escapeHtml(item.source || "သင်ရိုးစာအုပ်များမှ")}</span>
-                <div class="text-sm font-extrabold text-slate-900">${idx + 1}. ${escapeHtml(item.q)}</div>
-              </div>
-              ${state.isAdmin ? `<button type="button" data-qid="${escapeHtml(item.id)}" class="edit-quiz-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-900 text-amber-300 shrink-0">✏️ Edit</button>` : ""}
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 mb-1 mr-1">${escapeHtml(item.chapter)}</span>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 mb-1">${escapeHtml(item.source || "သင်ရိုးစာအုပ်များမှ")}</span>
+              <div class="text-sm font-extrabold text-slate-900">${idx + 1}. ${escapeHtml(item.q)}</div>
             </div>
-            ${state.quizType === "tf" ? `
-              <div class="flex gap-2">
-                ${["မှန်", "မှား"].map(opt => `<button type="button" data-qid="${escapeHtml(item.id)}" data-val="${escapeHtml(opt)}" class="qans-btn px-4 py-1.5 rounded-xl text-xs font-extrabold border ${userAns === opt ? "bg-slate-900 text-amber-300 border-slate-900" : "bg-slate-50 text-slate-800 border-slate-200"}">${escapeHtml(opt)}</button>`).join("")}
-              </div>
-            ` : state.quizType === "mcq" ? `
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                ${(item.opts || []).map(opt => `<button type="button" data-qid="${escapeHtml(item.id)}" data-val="${escapeHtml(opt)}" class="qans-btn text-left px-3 py-2 rounded-xl text-xs font-bold border ${userAns === opt ? "bg-slate-900 text-amber-300 border-slate-900" : "bg-slate-50 text-slate-800 border-slate-200"}">${escapeHtml(opt)}</button>`).join("")}
-              </div>
-            ` : `
-              <input type="text" data-qid="${escapeHtml(item.id)}" value="${escapeHtml(userAns)}" placeholder="ကွက်လပ်အဖြေ ရိုက်ထည့်ပါ..." class="qfill-input w-full sm:w-80 px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
-            `}
+            ${state.quizType === "tf" ? `<div class="flex gap-2">${["မှန်", "မှား"].map(opt => `<button type="button" data-qid="${escapeHtml(item.id)}" data-val="${escapeHtml(opt)}" class="qans-btn px-4 py-1.5 rounded-xl text-xs font-extrabold border ${userAns === opt ? "bg-slate-900 text-amber-300 border-slate-900" : "bg-slate-50 text-slate-800 border-slate-200"}">${escapeHtml(opt)}</button>`).join("")}</div>`
+            : state.quizType === "mcq" ? `<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">${(item.opts || []).map(opt => `<button type="button" data-qid="${escapeHtml(item.id)}" data-val="${escapeHtml(opt)}" class="qans-btn text-left px-3 py-2 rounded-xl text-xs font-bold border ${userAns === opt ? "bg-slate-900 text-amber-300 border-slate-900" : "bg-slate-50 text-slate-800 border-slate-200"}">${escapeHtml(opt)}</button>`).join("")}</div>`
+            : `<input type="text" data-qid="${escapeHtml(item.id)}" value="${escapeHtml(userAns)}" placeholder="ကွက်လပ်အဖြေ ရိုက်ထည့်ပါ..." class="qfill-input w-full sm:w-80 px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold" />`}
             <div class="flex items-center justify-between gap-2 pt-1 flex-wrap">
-              <button type="button" data-qid="${escapeHtml(item.id)}" class="qrev-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950">${revealed ? "အဖြေဝှက်မည်" : "✓ သင်ရိုးစာအုပ်အဖြေကြည့်မည်"}</button>
+              <button type="button" data-qid="${escapeHtml(item.id)}" class="qrev-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950">${revealed ? "အဖြေဝှက်မည်" : "✓ အဖြေကြည့်မည်"}</button>
               ${revealed ? `<span class="text-xs font-extrabold text-emerald-700">အဖြေ: ${escapeHtml(item.ans)}</span>` : ""}
             </div>
-            ${revealed ? `<p class="text-xs text-slate-600 bg-slate-50 rounded-xl p-3 border border-slate-200">📖 ${escapeHtml(item.note || "")}</p>` : ""}
-            ${snippetHtml ? `<div class="rounded-2xl border border-amber-200 bg-amber-50/50 p-3">${snippetHtml}</div>` : ""}
-          </div>
-        `;
+            ${revealed && item.note ? `<p class="text-xs text-slate-600 bg-slate-50 rounded-xl p-3 border border-slate-200">📖 ${escapeHtml(item.note)}</p>` : ""}
+          </div>`;
       }).join("") : `<div class="bg-white rounded-3xl p-6 text-center text-xs font-bold text-slate-500 border border-slate-200">ဤသင်ခန်းစာအတွက် မေးခွန်းမရှိသေးပါ။</div>`;
-
       container.querySelectorAll(".qans-btn").forEach(btn => btn.addEventListener("click", () => { state.quizUserAnswers[btn.dataset.qid] = btn.dataset.val; saveLocal(); renderQuiz(); }));
       container.querySelectorAll(".qfill-input").forEach(inp => inp.addEventListener("input", () => { state.quizUserAnswers[inp.dataset.qid] = inp.value; saveLocal(); }));
-      container.querySelectorAll(".qrev-btn").forEach(btn => btn.addEventListener("click", () => { const id = btn.dataset.qid; state.quizReveal[id] = !state.quizReveal[id]; saveLocal(); renderQuiz(); }));
-      container.querySelectorAll(".edit-quiz-btn").forEach(btn => btn.addEventListener("click", () => openEditModal("quiz", state.quizType, btn.dataset.qid)));
+      container.querySelectorAll(".qrev-btn").forEach(btn => btn.addEventListener("click", () => { state.quizReveal[btn.dataset.qid] = !state.quizReveal[btn.dataset.qid]; renderQuiz(); }));
     }
 
     function renderPastPapers() {
-      updateLockBadges();
       document.querySelectorAll(".pp-year-btn").forEach(btn => {
         const active = btn.dataset.year === state.pastPaperYear;
         btn.className = `pp-year-btn px-4 py-2 rounded-xl text-xs font-extrabold ${active ? "bg-slate-900 text-amber-300" : "bg-slate-100 text-slate-700 border border-slate-200"}`;
       });
-
       const items = state.pastPapersData[state.pastPaperYear] || [];
-      document.getElementById("pastPapersContainer").innerHTML = items.map((it, idx) => {
-        const snippetHtml = sanitizeHtmlSnippet(it.htmlSnippet);
-        return `
-          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-slate-200/80 space-y-2">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-900 text-amber-300 mb-1">${escapeHtml(state.pastPaperYear)} • ${escapeHtml(it.part)}</span>
-                <div class="text-sm font-extrabold text-slate-900">${idx + 1}. ${escapeHtml(it.q)}</div>
-              </div>
-              ${state.isAdmin ? `<button type="button" data-pid="${escapeHtml(it.id)}" class="edit-pp-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-900 text-amber-300 shrink-0">✏️ Edit</button>` : ""}
-            </div>
-            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3 text-xs font-extrabold text-emerald-950">✓ အဖြေ: ${escapeHtml(it.ans)}</div>
-            ${it.note ? `<p class="text-xs text-slate-600">📌 ${escapeHtml(it.note)}</p>` : ""}
-            ${snippetHtml ? `<div class="rounded-2xl border border-amber-200 bg-amber-50/50 p-3">${snippetHtml}</div>` : ""}
+      document.getElementById("pastPapersContainer").innerHTML = items.map((it, idx) => `
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-slate-200/80 space-y-2">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-900 text-amber-300 mb-1">${escapeHtml(state.pastPaperYear)} • ${escapeHtml(it.part)}</span>
+            <div class="text-sm font-extrabold text-slate-900">${idx + 1}. ${escapeHtml(it.q)}</div>
           </div>
-        `;
-      }).join("");
-
-      document.querySelectorAll(".edit-pp-btn").forEach(btn => btn.addEventListener("click", () => openEditModal("pastpaper", state.pastPaperYear, btn.dataset.pid)));
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3 text-xs font-extrabold text-emerald-950">✓ အဖြေ: ${escapeHtml(it.ans)}</div>
+          ${it.note ? `<p class="text-xs text-slate-600">📌 ${escapeHtml(it.note)}</p>` : ""}
+        </div>`).join("");
     }
 
     function renderVocab() {
@@ -806,28 +647,14 @@
         const active = btn.dataset.vsec === state.vocabSection;
         btn.className = `vocab-sec-btn px-3.5 py-2 rounded-xl text-xs font-extrabold ${active ? "bg-slate-900 text-amber-300" : "bg-slate-100 text-slate-700 border border-slate-200"}`;
       });
-
       const container = document.getElementById("vocabOrderedTrackContainer");
       const tracksWithIdx = state.vocabData.map((t, i) => ({ track: t, idx: i }));
       const filtered = state.vocabSection === "ALL" ? tracksWithIdx : tracksWithIdx.filter(x => x.track.section === state.vocabSection);
-
       container.innerHTML = filtered.map(({ track, idx }) => {
         const unlocked = isVocabUnlocked(track, idx);
         const isOpen = unlocked && state.expandedVocabId === track.id;
         const score = state.vocabScores?.[track.id] ?? 0;
-        const ans = state.vocabAnswers?.[track.id] || {};
-        const checked = !!state.vocabChecked?.[track.id];
-        const snippetHtml = sanitizeHtmlSnippet(track.htmlSnippet);
         const cards = track.cards || [];
-        const firstCard = cards[0] || { term: track.chapter, meaning: track.section };
-        const qs = [
-          { id: "q1", q: `“${firstCard.term}” ၏ အဓိပ္ပာယ်မှာ အဘယ်နည်း။`, opts: [firstCard.meaning, "အက္ခရာစဉ်ခြင်း", "စာလုံးပေါင်းစစ်ခြင်း", "မသက်ဆိုင်ပါ"], correct: firstCard.meaning },
-          { id: "q2", q: `“${track.chapter}” သည် မည်သည့်အပိုင်းမှ ခက်ဆစ်နည်း။`, opts: ["စကားပြေ", "ကဗျာ", "ရေသည်ပြဇာတ်", "သဒ္ဒါ"], correct: track.section },
-          { id: "q3", q: `နောက်ခက်ဆစ် Lock ပွင့်ရန် အောင်မှတ်မှာ မည်မျှနည်း။`, opts: ["80 / 100 မှတ်", "50 / 100 မှတ်", "40 / 100 မှတ်", "30 / 100 မှတ်"], correct: "80 / 100 မှတ်" },
-          { id: "q4", q: `ခက်ဆစ် Lock များကို ဖွင့်/ပိတ် လုပ်နိုင်သူမှာ မည်သူနည်း။`, opts: ["Admin သာ", "ကျောင်းသားတိုင်း", "Guest", "မည်သူမျှမရ"], correct: "Admin သာ" },
-          { id: "q5", q: `“${track.chapter}” ခက်ဆစ်ကတ်များကို မည်သို့လေ့ကျင့်ရမည်နည်း။`, opts: ["အဓိပ္ပာယ်ဖတ်ပြီး Quiz ဖြေရန်", "ကျော်သွားရန်", "ပိတ်ထားရန်", "ဖျက်ပစ်ရန်"], correct: "အဓိပ္ပာယ်ဖတ်ပြီး Quiz ဖြေရန်" }
-        ];
-
         return `
           <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border ${unlocked ? "border-amber-400/70" : "border-slate-200 opacity-85"} space-y-3">
             <button type="button" data-vid="${escapeHtml(track.id)}" data-unlocked="${unlocked}" class="voc-toggle-btn w-full flex items-center justify-between gap-3 text-left">
@@ -837,72 +664,29 @@
               </div>
               <span class="text-xs font-extrabold px-3 py-1 rounded-full ${unlocked ? (isOpen ? "bg-slate-900 text-amber-300" : "bg-amber-100 text-amber-900") : "bg-slate-200 text-slate-600"}">${unlocked ? (isOpen ? "▼ ပိတ်မည်" : "▶ ဖွင့်မည်") : "🔒 Locked"}</span>
             </button>
-            ${isOpen ? `
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-100 max-h-[34rem] overflow-y-auto pr-1">
-                ${cards.map((c, cIdx) => `
-                  <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-1">
-                    <div class="flex items-start justify-between gap-2">
-                      <div class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHtml(c.term)}</div>
-                      ${state.isAdmin ? `<button type="button" data-vid="${escapeHtml(track.id)}" data-cidx="${cIdx}" class="edit-voc-btn px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-slate-900 text-amber-300">✏️ Edit</button>` : ""}
-                    </div>
-                    <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(c.meaning)}</p>
-                  </div>
-                `).join("")}
-              </div>
-              ${snippetHtml ? `<div class="rounded-2xl border border-amber-200 bg-amber-50/50 p-3">${snippetHtml}</div>` : ""}
-              <div class="rounded-2xl border border-amber-300 bg-amber-50/70 p-4 space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="text-xs sm:text-sm font-extrabold text-slate-900">📝 ${escapeHtml(track.chapter)} — ခက်ဆစ် Quiz (80+ မှတ်)</div>
-                  <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-900 text-amber-300">ရမှတ်: ${score} / 100</span>
-                </div>
-                ${qs.map((q, qi) => `
-                  <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1.5">
-                    <div class="text-xs font-extrabold text-slate-900">${qi + 1}. ${escapeHtml(q.q)}</div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                      ${q.opts.map(opt => {
-                        const picked = ans[q.id] === opt;
-                        let cls = "bg-slate-50 border-slate-200 text-slate-800";
-                        if (checked) cls = opt === q.correct ? "bg-emerald-600 border-emerald-600 text-white" : (picked ? "bg-rose-600 border-rose-600 text-white" : cls);
-                        else if (picked) cls = "bg-slate-900 border-slate-900 text-amber-300";
-                        return `<button type="button" data-vid="${escapeHtml(track.id)}" data-qid="${escapeHtml(q.id)}" data-val="${escapeHtml(opt)}" class="vq-opt text-left px-3 py-1.5 rounded-lg text-xs font-bold border ${cls}">${escapeHtml(opt)}</button>`;
-                      }).join("")}
-                    </div>
-                  </div>
-                `).join("")}
-                <div class="flex justify-end gap-2">
-                  <button type="button" data-vid="${escapeHtml(track.id)}" class="vq-retry px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white border border-slate-300 text-slate-800">↻ ပြန်ဖြေမည်</button>
-                  <button type="button" data-vid="${escapeHtml(track.id)}" data-qdata="${encodeURIComponent(JSON.stringify(qs))}" class="vq-check px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950">✓ ရမှတ်စစ်မည် (80+)</button>
-                </div>
-              </div>
-            ` : ""}
-          </div>
-        `;
+            ${isOpen ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-100 max-h-[30rem] overflow-y-auto pr-1">${cards.map(c => `<div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHtml(c.term)}</div><p class="text-xs text-slate-700">${escapeHtml(c.meaning)}</p></div>`).join("")}</div>` : ""}
+          </div>`;
       }).join("");
-
-      container.querySelectorAll(".voc-toggle-btn").forEach(btn => btn.addEventListener("click", () => { if (btn.dataset.unlocked !== "true") return; state.expandedVocabId = state.expandedVocabId === btn.dataset.vid ? null : btn.dataset.vid; saveLocal(); renderVocab(); }));
-      container.querySelectorAll(".vq-opt").forEach(btn => btn.addEventListener("click", () => { const vid = btn.dataset.vid; state.vocabAnswers[vid] = state.vocabAnswers[vid] || {}; state.vocabAnswers[vid][btn.dataset.qid] = btn.dataset.val; saveLocal(); renderVocab(); }));
-      container.querySelectorAll(".vq-check").forEach(btn => btn.addEventListener("click", () => { const vid = btn.dataset.vid; const qs = JSON.parse(decodeURIComponent(btn.dataset.qdata)); const ans = state.vocabAnswers[vid] || {}; const correct = qs.reduce((s, q) => s + (ans[q.id] === q.correct ? 1 : 0), 0); state.vocabScores[vid] = correct * 20; state.vocabChecked[vid] = true; saveLocal(); renderVocab(); }));
-      container.querySelectorAll(".vq-retry").forEach(btn => btn.addEventListener("click", () => { const vid = btn.dataset.vid; state.vocabAnswers[vid] = {}; state.vocabChecked[vid] = false; saveLocal(); renderVocab(); }));
-      container.querySelectorAll(".edit-voc-btn").forEach(btn => btn.addEventListener("click", () => openEditModal("vocab", btn.dataset.vid, Number(btn.dataset.cidx))));
+      container.querySelectorAll(".voc-toggle-btn").forEach(btn => btn.addEventListener("click", () => {
+        if (btn.dataset.unlocked !== "true") { setActiveTab("access"); return; }
+        state.expandedVocabId = state.expandedVocabId === btn.dataset.vid ? null : btn.dataset.vid;
+        renderVocab();
+      }));
     }
 
     function renderAlinkar() {
       updateLockBadges();
       const container = document.getElementById("alinkaContainer");
       const secBar = document.getElementById("alinkaSectionFilterBar");
-      if (!container) return;
-
       document.querySelectorAll(".alinka-view-btn").forEach(btn => {
         const active = btn.dataset.alinkaView === state.alinkaViewMode;
         btn.className = `alinka-view-btn px-3.5 py-2 rounded-xl text-xs font-extrabold ${active ? "bg-slate-900 text-amber-300" : "bg-slate-100 text-slate-700 border border-slate-200"}`;
       });
-
       secBar.classList.toggle("hidden", state.alinkaViewMode !== "chapters");
       document.querySelectorAll(".alinkar-sec-btn").forEach(btn => {
         const active = btn.dataset.asec === state.alinkarSection;
         btn.className = `alinkar-sec-btn px-3.5 py-2 rounded-xl text-xs font-extrabold ${active ? "bg-slate-900 text-amber-300" : "bg-slate-100 text-slate-700 border border-slate-200"}`;
       });
-
       if (state.alinkaViewMode === "types") {
         container.innerHTML = ALINKAR_GROUPS.map((grp, idx) => {
           const unlocked = isTypeGroupUnlocked(grp, idx);
@@ -912,345 +696,129 @@
               <button type="button" data-gid="${escapeHtml(grp.id)}" data-unlocked="${unlocked}" class="grp-toggle-btn w-full flex items-center justify-between gap-3 text-left">
                 <div>
                   <div class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2"><span>${unlocked ? grp.icon : "🔒"}</span><span>${escapeHtml(grp.title)}</span></div>
-                  <div class="text-xs text-slate-500 mt-0.5">${unlocked ? `အလင်္ကာ ${grp.items.length} ခု` : "ပထမအုပ်စု 80+ မှတ်ရမှ သို့မဟုတ် Admin ဖွင့်ပေးမှ ပွင့်မည်"}</div>
+                  <div class="text-xs text-slate-500 mt-0.5">${unlocked ? `အလင်္ကာ ${grp.items.length} ခု` : "KPay ဝင်ခွင့်ရမှ သို့မဟုတ် 80+ မှတ်ရမှ ပွင့်မည်"}</div>
                 </div>
                 <span class="text-xs font-extrabold px-3 py-1 rounded-full ${unlocked ? (isOpen ? "bg-slate-900 text-amber-300" : "bg-amber-100 text-amber-900") : "bg-slate-200 text-slate-600"}">${unlocked ? (isOpen ? "▼ ပိတ်မည်" : "▶ ဖွင့်မည်") : "🔒 Locked"}</span>
               </button>
-              ${isOpen ? `
-                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 text-xs font-bold text-slate-800">📌 ${escapeHtml(grp.rule)}</div>
-                <div class="space-y-2 max-h-[30rem] overflow-y-auto pr-1">${grp.items.map((it, i) => `<div class="rounded-2xl border border-slate-200 p-3 bg-white space-y-1"><div class="text-xs sm:text-sm font-extrabold text-slate-900">${i + 1}. ${escapeHtml(it.term)}</div><p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(it.desc)}</p></div>`).join("")}</div>
-                ${grp.id === "sound" ? `
-                  <div class="rounded-2xl border border-amber-300 bg-amber-50/70 p-4 space-y-3">
-                    <div class="text-xs sm:text-sm font-extrabold text-slate-900">📝 မြည်သံစွဲ Quiz (5 ပုဒ် × 20 = 100)</div>
-                    ${SOUND_GATE_QUIZ.map((q, qi) => `
-                      <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1.5">
-                        <div class="text-xs font-extrabold text-slate-900">${qi + 1}. ${escapeHtml(q.q)}</div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                          ${q.opts.map(opt => {
-                            const picked = state.soundGateAnswers?.[q.id] === opt;
-                            let cls = "bg-slate-50 border-slate-200 text-slate-800";
-                            if (state.soundGateChecked) cls = opt === q.ans ? "bg-emerald-600 border-emerald-600 text-white" : (picked ? "bg-rose-600 border-rose-600 text-white" : cls);
-                            else if (picked) cls = "bg-slate-900 border-slate-900 text-amber-300";
-                            return `<button type="button" data-qid="${escapeHtml(q.id)}" data-val="${escapeHtml(opt)}" class="sq-opt text-left px-3 py-1.5 rounded-lg text-xs font-bold border ${cls}">${escapeHtml(opt)}</button>`;
-                          }).join("")}
-                        </div>
-                      </div>
-                    `).join("")}
-                    <div class="flex justify-end gap-2">
-                      <button type="button" id="retrySoundQuizBtn" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white border border-slate-300 text-slate-800">↻ ပြန်ဖြေမည်</button>
-                      <button type="button" id="checkSoundQuizBtn" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950">✓ ရမှတ်စစ်မည် (80+)</button>
-                    </div>
-                  </div>
-                ` : ""}
-              ` : ""}
-            </div>
-          `;
+              ${isOpen ? `<div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 text-xs font-bold text-slate-800">📌 ${escapeHtml(grp.rule)}</div><div class="space-y-2 max-h-[28rem] overflow-y-auto pr-1">${grp.items.map((it, i) => `<div class="rounded-2xl border border-slate-200 p-3 bg-white"><div class="text-xs font-extrabold text-slate-900">${i+1}. ${escapeHtml(it.term)}</div><p class="text-xs text-slate-700">${escapeHtml(it.desc)}</p></div>`).join("")}</div>` : ""}
+            </div>`;
         }).join("");
-        container.querySelectorAll(".grp-toggle-btn").forEach(btn => btn.addEventListener("click", () => { if (btn.dataset.unlocked !== "true") return; state.expandedTypeId = state.expandedTypeId === btn.dataset.gid ? null : btn.dataset.gid; saveLocal(); renderAlinkar(); }));
-        container.querySelectorAll(".sq-opt").forEach(btn => btn.addEventListener("click", () => { state.soundGateAnswers[btn.dataset.qid] = btn.dataset.val; saveLocal(); renderAlinkar(); }));
-        document.getElementById("checkSoundQuizBtn")?.addEventListener("click", () => { const correct = SOUND_GATE_QUIZ.reduce((s, q) => s + (state.soundGateAnswers[q.id] === q.ans ? 1 : 0), 0); state.soundGateScore = correct * 20; state.soundGateChecked = true; saveLocal(); renderAlinkar(); });
-        document.getElementById("retrySoundQuizBtn")?.addEventListener("click", () => { state.soundGateAnswers = {}; state.soundGateChecked = false; saveLocal(); renderAlinkar(); });
+        container.querySelectorAll(".grp-toggle-btn").forEach(btn => btn.addEventListener("click", () => {
+          if (btn.dataset.unlocked !== "true") { setActiveTab("access"); return; }
+          state.expandedTypeId = state.expandedTypeId === btn.dataset.gid ? null : btn.dataset.gid; renderAlinkar();
+        }));
       } else {
-        const chaptersWithIdx = state.chaptersData.map((ch, i) => ({ ch, idx: i }));
-        const filtered = state.alinkarSection === "ALL" ? chaptersWithIdx : chaptersWithIdx.filter(x => x.ch.section === state.alinkarSection);
+        const list = state.chaptersData.map((ch, i) => ({ ch, idx: i }));
+        const filtered = state.alinkarSection === "ALL" ? list : list.filter(x => x.ch.section === state.alinkarSection);
         container.innerHTML = filtered.map(({ ch, idx }) => {
           const unlocked = isChapterUnlocked(ch, idx);
           const isOpen = unlocked && state.expandedChapterId === ch.id;
-          const chScore = state.chapterScores?.[ch.id] ?? 0;
           const items = Array.isArray(ch.items) ? ch.items : [];
-          const snippetHtml = sanitizeHtmlSnippet(ch.htmlSnippet);
           return `
             <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border ${unlocked ? "border-amber-400/70" : "border-slate-200 opacity-85"} space-y-3">
               <button type="button" data-ch="${escapeHtml(ch.id)}" data-unlocked="${unlocked}" class="ch-toggle-btn w-full flex items-center justify-between gap-3 text-left">
                 <div>
-                  <div class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2"><span>${unlocked ? "📖" : "🔒"}</span><span>${idx + 1}. ${escapeHtml(ch.chapter)}</span></div>
-                  <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(ch.section || "စကားပြေ")} • အလင်္ကာ ${items.length} ခု • Quiz: ${chScore}/100</div>
+                  <div class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2"><span>${unlocked ? "📖" : "🔒"}</span><span>${idx+1}. ${escapeHtml(ch.chapter)}</span></div>
+                  <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(ch.section)} • အလင်္ကာ ${items.length} ခု</div>
                 </div>
                 <span class="text-xs font-extrabold px-3 py-1 rounded-full ${unlocked ? (isOpen ? "bg-slate-900 text-amber-300" : "bg-amber-100 text-amber-900") : "bg-slate-200 text-slate-600"}">${unlocked ? (isOpen ? "▼ ပိတ်မည်" : "▶ ဖွင့်မည်") : "🔒 Locked"}</span>
               </button>
-              ${isOpen ? `
-                <div class="space-y-2 pt-2 border-t border-slate-100 max-h-[30rem] overflow-y-auto pr-1">
-                  ${items.length ? items.map((it, itemIdx) => `
-                    <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1">
-                      <div class="flex items-start justify-between gap-2">
-                        <div class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHtml(it.term)}</div>
-                        ${state.isAdmin ? `<button type="button" data-ch="${escapeHtml(ch.id)}" data-idx="${itemIdx}" class="edit-al-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-900 text-amber-300">✏️ Edit</button>` : ""}
-                      </div>
-                      <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(it.desc)}</p>
-                    </div>
-                  `).join("") : `<div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-500">ဤသင်ခန်းစာအတွက် အလင်္ကာ 0 ခု သတ်မှတ်ထားသည်။ Admin မှ "+ အလင်္ကာထည့်ရန်" ဖြင့် ထပ်ထည့်နိုင်သည်။</div>`}
-                </div>
-                ${snippetHtml ? `<div class="rounded-2xl border border-amber-200 bg-amber-50/50 p-3">${snippetHtml}</div>` : ""}
-              ` : ""}
-            </div>
-          `;
+              ${isOpen ? `<div class="space-y-2 pt-2 border-t border-slate-100 max-h-[28rem] overflow-y-auto pr-1">${items.map(it => `<div class="rounded-2xl bg-slate-50 border border-slate-200 p-3"><div class="text-xs font-extrabold text-slate-900">${escapeHtml(it.term)}</div><p class="text-xs text-slate-700">${escapeHtml(it.desc)}</p></div>`).join("")}</div>` : ""}
+            </div>`;
         }).join("");
-        container.querySelectorAll(".ch-toggle-btn").forEach(btn => btn.addEventListener("click", () => { if (btn.dataset.unlocked !== "true") return; state.expandedChapterId = state.expandedChapterId === btn.dataset.ch ? null : btn.dataset.ch; saveLocal(); renderAlinkar(); }));
-        container.querySelectorAll(".edit-al-btn").forEach(btn => btn.addEventListener("click", () => openEditModal("alinka", btn.dataset.ch, Number(btn.dataset.idx))));
+        container.querySelectorAll(".ch-toggle-btn").forEach(btn => btn.addEventListener("click", () => {
+          if (btn.dataset.unlocked !== "true") { setActiveTab("access"); return; }
+          state.expandedChapterId = state.expandedChapterId === btn.dataset.ch ? null : btn.dataset.ch; renderAlinkar();
+        }));
       }
-    }
-
-    let editingTarget = null;
-    function openEditModal(kind, id, idxOrId) {
-      editingTarget = { kind, id, idxOrId };
-      const chWrap = document.getElementById("editChapterWrap");
-      const srcWrap = document.getElementById("editSourceWrap");
-      const partWrap = document.getElementById("editPartWrap");
-      const optsWrap = document.getElementById("editOptsWrap");
-      const ansWrap = document.getElementById("editAnsWrap");
-      const delBtn = document.getElementById("deleteEditModalBtn");
-      const htmlInp = document.getElementById("editHtmlInput");
-      chWrap.classList.add("hidden"); srcWrap.classList.add("hidden"); partWrap.classList.add("hidden"); optsWrap.classList.add("hidden"); ansWrap.classList.add("hidden"); delBtn.classList.add("hidden");
-
-      if (kind === "vocab") {
-        const track = state.vocabData.find(t => t.id === id);
-        if (!track) return;
-        const card = idxOrId >= 0 ? track.cards[idxOrId] : { term: "", meaning: "" };
-        document.getElementById("editModalTitle").textContent = idxOrId >= 0 ? `✏️ ခက်ဆစ် Edit — ${track.chapter}` : `+ ခက်ဆစ်အသစ် — ${track.chapter}`;
-        document.getElementById("editLabel1").textContent = "ခက်ဆစ်ပုဒ်";
-        document.getElementById("editLabel2").textContent = "အဓိပ္ပာယ်";
-        document.getElementById("editInput1").value = card?.term || "";
-        document.getElementById("editInput2").value = card?.meaning || "";
-        htmlInp.value = track.htmlSnippet || "";
-        if (idxOrId >= 0) delBtn.classList.remove("hidden");
-      } else if (kind === "alinka") {
-        const ch = state.chaptersData.find(c => c.id === id);
-        if (!ch) return;
-        const item = idxOrId >= 0 ? ch.items[idxOrId] : { term: "", desc: "" };
-        document.getElementById("editModalTitle").textContent = idxOrId >= 0 ? `✏️ အလင်္ကာ Edit — ${ch.chapter}` : `+ အလင်္ကာအသစ် — ${ch.chapter}`;
-        document.getElementById("editLabel1").textContent = "အလင်္ကာပုဒ်";
-        document.getElementById("editLabel2").textContent = "ရှင်းပြချက်";
-        document.getElementById("editInput1").value = item?.term || "";
-        document.getElementById("editInput2").value = item?.desc || "";
-        htmlInp.value = ch.htmlSnippet || "";
-        if (idxOrId >= 0) delBtn.classList.remove("hidden");
-      } else if (kind === "quiz") {
-        const list = state.quizData[id] || [];
-        const item = list.find(x => x.id === idxOrId) || { chapter: CHAPTERS_LIST[3], source: "သင်ရိုးစာအုပ်များမှ", q: "", ans: "", note: "", opts: [], htmlSnippet: "" };
-        document.getElementById("editModalTitle").textContent = `✏️ Quiz Edit (${id.toUpperCase()})`;
-        document.getElementById("editLabel1").textContent = "မေးခွန်း";
-        document.getElementById("editInput1").value = item.q || "";
-        chWrap.classList.remove("hidden");
-        const sel = document.getElementById("editChapterSelect");
-        sel.innerHTML = CHAPTERS_LIST.map(c => `<option value="${escapeHtml(c)}" ${c === item.chapter ? "selected" : ""}>${escapeHtml(c)}</option>`).join("");
-        srcWrap.classList.remove("hidden");
-        document.getElementById("editSourceSelect").value = item.source || "သင်ရိုးစာအုပ်များမှ";
-        ansWrap.classList.remove("hidden");
-        document.getElementById("editAnsInput").value = item.ans || "";
-        if (id === "mcq") { optsWrap.classList.remove("hidden"); document.getElementById("editOptsInput").value = (item.opts || []).join(", "); }
-        document.getElementById("editLabel2").textContent = "သင်ရိုးစာအုပ် မှတ်စု / အဖြေရှင်းချက်";
-        document.getElementById("editInput2").value = item.note || "";
-        htmlInp.value = item.htmlSnippet || "";
-        delBtn.classList.remove("hidden");
-      } else if (kind === "pastpaper") {
-        const list = state.pastPapersData[id] || [];
-        const item = list.find(x => x.id === idxOrId) || { part: "1(က) မှား/မှန်", q: "", ans: "", note: "", htmlSnippet: "" };
-        document.getElementById("editModalTitle").textContent = `✏️ ${id} မေးခွန်းဟောင်း Edit`;
-        document.getElementById("editLabel1").textContent = "မေးခွန်း";
-        document.getElementById("editInput1").value = item.q || "";
-        partWrap.classList.remove("hidden");
-        document.getElementById("editPartInput").value = item.part || "";
-        ansWrap.classList.remove("hidden");
-        document.getElementById("editAnsInput").value = item.ans || "";
-        document.getElementById("editLabel2").textContent = "မှတ်စု";
-        document.getElementById("editInput2").value = item.note || "";
-        htmlInp.value = item.htmlSnippet || "";
-        delBtn.classList.remove("hidden");
-      }
-      document.getElementById("editModal").classList.remove("hidden");
-    }
-
-    function renderAdmin() {
-      const root = document.getElementById("adminPanelRoot");
-      if (!state.isAdmin) {
-        root.innerHTML = `<div class="text-center py-6 space-y-3"><div class="text-3xl">🔒</div><div class="font-extrabold">Admin Mode Locked</div><button type="button" id="openAdmBtn" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-amber-300">Passcode ထည့်မည်</button></div>`;
-        document.getElementById("openAdmBtn")?.addEventListener("click", () => document.getElementById("adminLoginModal").classList.remove("hidden"));
-        return;
-      }
-
-      root.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-          <div class="font-extrabold text-slate-900">🛡️ Admin စီမံခန့်ခွဲမှု (ခက်ဆစ် ၁၇ ပိုင်း & အလင်္ကာ ၁၇ ပိုင်း Lock)</div>
-          <div class="flex items-center gap-2">
-            <button type="button" id="resetAllBtn" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-50 text-amber-900 border border-amber-200">↻ Reset All</button>
-            <button type="button" id="logoutAdmBtn" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-50 text-rose-700 border border-rose-200">ထွက်ရန်</button>
-          </div>
-        </div>
-        <div class="space-y-2">
-          <div class="text-xs font-extrabold text-slate-700">🃏 ခက်ဆစ်ကတ်များ Lock ဖွင့်/ပိတ်</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            ${state.vocabData.map((t, i) => {
-              const ov = state.adminVocabLocks?.[t.id];
-              const unlocked = isVocabUnlocked(t, i);
-              return `<div class="flex items-center justify-between rounded-2xl border border-slate-200 px-3.5 py-2.5 bg-white">
-                <div class="text-xs font-extrabold text-slate-900 truncate pr-2">${i + 1}. ${escapeHtml(t.chapter)} (${(t.cards || []).length})</div>
-                <button type="button" data-vlock="${escapeHtml(t.id)}" class="adm-vlock px-2.5 py-1 rounded-lg text-[11px] font-extrabold shrink-0 ${ov === true ? "bg-emerald-600 text-white" : (ov === false ? "bg-rose-600 text-white" : (unlocked ? "bg-amber-100 text-amber-900" : "bg-slate-200 text-slate-700"))}">${ov === true ? "🔓 Force Open" : (ov === false ? "🔒 Force Lock" : (unlocked ? "🔓 Auto Open" : "🔒 Auto Lock"))}</button>
-              </div>`;
-            }).join("")}
-          </div>
-        </div>
-        <div class="space-y-2">
-          <div class="text-xs font-extrabold text-slate-700">✨ သင်ခန်းစာအလိုက်အလင်္ကာများ Lock ဖွင့်/ပိတ်</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            ${state.chaptersData.map((ch, i) => {
-              const ov = state.adminChapterLocks?.[ch.id];
-              const unlocked = isChapterUnlocked(ch, i);
-              return `<div class="flex items-center justify-between rounded-2xl border border-slate-200 px-3.5 py-2.5 bg-white">
-                <div class="text-xs font-extrabold text-slate-900 truncate pr-2">${i + 1}. ${escapeHtml(ch.chapter)} (${(ch.items || []).length})</div>
-                <button type="button" data-chlock="${escapeHtml(ch.id)}" class="adm-chlock px-2.5 py-1 rounded-lg text-[11px] font-extrabold shrink-0 ${ov === true ? "bg-emerald-600 text-white" : (ov === false ? "bg-rose-600 text-white" : (unlocked ? "bg-amber-100 text-amber-900" : "bg-slate-200 text-slate-700"))}">${ov === true ? "🔓 Force Open" : (ov === false ? "🔒 Force Lock" : (unlocked ? "🔓 Auto Open" : "🔒 Auto Lock"))}</button>
-              </div>`;
-            }).join("")}
-          </div>
-        </div>
-      `;
-
-      document.getElementById("logoutAdmBtn")?.addEventListener("click", () => { state.isAdmin = false; saveLocal(); updateHeaderAdmin(); renderAdmin(); renderQuiz(); renderVocab(); renderAlinkar(); renderPastPapers(); });
-      document.getElementById("resetAllBtn")?.addEventListener("click", async () => {
-        const del = {
-          vocab: Object.fromEntries(Object.keys(state.adminVocabLocks || {}).map(k => [k, deleteField()])),
-          chapter: Object.fromEntries(Object.keys(state.adminChapterLocks || {}).map(k => [k, deleteField()])),
-          type: Object.fromEntries(Object.keys(state.adminTypeLocks || {}).map(k => [k, deleteField()]))
-        };
-        state.quizData = structuredClone(DEFAULT_QUIZ_DATA);
-        state.vocabData = buildDefaultVocabTracks();
-        state.chaptersData = buildDefaultChapterAlinkar();
-        state.pastPapersData = structuredClone(DEFAULT_PAST_PAPERS);
-        state.adminVocabLocks = {}; state.adminChapterLocks = {}; state.adminTypeLocks = {};
-        await syncSharedToFirebase(del); renderAdmin(); renderQuiz(); renderVocab(); renderAlinkar(); renderPastPapers();
-      });
-      root.querySelectorAll(".adm-vlock").forEach(btn => btn.addEventListener("click", async () => {
-        const id = btn.dataset.vlock; const cur = state.adminVocabLocks[id]; const del = {};
-        if (cur === true) state.adminVocabLocks[id] = false;
-        else if (cur === false) { delete state.adminVocabLocks[id]; del.vocab = { [id]: deleteField() }; }
-        else state.adminVocabLocks[id] = true;
-        await syncSharedToFirebase(del); renderAdmin(); renderVocab();
-      }));
-      root.querySelectorAll(".adm-chlock").forEach(btn => btn.addEventListener("click", async () => {
-        const id = btn.dataset.chlock; const cur = state.adminChapterLocks[id]; const del = {};
-        if (cur === true) state.adminChapterLocks[id] = false;
-        else if (cur === false) { delete state.adminChapterLocks[id]; del.chapter = { [id]: deleteField() }; }
-        else state.adminChapterLocks[id] = true;
-        await syncSharedToFirebase(del); renderAdmin(); renderAlinkar();
-      }));
     }
 
     function setActiveTab(tab) {
       if (!VALID_TABS.has(tab)) tab = "quiz";
       state.activeTab = tab; saveLocal();
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + tab));
-      document.querySelectorAll(".nav-tab-btn").forEach(btn => { const active = btn.dataset.tab === tab; btn.className = `nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${active ? "bg-amber-500 text-slate-950" : "text-slate-200 hover:bg-slate-800"}`; });
-      document.querySelectorAll(".mnav-btn").forEach(btn => { const active = btn.dataset.tab === tab; btn.className = `mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold transition ${active ? "bg-amber-400/20 text-amber-400 ring-1 ring-amber-400/50" : "text-slate-300 hover:text-amber-300"}`; });
+      document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = `nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${active ? "bg-amber-500 text-slate-950" : "text-slate-200 hover:bg-slate-800"}`;
+      });
+      document.querySelectorAll(".mnav-btn").forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = `mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold transition ${active ? "bg-amber-400/20 text-amber-400 ring-1 ring-amber-400/50" : "text-slate-300 hover:text-amber-300"}`;
+      });
       if (tab === "quiz") renderQuiz();
       if (tab === "flashcards") renderVocab();
       if (tab === "alinka") renderAlinkar();
       if (tab === "pastpapers") renderPastPapers();
-      if (tab === "admin") renderAdmin();
+      if (tab === "access") updateStudentHeader();
     }
 
-    function updateHeaderAdmin() {
-      document.getElementById("adminBadge").classList.toggle("hidden", !state.isAdmin);
-      document.getElementById("headerAccountLabel").textContent = state.isAdmin ? "Admin ထွက်ရန်" : "အကောင့်ဝင်ရန်";
-      updateLockBadges();
+    function openStudentModal() {
+      const auth = getStudentAuth();
+      document.getElementById("studentNameInput").value = auth?.name || "";
+      document.getElementById("studentPhoneInput").value = auth?.phone || "";
+      document.getElementById("studentLoginError").classList.add("hidden");
+      document.getElementById("studentLoginModal").classList.remove("hidden");
     }
+    function closeStudentModal() {
+      document.getElementById("studentLoginModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("headerAccountBtn").addEventListener("click", openStudentModal);
+    document.getElementById("openLoginFromKpayBtn").addEventListener("click", openStudentModal);
+    document.getElementById("closeStudentLoginBtn").addEventListener("click", closeStudentModal);
+    document.getElementById("cancelStudentLoginBtn").addEventListener("click", closeStudentModal);
+    document.getElementById("logoutStudentBtn").addEventListener("click", () => {
+      setStudentAuth(null); watchStudentKpay(); closeStudentModal();
+    });
+    document.getElementById("saveStudentLoginBtn").addEventListener("click", () => {
+      const name = document.getElementById("studentNameInput").value.trim();
+      const phone = document.getElementById("studentPhoneInput").value.trim();
+      if (!name || !phone) {
+        document.getElementById("studentLoginError").classList.remove("hidden"); return;
+      }
+      setStudentAuth({ name, phone });
+      watchStudentKpay();
+      closeStudentModal();
+    });
+
+    document.getElementById("submitKpayBtn").addEventListener("click", async () => {
+      const auth = getStudentAuth();
+      const statusEl = document.getElementById("kpayStatusMsg");
+      if (!auth?.phone) {
+        statusEl.textContent = "အရင် ကျောင်းသားအကောင့် ဝင်ပါ။";
+        openStudentModal(); return;
+      }
+      const senderName = document.getElementById("kpaySenderName").value.trim() || auth.name;
+      const txLast6 = document.getElementById("kpayTxLast6").value.trim();
+      const amount = document.getElementById("kpayAmount").value.trim();
+      if (!txLast6 || !amount) {
+        statusEl.textContent = "Transaction ID နှင့် ငွေပမာဏ ဖြည့်ပါ။"; return;
+      }
+      try {
+        const reqId = `${auth.phone}_${Date.now()}`;
+        await setDoc(doc(db, "kpay_requests", reqId), {
+          reqId, studentName: senderName, phone: auth.phone,
+          txLast6, amount: Number(amount), grade: state.grade,
+          status: "pending", createdAt: Date.now()
+        });
+        state.kpayStatus = "pending";
+        document.getElementById("kpayTxLast6").value = "";
+        document.getElementById("kpayAmount").value = "";
+        statusEl.textContent = "✓ ပြေစာ ပေးပို့ပြီးပါပြီ။ Admin အတည်ပြုမှုကို စောင့်ပါ။";
+        updateStudentHeader();
+      } catch (err) {
+        statusEl.textContent = "ပေးပို့မရပါ — အင်တာနက်လိုင်း စစ်ဆေးပြီး ပြန်ကြိုးစားပါ။";
+      }
+    });
 
     document.querySelectorAll(".grade-pill").forEach(btn => btn.addEventListener("click", () => { state.grade = btn.dataset.grade; saveLocal(); updateGradeUI(); }));
-    document.querySelectorAll(".quiz-type-btn").forEach(btn => btn.addEventListener("click", () => { state.quizType = btn.dataset.qtype; state.quizChapter = "ALL"; saveLocal(); renderQuiz(); }));
-    document.querySelectorAll(".quiz-src-btn").forEach(btn => btn.addEventListener("click", () => { state.quizSource = btn.dataset.qsrc; state.quizChapter = "ALL"; saveLocal(); renderQuiz(); }));
-    document.querySelectorAll(".vocab-sec-btn").forEach(btn => btn.addEventListener("click", () => { state.vocabSection = btn.dataset.vsec; saveLocal(); renderVocab(); }));
-    document.querySelectorAll(".alinkar-sec-btn").forEach(btn => btn.addEventListener("click", () => { state.alinkarSection = btn.dataset.asec; saveLocal(); renderAlinkar(); }));
-    document.querySelectorAll(".pp-year-btn").forEach(btn => btn.addEventListener("click", () => { state.pastPaperYear = btn.dataset.year; saveLocal(); renderPastPapers(); }));
-
-    document.getElementById("addQuizBtn").addEventListener("click", () => {
-      const ch = state.quizChapter === "ALL" ? CHAPTERS_LIST[3] : state.quizChapter;
-      const src = state.quizSource === "ALL" ? "သင်ရိုးစာအုပ်များမှ" : state.quizSource;
-      const newId = `${state.quizType}-${Date.now()}`;
-      state.quizData[state.quizType].unshift({ id: newId, chapter: ch, source: src, q: "မေးခွန်းအသစ်", opts: state.quizType === "mcq" ? ["ရွေးချယ်စရာ ၁", "ရွေးချယ်စရာ ၂", "ရွေးချယ်စရာ ၃"] : undefined, ans: state.quizType === "tf" ? "မှန်" : "အဖြေ", note: "သင်ရိုးစာအုပ် မှတ်စု", htmlSnippet: "" });
-      openEditModal("quiz", state.quizType, newId);
-    });
-    document.getElementById("addPastPaperBtn").addEventListener("click", () => {
-      const newId = `pp-${Date.now()}`;
-      state.pastPapersData[state.pastPaperYear].unshift({ id: newId, part: "1(က) မှား/မှန်", q: "မေးခွန်းဟောင်းအသစ်", ans: "အဖြေ", note: "", htmlSnippet: "" });
-      openEditModal("pastpaper", state.pastPaperYear, newId);
-    });
-    document.getElementById("addVocabBtn").addEventListener("click", () => {
-      const targetId = state.expandedVocabId || state.vocabData[0]?.id;
-      if (targetId) openEditModal("vocab", targetId, -1);
-    });
-    document.getElementById("addAlinkaBtn").addEventListener("click", () => {
-      const targetId = state.expandedChapterId || state.chaptersData[0]?.id;
-      if (targetId) { state.alinkaViewMode = "chapters"; openEditModal("alinka", targetId, -1); }
-    });
-
-    document.getElementById("headerAccountBtn").addEventListener("click", () => {
-      if (state.isAdmin) { state.isAdmin = false; saveLocal(); updateHeaderAdmin(); renderQuiz(); renderVocab(); renderAlinkar(); renderPastPapers(); }
-      else { document.getElementById("adminLoginError").classList.add("hidden"); document.getElementById("adminLoginModal").classList.remove("hidden"); }
-    });
-    document.getElementById("closeAdminModalBtn").addEventListener("click", () => document.getElementById("adminLoginModal").classList.add("hidden"));
-    document.getElementById("cancelAdminModalBtn").addEventListener("click", () => document.getElementById("adminLoginModal").classList.add("hidden"));
-    document.getElementById("submitAdminLoginBtn").addEventListener("click", async () => {
-      const inputEl = document.getElementById("adminPasscodeInput");
-      if (inputEl.value.trim() === ADMIN_PASSCODE) {
-        state.isAdmin = true; inputEl.value = ""; saveLocal();
-        document.getElementById("adminLoginError").classList.add("hidden");
-        document.getElementById("adminLoginModal").classList.add("hidden");
-        updateHeaderAdmin(); renderQuiz(); renderVocab(); renderAlinkar(); renderPastPapers();
-        if (state.activeTab === "admin") renderAdmin();
-        await syncSharedToFirebase();
-      } else document.getElementById("adminLoginError").classList.remove("hidden");
-    });
-
-    document.getElementById("deleteEditModalBtn").addEventListener("click", async () => {
-      if (!editingTarget) return;
-      if (editingTarget.kind === "vocab" && editingTarget.idxOrId >= 0) { const track = state.vocabData.find(t => t.id === editingTarget.id); if (track) track.cards.splice(editingTarget.idxOrId, 1); await syncSharedToFirebase(); renderVocab(); }
-      else if (editingTarget.kind === "alinka" && editingTarget.idxOrId >= 0) { const ch = state.chaptersData.find(c => c.id === editingTarget.id); if (ch && ch.items[editingTarget.idxOrId] !== undefined) ch.items.splice(editingTarget.idxOrId, 1); await syncSharedToFirebase(); renderAlinkar(); }
-      else if (editingTarget.kind === "quiz") { state.quizData[editingTarget.id] = (state.quizData[editingTarget.id] || []).filter(x => x.id !== editingTarget.idxOrId); await syncSharedToFirebase(); renderQuiz(); }
-      else if (editingTarget.kind === "pastpaper") { state.pastPapersData[editingTarget.id] = (state.pastPapersData[editingTarget.id] || []).filter(x => x.id !== editingTarget.idxOrId); await syncSharedToFirebase(); renderPastPapers(); }
-      editingTarget = null; document.getElementById("editModal").classList.add("hidden");
-    });
-
-    document.getElementById("closeEditModalBtn").addEventListener("click", () => { editingTarget = null; document.getElementById("editModal").classList.add("hidden"); });
-    document.getElementById("cancelEditModalBtn").addEventListener("click", () => { editingTarget = null; document.getElementById("editModal").classList.add("hidden"); });
-    document.getElementById("saveEditModalBtn").addEventListener("click", async () => {
-      if (!editingTarget) return;
-      const v1 = document.getElementById("editInput1").value.trim();
-      const v2 = document.getElementById("editInput2").value.trim();
-      const vAns = document.getElementById("editAnsInput").value.trim();
-      const vPart = document.getElementById("editPartInput").value.trim();
-      const vCh = document.getElementById("editChapterSelect").value;
-      const vSrc = document.getElementById("editSourceSelect").value;
-      const vOpts = document.getElementById("editOptsInput").value.split(",").map(s => s.trim()).filter(Boolean);
-      const vHtml = document.getElementById("editHtmlInput").value.trim();
-
-      if (editingTarget.kind === "vocab") {
-        const track = state.vocabData.find(t => t.id === editingTarget.id);
-        if (!track) return;
-        track.htmlSnippet = vHtml;
-        if (editingTarget.idxOrId < 0) { if (v1 && v2) track.cards.push({ term: v1, meaning: v2 }); }
-        else if (track.cards[editingTarget.idxOrId]) { track.cards[editingTarget.idxOrId].term = v1 || track.cards[editingTarget.idxOrId].term; track.cards[editingTarget.idxOrId].meaning = v2 || track.cards[editingTarget.idxOrId].meaning; }
-        await syncSharedToFirebase(); renderVocab();
-      } else if (editingTarget.kind === "alinka") {
-        const ch = state.chaptersData.find(c => c.id === editingTarget.id);
-        if (!ch) return;
-        ch.htmlSnippet = vHtml;
-        if (editingTarget.idxOrId < 0) { if (v1 && v2) ch.items.push({ term: v1, desc: v2 }); }
-        else if (ch.items[editingTarget.idxOrId]) { ch.items[editingTarget.idxOrId].term = v1 || ch.items[editingTarget.idxOrId].term; ch.items[editingTarget.idxOrId].desc = v2 || ch.items[editingTarget.idxOrId].desc; }
-        await syncSharedToFirebase(); renderAlinkar();
-      } else if (editingTarget.kind === "quiz") {
-        const item = (state.quizData[editingTarget.id] || []).find(x => x.id === editingTarget.idxOrId);
-        if (!item) return;
-        item.q = v1 || item.q; item.chapter = vCh || item.chapter; item.source = vSrc || item.source;
-        if (vAns) item.ans = vAns; if (vOpts.length) item.opts = vOpts; item.note = v2; item.htmlSnippet = vHtml;
-        await syncSharedToFirebase(); renderQuiz();
-      } else if (editingTarget.kind === "pastpaper") {
-        const item = (state.pastPapersData[editingTarget.id] || []).find(x => x.id === editingTarget.idxOrId);
-        if (!item) return;
-        item.q = v1 || item.q; if (vPart) item.part = vPart; if (vAns) item.ans = vAns; item.note = v2; item.htmlSnippet = vHtml;
-        await syncSharedToFirebase(); renderPastPapers();
-      }
-      editingTarget = null; document.getElementById("editModal").classList.add("hidden");
-    });
-
-    document.querySelectorAll(".alinka-view-btn").forEach(btn => btn.addEventListener("click", () => { state.alinkaViewMode = btn.dataset.alinkaView; saveLocal(); renderAlinkar(); }));
+    document.querySelectorAll(".quiz-type-btn").forEach(btn => btn.addEventListener("click", () => { state.quizType = btn.dataset.qtype; state.quizChapter = "ALL"; renderQuiz(); }));
+    document.querySelectorAll(".quiz-src-btn").forEach(btn => btn.addEventListener("click", () => { state.quizSource = btn.dataset.qsrc; state.quizChapter = "ALL"; renderQuiz(); }));
+    document.querySelectorAll(".vocab-sec-btn").forEach(btn => btn.addEventListener("click", () => { state.vocabSection = btn.dataset.vsec; renderVocab(); }));
+    document.querySelectorAll(".alinkar-sec-btn").forEach(btn => btn.addEventListener("click", () => { state.alinkarSection = btn.dataset.asec; renderAlinkar(); }));
+    document.querySelectorAll(".alinka-view-btn").forEach(btn => btn.addEventListener("click", () => { state.alinkaViewMode = btn.dataset.alinkaView; renderAlinkar(); }));
+    document.querySelectorAll(".pp-year-btn").forEach(btn => btn.addEventListener("click", () => { state.pastPaperYear = btn.dataset.year; renderPastPapers(); }));
     document.querySelectorAll(".nav-tab-btn, .mnav-btn").forEach(btn => btn.addEventListener("click", () => setActiveTab(btn.dataset.tab)));
 
     onSnapshot(sharedDocRef, (snap) => {
@@ -1264,20 +832,16 @@
         if (Array.isArray(d.chaptersData) && d.chaptersData.length >= 17) state.chaptersData = d.chaptersData;
         if (Array.isArray(d.vocabData) && d.vocabData.length >= 17) state.vocabData = d.vocabData;
         if (d.pastPapersData) state.pastPapersData = d.pastPapersData;
-        saveLocal();
         if (state.activeTab === "quiz") renderQuiz();
         if (state.activeTab === "flashcards") renderVocab();
         if (state.activeTab === "alinka") renderAlinkar();
         if (state.activeTab === "pastpapers") renderPastPapers();
-        if (state.activeTab === "admin") renderAdmin();
       }
-    }, (err) => {
-      console.error("Firestore snapshot error:", err);
-      document.getElementById("syncStatusText").textContent = "Local Sync";
-    });
+    }, () => { document.getElementById("syncStatusText").textContent = "Local Mode"; });
 
     updateGradeUI();
-    updateHeaderAdmin();
+    updateStudentHeader();
+    watchStudentKpay();
     setActiveTab(state.activeTab || "quiz");
   </script>
 </body>
