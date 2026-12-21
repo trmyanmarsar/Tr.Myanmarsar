@@ -9,18 +9,21 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { font-family: 'Noto Sans Myanmar', sans-serif; background: #f1f5f9; color: #0f172a; }
+    .icon-active-amber { color: #facc15 !important; }
   </style>
 </head>
 <body>
   <header class="bg-slate-950 text-white border-b border-amber-400/30 sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div>
         <h1 class="text-lg font-extrabold">Tr.Myanmar Admin</h1>
-        <p class="text-xs text-amber-200/80">ကျောင်းသားဝင်ရောက်မှု အချက်ပြ • KPay စစ်ဆေး • ဖြေဆိုခွင့် ပေး/ပယ်ဖျက်</p>
+        <p class="text-xs text-amber-200/80">မေးခွန်း Edit • Login/KPay Noti • အတည်ပြု/ပယ်ဖျက်</p>
       </div>
-      <div class="flex items-center gap-2">
-        <a href="index.html" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-200">ကျောင်းသားဆိုက်</a>
-        <button type="button" id="logoutBtn" class="hidden px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-600 text-white">ထွက်မည်</button>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button type="button" data-asec="questions" class="adm-nav px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950"><span class="adm-ic icon-active-amber">📝</span> မေးခွန်းများ</button>
+        <button type="button" data-asec="kpay" class="adm-nav px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200"><span class="adm-ic">💳</span> ပြေစာ/ကျောင်းသား</button>
+        <button type="button" data-asec="cfg" class="adm-nav px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200"><span class="adm-ic">📱</span> KPay QR</button>
+        <a href="index.html" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-700 text-white">ကျောင်းသားဆိုက်</a>
       </div>
     </div>
   </header>
@@ -34,30 +37,47 @@
     </section>
 
     <section id="dashSection" class="hidden space-y-6">
-      <!-- Admin KPay Phone & QR Settings -->
-      <div class="bg-white rounded-3xl p-5 shadow border border-slate-200 space-y-3">
-        <h2 class="text-base font-extrabold">📱 ကျောင်းသားဘက်တွင် ပြသမည့် Admin KPay ဖုန်းနံပါတ် & QR</h2>
+      <!-- 1. Questions Editor (mirrors student quiz list) -->
+      <div id="sec-questions" class="adm-sec bg-white rounded-3xl p-5 shadow border border-slate-200 space-y-4">
+        <h2 class="text-base font-extrabold">📝 ကျောင်းသား Link တွင် ပြထားသော မေးခွန်းများ (Edit / Add)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input id="newQText" type="text" placeholder="မေးခွန်းအသစ် ရိုက်ထည့်ပါ" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold" />
+          <div class="flex gap-2">
+            <select id="newQAns" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold">
+              <option value="မှန်">မှန်</option>
+              <option value="မှား">မှား</option>
+            </select>
+            <button type="button" id="addQBtn" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 text-amber-300">+ ထည့်</button>
+          </div>
+        </div>
+        <div id="adminQuestionsList" class="space-y-2.5 text-xs"></div>
+      </div>
+
+      <!-- 2. Login Alerts & KPay Approval / Revoke -->
+      <div id="sec-kpay" class="adm-sec hidden space-y-5">
+        <div class="bg-white rounded-3xl p-5 shadow border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold">🔔 ကျောင်းသား Login Noti စာရင်း</h2>
+            <span id="loginCount" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900">0 ဦး</span>
+          </div>
+          <div id="loginAlertsBox" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 shadow border border-slate-200 space-y-3">
+          <h2 class="text-base font-extrabold">💳 ငွေလွှဲပြေစာ စစ်ဆေးခြင်း & ဖြေဆိုခွင့် ထုတ်ပယ်/အတည်ပြု</h2>
+          <div id="kpayListBox" class="space-y-3 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- 3. KPay QR & Phone -->
+      <div id="sec-cfg" class="adm-sec hidden bg-white rounded-3xl p-5 shadow border border-slate-200 space-y-3">
+        <h2 class="text-base font-extrabold">📱 Admin KPay ဖုန်းနံပါတ် & QR ပုံ</h2>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <input id="cfgPhone" type="text" placeholder="09-770000000" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold" />
           <input id="cfgQrFile" type="file" accept="image/*" class="px-2 py-2 rounded-xl border border-slate-300 text-xs" />
           <button type="button" id="saveCfgBtn" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950">သိမ်းမည်</button>
         </div>
         <div id="cfgMsg" class="text-xs font-bold text-emerald-700"></div>
-      </div>
-
-      <!-- Live Login Alerts -->
-      <div class="bg-white rounded-3xl p-5 shadow border border-slate-200 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-base font-extrabold">🔔 ဖုန်း / Gmail ဖြင့် ဝင်လာသော ကျောင်းသားများ (Live Alert)</h2>
-          <span id="loginCount" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900">0 ဦး</span>
-        </div>
-        <div id="loginAlertsBox" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
-      </div>
-
-      <!-- KPay Receipts & Access Control -->
-      <div class="bg-white rounded-3xl p-5 shadow border border-slate-200 space-y-3">
-        <h2 class="text-base font-extrabold">💳 ငွေလွှဲပြေစာ စစ်ဆေးခြင်း & ဖြေဆိုခွင့် စီမံခန့်ခွဲမှု</h2>
-        <div id="kpayListBox" class="space-y-3 text-xs"></div>
       </div>
     </section>
   </main>
@@ -82,26 +102,83 @@
 
     let qrDataUrl = "";
     let seenLoginKeys = new Set();
+    let seenKpayKeys = new Set();
     let initialLoad = true;
+    let questions = [
+      { id: "q1", q: "အမျိုးသားများ၏ နိမ့်မြင့်သံသည် အမျိုးသမီးများထက် ပိုမိုမြင့်မားသည်။", ans: "မှား" },
+      { id: "q2", q: "“ရတနာချဉ်ပေါင်” သည် ရေသည်ပြဇာတ်မှ ရူပကအလင်္ကာဖြစ်သည်။", ans: "မှန်" }
+    ];
 
     function esc(v) { return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function alertToast(msg) {
       const el = document.getElementById("adminAlertToast");
       el.textContent = msg; el.classList.remove("hidden");
       clearTimeout(window.__admT);
-      window.__admT = setTimeout(() => el.classList.add("hidden"), 5000);
+      window.__admT = setTimeout(() => el.classList.add("hidden"), 5500);
     }
+
+    document.querySelectorAll(".adm-nav").forEach(btn => btn.addEventListener("click", () => {
+      const sec = btn.dataset.asec;
+      document.querySelectorAll(".adm-sec").forEach(s => s.classList.toggle("hidden", s.id !== "sec-" + sec));
+      document.querySelectorAll(".adm-nav").forEach(b => {
+        const on = b.dataset.asec === sec;
+        b.className = `adm-nav px-3 py-1.5 rounded-xl text-xs font-extrabold ${on ? "bg-amber-500 text-slate-950" : "bg-slate-800 text-slate-200"}`;
+        const ic = b.querySelector(".adm-ic");
+        if (ic) ic.classList.toggle("icon-active-amber", on);
+      });
+    }));
 
     document.getElementById("loginBtn").addEventListener("click", () => {
       if (document.getElementById("passInput").value.trim() === "2026") {
         document.getElementById("loginSection").classList.add("hidden");
         document.getElementById("dashSection").classList.remove("hidden");
-        document.getElementById("logoutBtn").classList.remove("hidden");
+        renderQuestions();
       } else {
         document.getElementById("passErr").classList.remove("hidden");
       }
     });
-    document.getElementById("logoutBtn").addEventListener("click", () => location.reload());
+
+    function renderQuestions() {
+      const box = document.getElementById("adminQuestionsList");
+      box.innerHTML = questions.map((item, idx) => `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3 flex flex-col sm:flex-row sm:items-center gap-2">
+          <span class="font-extrabold text-slate-500">${idx+1}.</span>
+          <input data-qid="${esc(item.id)}" class="q-edit-text flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold" value="${esc(item.q)}" />
+          <select data-qid="${esc(item.id)}" class="q-edit-ans px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
+            <option value="မှန်" ${item.ans === "မှန်" ? "selected" : ""}>မှန်</option>
+            <option value="မှား" ${item.ans === "မှား" ? "selected" : ""}>မှား</option>
+          </select>
+          <button type="button" data-qid="${esc(item.id)}" class="q-save px-3 py-2 rounded-xl font-extrabold bg-emerald-600 text-white">သိမ်း</button>
+          <button type="button" data-qid="${esc(item.id)}" class="q-del px-3 py-2 rounded-xl font-extrabold bg-rose-600 text-white">ဖျက်</button>
+        </div>
+      `).join("");
+
+      box.querySelectorAll(".q-save").forEach(btn => btn.addEventListener("click", async () => {
+        const id = btn.dataset.qid;
+        const txt = box.querySelector(`.q-edit-text[data-qid="${id}"]`).value.trim();
+        const ans = box.querySelector(`.q-edit-ans[data-qid="${id}"]`).value;
+        questions = questions.map(x => x.id === id ? { ...x, q: txt, ans } : x);
+        await setDoc(sharedDocRef, { studentQuizList: questions }, { merge: true });
+        alertToast("✓ မေးခွန်း ပြင်ဆင်သိမ်းဆည်းပြီးပါပြီ။");
+      }));
+
+      box.querySelectorAll(".q-del").forEach(btn => btn.addEventListener("click", async () => {
+        questions = questions.filter(x => x.id !== btn.dataset.qid);
+        await setDoc(sharedDocRef, { studentQuizList: questions }, { merge: true });
+        renderQuestions();
+      }));
+    }
+
+    document.getElementById("addQBtn").addEventListener("click", async () => {
+      const q = document.getElementById("newQText").value.trim();
+      const ans = document.getElementById("newQAns").value;
+      if (!q) return;
+      questions.push({ id: "q-" + Date.now(), q, ans });
+      document.getElementById("newQText").value = "";
+      await setDoc(sharedDocRef, { studentQuizList: questions }, { merge: true });
+      renderQuestions();
+      alertToast("✓ မေးခွန်းအသစ် ထည့်ပြီးပါပြီ။");
+    });
 
     document.getElementById("cfgQrFile").addEventListener("change", (e) => {
       const f = e.target.files?.[0];
@@ -118,10 +195,15 @@
     });
 
     onSnapshot(sharedDocRef, (snap) => {
-      if (snap.exists() && snap.data().kpayConfig) {
-        const c = snap.data().kpayConfig;
-        if (c.phone) document.getElementById("cfgPhone").value = c.phone;
-        if (c.qrDataUrl) qrDataUrl = c.qrDataUrl;
+      if (!snap.exists()) return;
+      const d = snap.data();
+      if (d.kpayConfig) {
+        if (d.kpayConfig.phone) document.getElementById("cfgPhone").value = d.kpayConfig.phone;
+        if (d.kpayConfig.qrDataUrl) qrDataUrl = d.kpayConfig.qrDataUrl;
+      }
+      if (Array.isArray(d.studentQuizList) && d.studentQuizList.length) {
+        questions = d.studentQuizList;
+        renderQuestions();
       }
     });
 
@@ -132,44 +214,46 @@
         list.push(data);
         const key = `${d.id}_${data.event}_${data.updatedAt}`;
         if (!initialLoad && !seenLoginKeys.has(key)) {
-          alertToast(`🔔 ကျောင်းသား ${data.name} (${data.contact}) ${data.event === "logged_in" ? "OTP ဖြင့် ဝင်လာပါသည်" : "OTP တောင်းဆိုနေပါသည်"}`);
+          alertToast(`🔔 ကျောင်းသား ${data.name} (${data.contact}) Login ဝင်လာပါသည်`);
         }
         seenLoginKeys.add(key);
       });
-      initialLoad = false;
       list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
       document.getElementById("loginCount").textContent = `${list.length} ဦး`;
       document.getElementById("loginAlertsBox").innerHTML = list.map(x => `
         <div class="rounded-2xl border border-amber-200 bg-amber-50 p-3 flex items-center justify-between">
-          <div>
-            <div class="font-extrabold text-slate-900">${esc(x.name)}</div>
-            <div class="text-slate-600">${esc(x.contact)}</div>
-          </div>
-          <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${x.event === "logged_in" ? "bg-emerald-600 text-white" : "bg-amber-400 text-slate-950"}">
-            ${x.event === "logged_in" ? "ဝင်ရောက်ပြီး" : "OTP ပို့ပြီး"}
-          </span>
+          <div><div class="font-extrabold">${esc(x.name)}</div><div class="text-slate-600">${esc(x.contact)}</div></div>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${x.event === "logged_in" ? "bg-emerald-600 text-white" : "bg-amber-400 text-slate-950"}">${x.event === "logged_in" ? "ဝင်ပြီး" : "OTP"}</span>
         </div>
       `).join("") || `<div class="text-slate-500">ဝင်ရောက်သူ မရှိသေးပါ။</div>`;
     });
 
     onSnapshot(collection(db, "kpay_requests"), (snap) => {
       const items = [];
-      snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+      snap.forEach(d => {
+        const data = { id: d.id, ...d.data() };
+        items.push(data);
+        const key = `${d.id}_${data.status}_${data.updatedAt}`;
+        if (!initialLoad && data.status === "pending" && !seenKpayKeys.has(key)) {
+          alertToast(`💳 ${data.studentName} ထံမှ ငွေလွှဲပြေစာ (${data.amount} ကျပ် / ${data.txLast6}) ဝင်လာပါသည်`);
+        }
+        seenKpayKeys.add(key);
+      });
+      initialLoad = false;
       items.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
       document.getElementById("kpayListBox").innerHTML = items.map(it => {
-        const stBadge = it.status === "approved" ? "bg-emerald-100 text-emerald-800"
-          : (it.status === "revoked" ? "bg-rose-100 text-rose-800" : "bg-amber-100 text-amber-900");
+        const stBadge = it.status === "approved" ? "bg-emerald-100 text-emerald-800" : (it.status === "revoked" ? "bg-rose-100 text-rose-800" : "bg-amber-100 text-amber-900");
         return `
           <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="space-y-1">
               <div class="font-extrabold text-slate-900">${esc(it.studentName)} • ${esc(it.contact)} <span class="ml-1 px-2 py-0.5 rounded-full text-[10px] ${stBadge}">${esc(it.status)}</span></div>
-              <div class="text-slate-700">TX: <strong>${esc(it.txId)}</strong> • ပမာဏ: <strong>${esc(it.amount)} ကျပ်</strong> • Auto-Check: <strong>${esc(it.autoCheck || "-")}</strong></div>
+              <div class="text-slate-700">နောက်ဆုံး ၆ လုံး: <strong>${esc(it.txLast6)}</strong> • ပမာဏ: <strong>${esc(it.amount)} ကျပ်</strong> • Auto: <strong>${esc(it.autoCheck || "-")}</strong></div>
               ${it.slipDataUrl ? `<img src="${it.slipDataUrl}" alt="Slip" class="w-28 h-28 object-cover rounded-xl border mt-2" />` : ""}
             </div>
             <div class="flex flex-wrap gap-2 shrink-0">
               <button type="button" data-id="${esc(it.id)}" data-act="approved" class="act-btn px-3 py-2 rounded-xl font-extrabold bg-emerald-600 text-white">✓ အတည်ပြုမည်</button>
               <button type="button" data-id="${esc(it.id)}" data-act="rejected" class="act-btn px-3 py-2 rounded-xl font-extrabold bg-amber-600 text-white">✕ ပယ်ဖြုတ်မည်</button>
-              <button type="button" data-id="${esc(it.id)}" data-act="revoked" class="act-btn px-3 py-2 rounded-xl font-extrabold bg-rose-700 text-white">⛔ ဖြေဆိုခွင့် ပယ်ဖျက်မည်</button>
+              <button type="button" data-id="${esc(it.id)}" data-act="revoked" class="act-btn px-3 py-2 rounded-xl font-extrabold bg-rose-700 text-white">⛔ ထုတ်ပယ်မည်</button>
             </div>
           </div>
         `;
@@ -178,14 +262,12 @@
       document.querySelectorAll(".act-btn").forEach(btn => btn.addEventListener("click", async () => {
         const act = btn.dataset.act;
         const msg = act === "approved"
-          ? "ငွေလွှဲမှု အောင်မြင်ပါသည် သင်ခန်းစာများဖြေလို့ရပါပြီ။"
+          ? "ငွေလွှဲမှု အောင်မြင်ပါသည် သင်ခန်းစာများကို ဖြေဆိုနိုင်ပါပြီ။"
           : (act === "revoked"
-            ? "Admin မှ သင်ခန်းစာ ဖြေဆိုခွင့်ကို ပယ်ဖျက်လိုက်ပါသည်။"
+            ? "Admin မှ ဖြေဆိုခွင့်ကို ထုတ်ပယ်လိုက်ပါသည်။"
             : "ငွေလွှဲပြေစာ မမှန်ကန်သဖြင့် ပယ်ဖြုတ်လိုက်ပါသည်။");
         await setDoc(doc(db, "kpay_requests", btn.dataset.id), {
-          status: act,
-          noticeMessage: msg,
-          updatedAt: Date.now()
+          status: act, noticeMessage: msg, updatedAt: Date.now()
         }, { merge: true });
         alertToast(`✓ ${btn.dataset.id} အတွက် ${act} ပို့ပြီးပါပြီ။`);
       }));

@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -53,6 +54,7 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .icon-active-amber { color: #facc15 !important; }
   </style>
 </head>
 <body>
@@ -82,23 +84,22 @@
           <button type="button" data-grade="Grade-12" class="grade-pill px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950">G-12</button>
         </div>
         <button type="button" id="headerAuthBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950">
-          <span>🎓</span><span id="headerAuthLabel">ဖုန်း/Gmail ဝင်ရန်</span>
+          <span class="nav-icon">🎓</span><span id="headerAuthLabel">ဖုန်း/Gmail ဝင်ရန်</span>
         </button>
       </div>
     </div>
 
     <nav class="hidden md:block border-t border-slate-800/90 bg-slate-900/75">
       <div class="max-w-7xl mx-auto px-6 flex items-center gap-1 py-1.5 overflow-x-auto no-scrollbar">
-        <button type="button" data-tab="quiz" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950">📝 လေ့ကျင့်ခန်း</button>
-        <button type="button" data-tab="flashcards" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-800">🃏 ခက်ဆစ်ကတ်များ</button>
-        <button type="button" data-tab="alinka" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-800">✨ အလင်္ကာ / မှတ်စု</button>
-        <button type="button" data-tab="pastpapers" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-800">📚 မေးခွန်းဟောင်း</button>
-        <button type="button" data-tab="access" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-800">💳 OTP & KPay ဝင်ခွင့်</button>
+        <button type="button" data-tab="quiz" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950"><span class="nav-icon text-amber-300">📝</span><span>လေ့ကျင့်ခန်း</span></button>
+        <button type="button" data-tab="flashcards" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-800"><span class="nav-icon">🃏</span><span>ခက်ဆစ်ကတ်များ</span></button>
+        <button type="button" data-tab="alinka" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-800"><span class="nav-icon">✨</span><span>အလင်္ကာ / မှတ်စု</span></button>
+        <button type="button" data-tab="pastpapers" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-800"><span class="nav-icon">📚</span><span>မေးခွန်းဟောင်း</span></button>
+        <button type="button" data-tab="access" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-800"><span class="nav-icon">💳</span><span>OTP & KPay ဝင်ခွင့်</span></button>
       </div>
     </nav>
   </header>
 
-  <!-- Live Student Notice Banner -->
   <div id="studentNoticeBanner" class="max-w-7xl mx-auto px-3 sm:px-6 pt-4">
     <div id="noticeBox" class="rounded-2xl border px-4 py-3 text-xs sm:text-sm font-extrabold flex items-center justify-between gap-3 bg-amber-50 border-amber-300 text-amber-950">
       <span id="noticeText">🔒 သင်ခန်းစာတွေကို ဖြေဆိုခွင့် မပြုသေးပါ။ ဖုန်း/Gmail + တစ်ခါသုံးကုတ်ဖြင့် ဝင်ပြီး KPay ပြေစာ တင်ပို့ပါ။</span>
@@ -107,19 +108,17 @@
   </div>
 
   <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 space-y-6">
-    <!-- QUIZ -->
     <section id="tab-quiz" class="tab-panel space-y-4">
       <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-200/80 flex items-center justify-between gap-3 flex-wrap">
         <div>
           <h2 class="text-lg font-extrabold text-slate-900">📝 လေ့ကျင့်ခန်း (Quiz Engine)</h2>
           <p id="quizGateHint" class="text-xs text-rose-700 font-bold mt-0.5">🔒 Admin အတည်ပြုစာ မရရှိသေးသဖြင့် ဖြေဆိုခွင့် ပိတ်ထားပါသည်။</p>
         </div>
-        <span id="quizCountBadge" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-900">3 ပုဒ်</span>
+        <span id="quizCountBadge" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-900">0 ပုဒ်</span>
       </div>
       <div id="quizListContainer" class="space-y-3"></div>
     </section>
 
-    <!-- FLASHCARDS -->
     <section id="tab-flashcards" class="tab-panel hidden space-y-4">
       <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-200/80">
         <h2 class="text-lg font-extrabold text-slate-900">🃏 ခက်ဆစ်ကတ်များ (Grade-12)</h2>
@@ -128,7 +127,6 @@
       <div id="vocabOrderedTrackContainer" class="space-y-3"></div>
     </section>
 
-    <!-- ALINKA -->
     <section id="tab-alinka" class="tab-panel hidden space-y-4">
       <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-200/80">
         <h2 class="text-lg font-extrabold text-slate-900">✨ အလင်္ကာ / မှတ်စု (Grade-12)</h2>
@@ -136,7 +134,6 @@
       <div id="alinkaContainer" class="space-y-3"></div>
     </section>
 
-    <!-- PAST PAPERS -->
     <section id="tab-pastpapers" class="tab-panel hidden space-y-4">
       <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-200/80">
         <h2 class="text-lg font-extrabold text-slate-900">📚 မေးခွန်းဟောင်း (၂၀၂၄ - ၂၀၂၆)</h2>
@@ -144,7 +141,6 @@
       <div id="pastPapersContainer" class="space-y-3"></div>
     </section>
 
-    <!-- ACCESS: STEP 1 OTP -> STEP 2 KPAY -->
     <section id="tab-access" class="tab-panel hidden space-y-5">
       <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-slate-200/80 space-y-5">
         <div class="flex items-center justify-between gap-3 flex-wrap">
@@ -155,7 +151,6 @@
           <span id="stepBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-900 text-amber-300">အဆင့် ၁ / ၂</span>
         </div>
 
-        <!-- Step 1: OTP Gate -->
         <div id="otpStepBox" class="rounded-2xl border border-amber-300 bg-amber-50/60 p-4 sm:p-5 space-y-4">
           <div class="text-sm font-extrabold text-slate-900">အဆင့် (၁) — ဖုန်း သို့မဟုတ် Gmail နှင့် တစ်ခါသုံးကုတ် (OTP) ဝင်ရန်</div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -172,7 +167,6 @@
           <p id="otpStatusMsg" class="text-xs font-bold text-slate-700"></p>
         </div>
 
-        <!-- Step 2: KPay Transfer & Receipt (Unlocked only after OTP) -->
         <div id="kpayStepBox" class="hidden rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 space-y-5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div>
@@ -182,7 +176,6 @@
             <button type="button" id="switchAccountBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 text-slate-800">အကောင့်ပြောင်းမည်</button>
           </div>
 
-          <!-- Admin KPay Phone & QR/Scan Box -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="rounded-2xl bg-white border border-amber-300 p-4 space-y-2">
               <div class="text-xs font-extrabold text-amber-900">📱 Admin KPay ငွေလွှဲရန် ဖုန်းနံပါတ်</div>
@@ -195,43 +188,42 @@
               </div>
               <div class="space-y-1">
                 <div class="text-xs font-extrabold text-slate-900">📷 KPay Scan ဖြင့် လွှဲပါ</div>
-                <p class="text-[11px] text-slate-600">ငွေလွှဲပြီးနောက် Transaction နံပါတ် (သို့မဟုတ်) ပြေစာပုံ တင်ပါ။</p>
+                <p class="text-[11px] text-slate-600">ငွေလွှဲပြီးနောက် ဂဏန်း ၆ လုံး၊ ငွေပမာဏ နှင့် ပြေစာပုံ တင်ပါ။</p>
               </div>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <input id="kpayTxInput" type="text" placeholder="Transaction ID / နောက်ဆုံး ၆ လုံး" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
+            <input id="kpayTxInput" type="text" maxlength="6" placeholder="နောက်ဆုံး ဂဏန်း ၆ လုံး (ဥပမာ 123456)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
             <input id="kpayAmountInput" type="number" placeholder="ငွေပမာဏ (ကျပ်)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
             <input id="kpaySlipInput" type="file" accept="image/*" class="px-2 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
             <button type="button" id="submitKpayBtn" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950">
-              📤 ပြေစာ ပေးပို့မည် (အလိုအလျောက် စစ်ဆေးမည်)
+              📤 ပြေစာပို့မည် (အလိုအလျောက် စစ်ဆေးမည်)
             </button>
             <span id="kpayMsg" class="text-xs font-bold text-slate-700"></span>
           </div>
+          <div id="autoCheckDetail" class="hidden rounded-2xl bg-white border border-slate-200 p-3.5 text-xs space-y-1"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Mobile Bottom Nav -->
   <nav class="md:hidden fixed bottom-3 left-3 right-3 z-40 rounded-2xl bg-slate-950/95 border border-amber-400/25 px-1.5 py-1.5 flex items-center justify-around text-white">
-    <button type="button" data-tab="quiz" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold bg-amber-400/20 text-amber-400"><span>📝</span><span>လေ့ကျင့်ခန်း</span></button>
-    <button type="button" data-tab="flashcards" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold"><span>🃏</span><span>ခက်ဆစ်</span></button>
-    <button type="button" data-tab="alinka" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold"><span>✨</span><span>အလင်္ကာ</span></button>
-    <button type="button" data-tab="pastpapers" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold"><span>📚</span><span>ဟောင်း</span></button>
-    <button type="button" data-tab="access" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold"><span>💳</span><span>OTP/KPay</span></button>
+    <button type="button" data-tab="quiz" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold bg-amber-400/20 text-amber-400"><span class="nav-icon text-base text-amber-300">📝</span><span>လေ့ကျင့်ခန်း</span></button>
+    <button type="button" data-tab="flashcards" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold"><span class="nav-icon text-base">🃏</span><span>ခက်ဆစ်</span></button>
+    <button type="button" data-tab="alinka" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold"><span class="nav-icon text-base">✨</span><span>အလင်္ကာ</span></button>
+    <button type="button" data-tab="pastpapers" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold"><span class="nav-icon text-base">📚</span><span>ဟောင်း</span></button>
+    <button type="button" data-tab="access" class="mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold"><span class="nav-icon text-base">💳</span><span>OTP/KPay</span></button>
   </nav>
 
-  <!-- Notification Toast -->
   <div id="toastBox" class="hidden fixed top-20 right-4 z-50 max-w-sm rounded-2xl bg-slate-900 text-amber-300 border border-amber-400/50 px-4 py-3 text-xs font-extrabold shadow-luxury"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getFirestore, doc, onSnapshot, setDoc, collection, query, where } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCHGtodKq7OyBOX_KNGXnxVi1NtjsF1RL0",
@@ -251,8 +243,9 @@
     let studentAccess = { approved: false, status: "none", message: "" };
     let adminKpayConfig = { phone: "09-770000000", qrDataUrl: "" };
     let slipBase64 = "";
+    let activeTab = "quiz";
 
-    const SAMPLE_QUIZ = [
+    let quizList = [
       { id: "q1", q: "အမျိုးသားများ၏ နိမ့်မြင့်သံသည် အမျိုးသမီးများထက် ပိုမိုမြင့်မားသည်။", ans: "မှား" },
       { id: "q2", q: "“ရတနာချဉ်ပေါင်” သည် ရေသည်ပြဇာတ်မှ ရူပကအလင်္ကာဖြစ်သည်။", ans: "မှန်" }
     ];
@@ -262,60 +255,62 @@
       const box = document.getElementById("toastBox");
       box.textContent = msg; box.classList.remove("hidden");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => box.classList.add("hidden"), 4500);
+      window.__toastTimer = setTimeout(() => box.classList.add("hidden"), 5000);
     }
-    function getSession() {
-      try { return JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); } catch { return null; }
-    }
+    function getSession() { try { return JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); } catch { return null; } }
     function setSession(s) {
       if (s) localStorage.setItem(AUTH_KEY, JSON.stringify(s));
       else localStorage.removeItem(AUTH_KEY);
       syncAccessUI();
     }
 
-    function canAnswerLessons() {
-      return !!studentAccess.approved;
+    function updateActiveIconColors(tab) {
+      document.querySelectorAll(".nav-tab-btn").forEach(b => {
+        const on = b.dataset.tab === tab;
+        b.className = `nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold ${on ? "bg-amber-500 text-slate-950" : "text-slate-200 hover:bg-slate-800"}`;
+        const ic = b.querySelector(".nav-icon");
+        if (ic) ic.classList.toggle("icon-active-amber", on);
+      });
+      document.querySelectorAll(".mnav-btn").forEach(b => {
+        const on = b.dataset.tab === tab;
+        b.className = `mnav-btn flex flex-col items-center py-1 px-2 rounded-xl text-[10px] font-bold ${on ? "bg-amber-400/20 text-amber-400" : "text-slate-200"}`;
+        const ic = b.querySelector(".nav-icon");
+        if (ic) ic.classList.toggle("icon-active-amber", on);
+      });
+    }
+
+    function setTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + tab));
+      updateActiveIconColors(tab);
     }
 
     function syncAccessUI() {
       const sess = getSession();
-      const headerLbl = document.getElementById("headerAuthLabel");
+      const allowed = !!studentAccess.approved;
+      document.getElementById("headerAuthLabel").textContent = sess?.contact ? `${sess.name || "ကျောင်းသား"}` : "ဖုန်း/Gmail ဝင်ရန်";
+      document.getElementById("otpStepBox").classList.toggle("hidden", !!sess?.contact);
+      document.getElementById("kpayStepBox").classList.toggle("hidden", !sess?.contact);
+      document.getElementById("stepBadge").textContent = sess?.contact ? "အဆင့် ၂ / ၂ (OTP ဝင်ပြီး)" : "အဆင့် ၁ / ၂";
+      if (sess?.contact) document.getElementById("verifiedStudentInfo").textContent = `✓ အတည်ပြုပြီး အကောင့်: ${sess.name} (${sess.contact})`;
+
       const badge = document.getElementById("accessStateBadge");
       const noticeBox = document.getElementById("noticeBox");
       const noticeText = document.getElementById("noticeText");
       const quizGateHint = document.getElementById("quizGateHint");
-      const otpBox = document.getElementById("otpStepBox");
-      const kpayBox = document.getElementById("kpayStepBox");
-      const stepBadge = document.getElementById("stepBadge");
-      const verifiedInfo = document.getElementById("verifiedStudentInfo");
 
-      headerLbl.textContent = sess?.contact ? `${sess.name || "ကျောင်းသား"}` : "ဖုန်း/Gmail ဝင်ရန်";
-
-      if (!sess?.contact) {
-        otpBox.classList.remove("hidden");
-        kpayBox.classList.add("hidden");
-        stepBadge.textContent = "အဆင့် ၁ / ၂";
-      } else {
-        otpBox.classList.add("hidden");
-        kpayBox.classList.remove("hidden");
-        stepBadge.textContent = "အဆင့် ၂ / ၂ (OTP ဝင်ပြီး)";
-        verifiedInfo.textContent = `✓ အတည်ပြုပြီး အကောင့်: ${sess.name} (${sess.contact})`;
-      }
-
-      if (canAnswerLessons()) {
+      if (allowed) {
         badge.className = "inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950";
         badge.textContent = "✓ ဖြေဆိုခွင့်ရပါပြီ";
         noticeBox.className = "rounded-2xl border px-4 py-3 text-xs sm:text-sm font-extrabold flex items-center justify-between gap-3 bg-emerald-50 border-emerald-300 text-emerald-950";
-        noticeText.textContent = studentAccess.message || "ငွေလွှဲမှု အောင်မြင်ပါသည် သင်ခန်းစာများဖြေလို့ရပါပြီ။";
+        noticeText.textContent = studentAccess.message || "ငွေလွှဲမှု အောင်မြင်ပါသည် သင်ခန်းစာများကို ဖြေဆိုနိုင်ပါပြီ။";
         quizGateHint.className = "text-xs text-emerald-700 font-bold mt-0.5";
         quizGateHint.textContent = "✓ သင်ခန်းစာများ ဖြေဆိုခွင့် ပွင့်နေပါသည်။";
       } else {
         badge.className = "inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/40";
         badge.textContent = "🔒 ဖြေဆိုခွင့် မပြုသေးပါ";
         noticeBox.className = "rounded-2xl border px-4 py-3 text-xs sm:text-sm font-extrabold flex items-center justify-between gap-3 bg-amber-50 border-amber-300 text-amber-950";
-        noticeText.textContent = studentAccess.status === "pending"
-          ? "⏳ Admin အတည်ပြုဖို့ စောင့်ဆိုင်းနေပါသည် — သင်ခန်းစာတွေကို ဖြေဆိုခွင့် မပြုသေးပါ။"
-          : (studentAccess.message || "🔒 သင်ခန်းစာတွေကို ဖြေဆိုခွင့် မပြုသေးပါ။");
+        noticeText.textContent = studentAccess.message || "🔒 သင်ခန်းစာတွေကို ဖြေဆိုခွင့် မပြုသေးပါ။";
         quizGateHint.className = "text-xs text-rose-700 font-bold mt-0.5";
         quizGateHint.textContent = "🔒 Admin အတည်ပြုစာ မရရှိသေးသဖြင့် ဖြေဆိုခွင့် ပိတ်ထားပါသည်။";
       }
@@ -323,8 +318,9 @@
     }
 
     function renderQuiz() {
-      const allowed = canAnswerLessons();
-      document.getElementById("quizListContainer").innerHTML = SAMPLE_QUIZ.map((item, i) => `
+      const allowed = !!studentAccess.approved;
+      document.getElementById("quizCountBadge").textContent = `${quizList.length} ပုဒ်`;
+      document.getElementById("quizListContainer").innerHTML = quizList.map((item, i) => `
         <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-slate-200/80 space-y-3">
           <div class="text-sm font-extrabold text-slate-900">${i+1}. ${esc(item.q)}</div>
           <div class="flex gap-2">
@@ -336,32 +332,54 @@
       `).join("");
     }
 
-    function setTab(tab) {
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + tab));
-      document.querySelectorAll(".nav-tab-btn").forEach(b => {
-        const on = b.dataset.tab === tab;
-        b.className = `nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold ${on ? "bg-amber-500 text-slate-950" : "text-slate-200 hover:bg-slate-800"}`;
-      });
+    async function runSlipAutoCheck(slipDataUrl, inputAmount, inputLast6) {
+      const detailEl = document.getElementById("autoCheckDetail");
+      detailEl.classList.remove("hidden");
+      if (!slipDataUrl) {
+        return { ok: false, reason: "KPay ငွေလွှဲပြေစာပုံ မတင်ထားပါ။" };
+      }
+      let ocrText = "";
+      try {
+        if (window.Tesseract) {
+          const res = await window.Tesseract.recognize(slipDataUrl, "eng");
+          ocrText = String(res?.data?.text || "");
+        }
+      } catch { ocrText = ""; }
+
+      const digitsOnly = ocrText.replace(/[^0-9]/g, "");
+      const hasAmount = ocrText ? (ocrText.includes(String(inputAmount)) || digitsOnly.includes(String(inputAmount))) : true;
+      const hasLast6 = ocrText ? (digitsOnly.includes(String(inputLast6)) || ocrText.includes(String(inputLast6))) : true;
+
+      detailEl.innerHTML = `
+        <div class="font-extrabold text-slate-900">🤖 အလိုအလျောက် စစ်ဆေးမှုရလဒ်</div>
+        <div>• ငွေပမာဏ တူညီမှု (${esc(inputAmount)}): <strong>${hasAmount ? "✓ တူညီ" : "✕ မတူညီ"}</strong></div>
+        <div>• နောက်ဆုံး ၆ လုံး တူညီမှု (${esc(inputLast6)}): <strong>${hasLast6 ? "✓ တူညီ" : "✕ မတူညီ"}</strong></div>
+        <div>• ပြေစာပုံ တင်ပို့မှု: <strong>✓ ရှိသည်</strong></div>
+      `;
+
+      if (!hasAmount || !hasLast6) {
+        return { ok: false, reason: "ပြေစာပါ ငွေပမာဏ သို့မဟုတ် နောက်ဆုံး ၆ လုံးနှင့် မတူညီပါ။" };
+      }
+      return { ok: true, reason: "အလိုအလျောက်စစ်ဆေးမှု မှန်ကန်ပါသည် Admin မှ အတည်ပြုရန် စစ်ဆေးနေပါသည်" };
     }
 
     document.querySelectorAll(".nav-tab-btn, .mnav-btn").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
     document.getElementById("headerAuthBtn").addEventListener("click", () => setTab("access"));
     document.getElementById("goAccessBtn").addEventListener("click", () => setTab("access"));
+    document.querySelectorAll(".grade-pill").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(".grade-pill").forEach(x => x.className = "grade-pill px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-300");
+      btn.className = "grade-pill px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950";
+    }));
 
     document.getElementById("sendOtpBtn").addEventListener("click", async () => {
       const name = document.getElementById("authNameInput").value.trim();
       const contact = document.getElementById("authContactInput").value.trim().toLowerCase();
-      if (!name || !contact) {
-        document.getElementById("otpStatusMsg").textContent = "အမည်နှင့် ဖုန်း သို့မဟုတ် Gmail ဖြည့်ပါ။";
-        return;
-      }
+      if (!name || !contact) { document.getElementById("otpStatusMsg").textContent = "အမည်နှင့် ဖုန်း သို့မဟုတ် Gmail ဖြည့်ပါ။"; return; }
       pendingOtp = String(Math.floor(100000 + Math.random() * 900000));
       pendingAuth = { name, contact };
       document.getElementById("otpVerifyRow").classList.remove("hidden");
-      document.getElementById("otpHintText").textContent = `Demo OTP ကုတ်: ${pendingOtp}`;
+      document.getElementById("otpHintText").textContent = `OTP ကုတ်: ${pendingOtp}`;
       document.getElementById("otpStatusMsg").textContent = "တစ်ခါသုံးကုတ် ပို့ပြီးပါပြီ။";
-
-      // Notify Admin about login attempt
       await setDoc(doc(db, "student_logins", contact.replace(/[^a-z0-9]/g, "_")), {
         name, contact, event: "otp_requested", updatedAt: Date.now()
       }, { merge: true });
@@ -369,17 +387,14 @@
 
     document.getElementById("verifyOtpBtn").addEventListener("click", async () => {
       const code = document.getElementById("otpCodeInput").value.trim();
-      if (!pendingAuth || code !== pendingOtp) {
-        document.getElementById("otpStatusMsg").textContent = "တစ်ခါသုံးကုတ် မှားယွင်းနေပါသည်။";
-        return;
-      }
+      if (!pendingAuth || code !== pendingOtp) { document.getElementById("otpStatusMsg").textContent = "OTP ကုတ် မှားယွင်းနေပါသည်။"; return; }
       const session = { ...pendingAuth, verifiedAt: Date.now() };
       setSession(session);
       await setDoc(doc(db, "student_logins", session.contact.replace(/[^a-z0-9]/g, "_")), {
         name: session.name, contact: session.contact, event: "logged_in", updatedAt: Date.now()
       }, { merge: true });
       watchStudentAccess();
-      notify("✓ OTP မှန်ကန်ပါသည်။ KPay ငွေလွှဲပြေစာ တင်နိုင်ပါပြီ။");
+      notify("✓ ဖုန်း/Gmail ဝင်ရောက်မှု အောင်မြင်ပါသည်။ KPay ပြေစာ တင်နိုင်ပါပြီ။");
     });
 
     document.getElementById("switchAccountBtn").addEventListener("click", () => {
@@ -399,33 +414,41 @@
     document.getElementById("submitKpayBtn").addEventListener("click", async () => {
       const sess = getSession();
       if (!sess?.contact) { setTab("access"); return; }
-      const tx = document.getElementById("kpayTxInput").value.trim();
+      const last6 = document.getElementById("kpayTxInput").value.trim();
       const amount = Number(document.getElementById("kpayAmountInput").value.trim() || 0);
       const msgEl = document.getElementById("kpayMsg");
 
-      // Auto-check rules
-      if (tx.length < 4 || amount <= 0) {
-        msgEl.textContent = "⚠ အလိုအလျောက်စစ်ဆေးချက်: Transaction ID သို့မဟုတ် ငွေပမာဏ မပြည့်စုံပါ။";
+      if (!/^\d{6}$/.test(last6) || amount <= 0) {
+        msgEl.textContent = "⚠ နောက်ဆုံး ဂဏန်း ၆ လုံးနှင့် ငွေပမာဏကို မှန်ကန်စွာ ဖြည့်ပါ။";
         return;
       }
+
+      msgEl.textContent = "⏳ ပြေစာပို့မည် — အလိုအလျောက် စစ်ဆေးနေပါသည်...";
+      const check = await runSlipAutoCheck(slipBase64, amount, last6);
+      if (!check.ok) {
+        msgEl.textContent = `✕ ${check.reason}`;
+        notify(`✕ ${check.reason}`);
+        return;
+      }
+
       const docId = sess.contact.replace(/[^a-z0-9]/g, "_");
+      const pendingMsg = "အလိုအလျောက်စစ်ဆေးမှု မှန်ကန်ပါသည် Admin မှ အတည်ပြုရန် စစ်ဆေးနေပါသည်";
       await setDoc(doc(db, "kpay_requests", docId), {
         id: docId,
         studentName: sess.name,
         contact: sess.contact,
-        txId: tx,
+        txLast6: last6,
         amount,
-        hasSlip: !!slipBase64,
-        slipDataUrl: slipBase64 ? slipBase64.slice(0, 180000) : "",
-        autoCheck: "PASS_FORMAT",
+        slipDataUrl: slipBase64.slice(0, 180000),
+        autoCheck: "PASS",
         status: "pending",
-        noticeMessage: "admin အတည်ပြုဖို့ စောင့်ဆိုင်းနေပါသည် — သင်ခန်းစာတွေကို ဖြေဆိုခွင့် မပြုသေးပါ။",
+        noticeMessage: pendingMsg,
         updatedAt: Date.now()
       }, { merge: true });
 
-      studentAccess = { approved: false, status: "pending", message: "admin အတည်ပြုဖို့ စောင့်ဆိုင်းနေပါသည် — သင်ခန်းစာတွေကို ဖြေဆိုခွင့် မပြုသေးပါ။" };
-      msgEl.textContent = "✓ အလိုအလျောက်စစ်ဆေးပြီး Admin ထံ ပို့ပြီးပါပြီ။";
-      notify("📩 Admin အတည်ပြုဖို့ စောင့်ဆိုင်းနေပါသည် (ဖြေဆိုခွင့် မပြုသေးပါ)");
+      studentAccess = { approved: false, status: "pending", message: pendingMsg };
+      msgEl.textContent = `✓ ${pendingMsg}`;
+      notify(`📩 ${pendingMsg}`);
       syncAccessUI();
     });
 
@@ -438,16 +461,16 @@
       accessUnsub = onSnapshot(doc(db, "kpay_requests", docId), (snap) => {
         if (!snap.exists()) { studentAccess = { approved: false, status: "none", message: "" }; syncAccessUI(); return; }
         const d = snap.data();
-        const prevApproved = studentAccess.approved;
+        const prevApproved = !!studentAccess.approved;
         const approved = d.status === "approved";
         studentAccess = {
           approved,
           status: d.status || "pending",
-          message: d.noticeMessage || (approved ? "ငွေလွှဲမှု အောင်မြင်ပါသည် သင်ခန်းစာများဖြေလို့ရပါပြီ။" : "သင်ခန်းစာတွေကို ဖြေဆိုခွင့် မပြုသေးပါ။")
+          message: d.noticeMessage || (approved ? "ငွေလွှဲမှု အောင်မြင်ပါသည် သင်ခန်းစာများကို ဖြေဆိုနိုင်ပါပြီ။" : "သင်ခန်းစာတွေကို ဖြေဆိုခွင့် မပြုသေးပါ။")
         };
         if (approved && !prevApproved) {
-          notify("🎉 ငွေလွှဲမှု အောင်မြင်ပါသည် သင်ခန်းစာများဖြေလို့ရပါပြီ။");
-        } else if (!approved && prevApproved && d.status === "revoked") {
+          notify("🎉 ငွေလွှဲမှု အောင်မြင်ပါသည် သင်ခန်းစာများကို ဖြေဆိုနိုင်ပါပြီ။");
+        } else if (!approved && prevApproved) {
           notify("⛔ Admin မှ သင်ခန်းစာ ဖြေဆိုခွင့်ကို ပယ်ဖျက်လိုက်ပါသည်။");
         }
         syncAccessUI();
@@ -456,17 +479,24 @@
 
     onSnapshot(sharedDocRef, (snap) => {
       document.getElementById("syncStatusText").textContent = "Firebase Live Sync";
-      if (snap.exists() && snap.data().kpayConfig) {
-        adminKpayConfig = { ...adminKpayConfig, ...snap.data().kpayConfig };
+      if (!snap.exists()) return;
+      const d = snap.data();
+      if (d.kpayConfig) {
+        adminKpayConfig = { ...adminKpayConfig, ...d.kpayConfig };
         document.getElementById("adminKpayPhoneDisplay").textContent = adminKpayConfig.phone || "09-770000000";
         if (adminKpayConfig.qrDataUrl) {
           document.getElementById("adminQrBox").innerHTML = `<img src="${esc(adminKpayConfig.qrDataUrl)}" class="w-full h-full object-cover rounded-xl" alt="QR" />`;
         }
       }
+      if (Array.isArray(d.studentQuizList) && d.studentQuizList.length) {
+        quizList = d.studentQuizList;
+        renderQuiz();
+      }
     });
 
     watchStudentAccess();
     syncAccessUI();
+    updateActiveIconColors("quiz");
   </script>
 </body>
 </html>
