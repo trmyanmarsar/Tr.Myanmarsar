@@ -112,7 +112,7 @@
       <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-200/80 flex items-center justify-between gap-3 flex-wrap">
         <div>
           <h2 class="text-lg font-extrabold text-slate-900">📝 လေ့ကျင့်ခန်း (Quiz Engine)</h2>
-          <p id="quizGateHint" class="text-xs text-rose-700 font-bold mt-0.5">🔒 Admin အတည်ပြုစာ မရရှိသေးသဖြင့် ဖြေဆိုခွင့် ပိတ်ထားပါသည်။</p>
+          <p id="quizGateHint" class="text-xs text-rose-700 font-bold mt-0.5">🔒 Admin အတည်ပြုခွင့် မရရှိသေးသဖြင့် ဖြေဆိုခွင့် ပိတ်ထားပါသည်။</p>
         </div>
         <span id="quizCountBadge" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-900">0 ပုဒ်</span>
       </div>
@@ -122,7 +122,7 @@
     <section id="tab-flashcards" class="tab-panel hidden space-y-4">
       <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-200/80">
         <h2 class="text-lg font-extrabold text-slate-900">🃏 ခက်ဆစ်ကတ်များ (Grade-12)</h2>
-        <p class="text-xs text-slate-600 mt-0.5">Admin အတည်ပြုပြီးမှ ဖြေဆို/လေ့လာခွင့် ပွင့်ပါမည်။</p>
+        <p id="vocabGateHint" class="text-xs text-rose-700 font-bold mt-0.5">🔒 Admin အတည်ပြုပြီးမှ ဖြေဆို/လေ့လာခွင့် ပွင့်ပါမည်။</p>
       </div>
       <div id="vocabOrderedTrackContainer" class="space-y-3"></div>
     </section>
@@ -130,6 +130,7 @@
     <section id="tab-alinka" class="tab-panel hidden space-y-4">
       <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-200/80">
         <h2 class="text-lg font-extrabold text-slate-900">✨ အလင်္ကာ / မှတ်စု (Grade-12)</h2>
+        <p id="alinkaGateHint" class="text-xs text-rose-700 font-bold mt-0.5">🔒 Admin အတည်ပြုပြီးမှ ဖြေဆို/လေ့လာခွင့် ပွင့်ပါမည်။</p>
       </div>
       <div id="alinkaContainer" class="space-y-3"></div>
     </section>
@@ -137,6 +138,7 @@
     <section id="tab-pastpapers" class="tab-panel hidden space-y-4">
       <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-200/80">
         <h2 class="text-lg font-extrabold text-slate-900">📚 မေးခွန်းဟောင်း (၂၀၂၄ - ၂၀၂၆)</h2>
+        <p id="pastGateHint" class="text-xs text-rose-700 font-bold mt-0.5">🔒 Admin အတည်ပြုပြီးမှ ဖြေဆို/လေ့လာခွင့် ပွင့်ပါမည်။</p>
       </div>
       <div id="pastPapersContainer" class="space-y-3"></div>
     </section>
@@ -223,7 +225,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, doc, onSnapshot, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCHGtodKq7OyBOX_KNGXnxVi1NtjsF1RL0",
@@ -245,17 +247,30 @@
     let slipBase64 = "";
     let activeTab = "quiz";
 
-    let quizList = [
-      { id: "q1", q: "အမျိုးသားများ၏ နိမ့်မြင့်သံသည် အမျိုးသမီးများထက် ပိုမိုမြင့်မားသည်။", ans: "မှား" },
-      { id: "q2", q: "“ရတနာချဉ်ပေါင်” သည် ရေသည်ပြဇာတ်မှ ရူပကအလင်္ကာဖြစ်သည်။", ans: "မှန်" }
-    ];
+    let lessonsData = {
+      quiz: [
+        { id: "q1", q: "အမျိုးသားများ၏ နိမ့်မြင့်သံသည် အမျိုးသမီးများထက် ပိုမိုမြင့်မားသည်။", ans: "မှား" },
+        { id: "q2", q: "“ရတနာချဉ်ပေါင်” သည် ရေသည်ပြဇာတ်မှ ရူပကအလင်္ကာဖြစ်သည်။", ans: "မှန်" }
+      ],
+      flashcards: [
+        { id: "v1", term: "နိမ့်မြင့်သံ", meaning: "အသံ၏ အနိမ့်အမြင့် သဘော" },
+        { id: "v2", term: "ရူပကအလင်္ကာ", meaning: "တင်စားခိုင်းနှိုင်းသော အလင်္ကာ" }
+      ],
+      alinka: [
+        { id: "a1", title: "ရေသည်ပြဇာတ် — ရတနာချဉ်ပေါင်", note: "အနှိုင်း: ရတနာ / အနှိုင်းခံ: ချဉ်ပေါင်" }
+      ],
+      pastpapers: [
+        { id: "p1", year: "၂၀၂၅", q: "ဗလငါးတန် အဓိပ္ပာယ်ကို ရှင်းပြပါ။" }
+      ]
+    };
 
     function esc(v) { return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function studentDocId(contact) { return String(contact || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "_"); }
     function notify(msg) {
       const box = document.getElementById("toastBox");
       box.textContent = msg; box.classList.remove("hidden");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => box.classList.add("hidden"), 5000);
+      window.__toastTimer = setTimeout(() => box.classList.add("hidden"), 5500);
     }
     function getSession() { try { return JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); } catch { return null; } }
     function setSession(s) {
@@ -285,6 +300,51 @@
       updateActiveIconColors(tab);
     }
 
+    function renderAllLessons() {
+      const allowed = !!studentAccess.approved;
+      const gateText = allowed ? "✓ သင်ခန်းစာများ ဖြေဆိုခွင့် ပွင့်နေပါသည်။" : "🔒 Admin အတည်ပြုခွင့် မရရှိသေးသဖြင့် ဖြေဆိုခွင့် ပိတ်ထားပါသည်။";
+      ["quizGateHint", "vocabGateHint", "alinkaGateHint", "pastGateHint"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.className = `text-xs font-bold mt-0.5 ${allowed ? "text-emerald-700" : "text-rose-700"}`;
+          el.textContent = gateText;
+        }
+      });
+
+      document.getElementById("quizCountBadge").textContent = `${lessonsData.quiz.length} ပုဒ်`;
+      document.getElementById("quizListContainer").innerHTML = lessonsData.quiz.map((item, i) => `
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-slate-200/80 space-y-3">
+          <div class="text-sm font-extrabold text-slate-900">${i+1}. ${esc(item.q)}</div>
+          <div class="flex gap-2">
+            <button type="button" ${allowed ? "" : "disabled"} class="px-4 py-1.5 rounded-xl text-xs font-extrabold ${allowed ? "bg-slate-900 text-amber-300" : "bg-slate-200 text-slate-400 cursor-not-allowed"}">မှန်</button>
+            <button type="button" ${allowed ? "" : "disabled"} class="px-4 py-1.5 rounded-xl text-xs font-extrabold ${allowed ? "bg-slate-900 text-amber-300" : "bg-slate-200 text-slate-400 cursor-not-allowed"}">မှား</button>
+          </div>
+          ${allowed ? `<div class="text-xs font-bold text-emerald-700">✓ ဖြေဆိုနိုင်ပါပြီ (အဖြေ: ${esc(item.ans)})</div>` : `<div class="text-xs font-bold text-rose-600">🔒 ဖြေဆိုခွင့် မပြုသေးပါ</div>`}
+        </div>
+      `).join("");
+
+      document.getElementById("vocabOrderedTrackContainer").innerHTML = lessonsData.flashcards.map((v, i) => `
+        <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-200/80 space-y-1">
+          <div class="text-sm font-extrabold text-slate-900">${i+1}. ${esc(v.term)}</div>
+          <div class="text-xs text-slate-700">${allowed ? esc(v.meaning) : "🔒 Admin အတည်ပြုပြီးမှ ကြည့်ရှု/ဖြေဆိုနိုင်ပါမည်။"}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("alinkaContainer").innerHTML = lessonsData.alinka.map((a, i) => `
+        <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-200/80 space-y-1">
+          <div class="text-sm font-extrabold text-slate-900">${i+1}. ${esc(a.title)}</div>
+          <div class="text-xs text-slate-700">${allowed ? esc(a.note) : "🔒 Admin အတည်ပြုပြီးမှ ကြည့်ရှု/ဖြေဆိုနိုင်ပါမည်။"}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("pastPapersContainer").innerHTML = lessonsData.pastpapers.map((p, i) => `
+        <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-200/80 space-y-1">
+          <div class="text-sm font-extrabold text-slate-900">${i+1}. [${esc(p.year)}] ${esc(p.q)}</div>
+          <div class="text-xs text-slate-700">${allowed ? "✓ ဖြေဆိုလေ့ကျင့်နိုင်ပါပြီ။" : "🔒 Admin အတည်ပြုပြီးမှ ဖြေဆိုနိုင်ပါမည်။"}</div>
+        </div>
+      `).join("");
+    }
+
     function syncAccessUI() {
       const sess = getSession();
       const allowed = !!studentAccess.approved;
@@ -297,39 +357,19 @@
       const badge = document.getElementById("accessStateBadge");
       const noticeBox = document.getElementById("noticeBox");
       const noticeText = document.getElementById("noticeText");
-      const quizGateHint = document.getElementById("quizGateHint");
 
       if (allowed) {
         badge.className = "inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950";
         badge.textContent = "✓ ဖြေဆိုခွင့်ရပါပြီ";
         noticeBox.className = "rounded-2xl border px-4 py-3 text-xs sm:text-sm font-extrabold flex items-center justify-between gap-3 bg-emerald-50 border-emerald-300 text-emerald-950";
-        noticeText.textContent = studentAccess.message || "ငွေလွှဲမှု အောင်မြင်ပါသည် သင်ခန်းစာများကို ဖြေဆိုနိုင်ပါပြီ။";
-        quizGateHint.className = "text-xs text-emerald-700 font-bold mt-0.5";
-        quizGateHint.textContent = "✓ သင်ခန်းစာများ ဖြေဆိုခွင့် ပွင့်နေပါသည်။";
+        noticeText.textContent = studentAccess.message || "ငွေလွှဲမှုအောင်မြင်ပါသည်၊သင်ခန်းစာများ စတင်လေ့ကျင့်လို့ရပါပြီ";
       } else {
         badge.className = "inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/40";
         badge.textContent = "🔒 ဖြေဆိုခွင့် မပြုသေးပါ";
         noticeBox.className = "rounded-2xl border px-4 py-3 text-xs sm:text-sm font-extrabold flex items-center justify-between gap-3 bg-amber-50 border-amber-300 text-amber-950";
         noticeText.textContent = studentAccess.message || "🔒 သင်ခန်းစာတွေကို ဖြေဆိုခွင့် မပြုသေးပါ။";
-        quizGateHint.className = "text-xs text-rose-700 font-bold mt-0.5";
-        quizGateHint.textContent = "🔒 Admin အတည်ပြုစာ မရရှိသေးသဖြင့် ဖြေဆိုခွင့် ပိတ်ထားပါသည်။";
       }
-      renderQuiz();
-    }
-
-    function renderQuiz() {
-      const allowed = !!studentAccess.approved;
-      document.getElementById("quizCountBadge").textContent = `${quizList.length} ပုဒ်`;
-      document.getElementById("quizListContainer").innerHTML = quizList.map((item, i) => `
-        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-slate-200/80 space-y-3">
-          <div class="text-sm font-extrabold text-slate-900">${i+1}. ${esc(item.q)}</div>
-          <div class="flex gap-2">
-            <button type="button" ${allowed ? "" : "disabled"} class="px-4 py-1.5 rounded-xl text-xs font-extrabold ${allowed ? "bg-slate-900 text-amber-300" : "bg-slate-200 text-slate-400 cursor-not-allowed"}">မှန်</button>
-            <button type="button" ${allowed ? "" : "disabled"} class="px-4 py-1.5 rounded-xl text-xs font-extrabold ${allowed ? "bg-slate-900 text-amber-300" : "bg-slate-200 text-slate-400 cursor-not-allowed"}">မှား</button>
-          </div>
-          ${allowed ? `<div class="text-xs font-bold text-emerald-700">✓ ဖြေဆိုနိုင်ပါပြီ (အဖြေ: ${esc(item.ans)})</div>` : `<div class="text-xs font-bold text-rose-600">🔒 ဖြေဆိုခွင့် မပြုသေးပါ</div>`}
-        </div>
-      `).join("");
+      renderAllLessons();
     }
 
     async function runSlipAutoCheck(slipDataUrl, inputAmount, inputLast6) {
@@ -360,7 +400,7 @@
       if (!hasAmount || !hasLast6) {
         return { ok: false, reason: "ပြေစာပါ ငွေပမာဏ သို့မဟုတ် နောက်ဆုံး ၆ လုံးနှင့် မတူညီပါ။" };
       }
-      return { ok: true, reason: "အလိုအလျောက်စစ်ဆေးမှု မှန်ကန်ပါသည် Admin မှ အတည်ပြုရန် စစ်ဆေးနေပါသည်" };
+      return { ok: true, reason: "Admin မှ အတည်ပြုစစ်ဆေးနေပါသည်" };
     }
 
     document.querySelectorAll(".nav-tab-btn, .mnav-btn").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
@@ -380,8 +420,9 @@
       document.getElementById("otpVerifyRow").classList.remove("hidden");
       document.getElementById("otpHintText").textContent = `OTP ကုတ်: ${pendingOtp}`;
       document.getElementById("otpStatusMsg").textContent = "တစ်ခါသုံးကုတ် ပို့ပြီးပါပြီ။";
-      await setDoc(doc(db, "student_logins", contact.replace(/[^a-z0-9]/g, "_")), {
-        name, contact, event: "otp_requested", updatedAt: Date.now()
+      const id = studentDocId(contact);
+      await setDoc(doc(db, "student_logins", id), {
+        studentId: id, name, contact, event: "otp_requested", updatedAt: Date.now(), ts: serverTimestamp()
       }, { merge: true });
     });
 
@@ -390,8 +431,9 @@
       if (!pendingAuth || code !== pendingOtp) { document.getElementById("otpStatusMsg").textContent = "OTP ကုတ် မှားယွင်းနေပါသည်။"; return; }
       const session = { ...pendingAuth, verifiedAt: Date.now() };
       setSession(session);
-      await setDoc(doc(db, "student_logins", session.contact.replace(/[^a-z0-9]/g, "_")), {
-        name: session.name, contact: session.contact, event: "logged_in", updatedAt: Date.now()
+      const id = studentDocId(session.contact);
+      await setDoc(doc(db, "student_logins", id), {
+        studentId: id, name: session.name, contact: session.contact, event: "logged_in", updatedAt: Date.now(), ts: serverTimestamp()
       }, { merge: true });
       watchStudentAccess();
       notify("✓ ဖုန်း/Gmail ဝင်ရောက်မှု အောင်မြင်ပါသည်။ KPay ပြေစာ တင်နိုင်ပါပြီ။");
@@ -431,10 +473,11 @@
         return;
       }
 
-      const docId = sess.contact.replace(/[^a-z0-9]/g, "_");
-      const pendingMsg = "အလိုအလျောက်စစ်ဆေးမှု မှန်ကန်ပါသည် Admin မှ အတည်ပြုရန် စစ်ဆေးနေပါသည်";
+      const docId = studentDocId(sess.contact);
+      const pendingMsg = "Admin မှ အတည်ပြုစစ်ဆေးနေပါသည်";
       await setDoc(doc(db, "kpay_requests", docId), {
         id: docId,
+        studentId: docId,
         studentName: sess.name,
         contact: sess.contact,
         txLast6: last6,
@@ -443,7 +486,8 @@
         autoCheck: "PASS",
         status: "pending",
         noticeMessage: pendingMsg,
-        updatedAt: Date.now()
+        updatedAt: Date.now(),
+        ts: serverTimestamp()
       }, { merge: true });
 
       studentAccess = { approved: false, status: "pending", message: pendingMsg };
@@ -457,7 +501,7 @@
       if (accessUnsub) { accessUnsub(); accessUnsub = null; }
       const sess = getSession();
       if (!sess?.contact) { studentAccess = { approved: false, status: "none", message: "" }; syncAccessUI(); return; }
-      const docId = sess.contact.replace(/[^a-z0-9]/g, "_");
+      const docId = studentDocId(sess.contact);
       accessUnsub = onSnapshot(doc(db, "kpay_requests", docId), (snap) => {
         if (!snap.exists()) { studentAccess = { approved: false, status: "none", message: "" }; syncAccessUI(); return; }
         const d = snap.data();
@@ -466,10 +510,10 @@
         studentAccess = {
           approved,
           status: d.status || "pending",
-          message: d.noticeMessage || (approved ? "ငွေလွှဲမှု အောင်မြင်ပါသည် သင်ခန်းစာများကို ဖြေဆိုနိုင်ပါပြီ။" : "သင်ခန်းစာတွေကို ဖြေဆိုခွင့် မပြုသေးပါ။")
+          message: d.noticeMessage || (approved ? "ငွေလွှဲမှုအောင်မြင်ပါသည်၊သင်ခန်းစာများ စတင်လေ့ကျင့်လို့ရပါပြီ" : "Admin မှ အတည်ပြုစစ်ဆေးနေပါသည်")
         };
         if (approved && !prevApproved) {
-          notify("🎉 ငွေလွှဲမှု အောင်မြင်ပါသည် သင်ခန်းစာများကို ဖြေဆိုနိုင်ပါပြီ။");
+          notify("🎉 ငွေလွှဲမှုအောင်မြင်ပါသည်၊သင်ခန်းစာများ စတင်လေ့ကျင့်လို့ရပါပြီ");
         } else if (!approved && prevApproved) {
           notify("⛔ Admin မှ သင်ခန်းစာ ဖြေဆိုခွင့်ကို ပယ်ဖျက်လိုက်ပါသည်။");
         }
@@ -488,10 +532,17 @@
           document.getElementById("adminQrBox").innerHTML = `<img src="${esc(adminKpayConfig.qrDataUrl)}" class="w-full h-full object-cover rounded-xl" alt="QR" />`;
         }
       }
-      if (Array.isArray(d.studentQuizList) && d.studentQuizList.length) {
-        quizList = d.studentQuizList;
-        renderQuiz();
+      if (d.lessonsData) {
+        lessonsData = {
+          quiz: Array.isArray(d.lessonsData.quiz) ? d.lessonsData.quiz : lessonsData.quiz,
+          flashcards: Array.isArray(d.lessonsData.flashcards) ? d.lessonsData.flashcards : lessonsData.flashcards,
+          alinka: Array.isArray(d.lessonsData.alinka) ? d.lessonsData.alinka : lessonsData.alinka,
+          pastpapers: Array.isArray(d.lessonsData.pastpapers) ? d.lessonsData.pastpapers : lessonsData.pastpapers,
+        };
+      } else if (Array.isArray(d.studentQuizList) && d.studentQuizList.length) {
+        lessonsData.quiz = d.studentQuizList;
       }
+      renderAllLessons();
     });
 
     watchStudentAccess();
