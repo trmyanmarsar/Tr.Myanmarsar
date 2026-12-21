@@ -114,7 +114,10 @@
           <h2 class="text-lg font-extrabold text-slate-900">📝 လေ့ကျင့်ခန်း (Quiz Engine)</h2>
           <p id="quizGateHint" class="text-xs text-rose-700 font-bold mt-0.5">🔒 Admin အတည်ပြုခွင့် မရရှိသေးသဖြင့် ဖြေဆိုခွင့် ပိတ်ထားပါသည်။</p>
         </div>
-        <span id="quizCountBadge" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-900">0 ပုဒ်</span>
+        <div class="flex items-center gap-2">
+          <span id="quizScoreBadge" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-900">ရမှတ်: 0</span>
+          <span id="quizCountBadge" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-900">0 ပုဒ်</span>
+        </div>
       </div>
       <div id="quizListContainer" class="space-y-3"></div>
     </section>
@@ -246,6 +249,8 @@
     let adminKpayConfig = { phone: "09-770000000", qrDataUrl: "" };
     let slipBase64 = "";
     let activeTab = "quiz";
+    let activeGrade = "Grade-12";
+    let studentAnswers = {}; // { [qid]: { chosen, correct, isRight } }
 
     let lessonsData = {
       quiz: [
@@ -300,6 +305,37 @@
       updateActiveIconColors(tab);
     }
 
+    async function recordStudentAttempt(qid, questionText, chosen, correctAns) {
+      const sess = getSession();
+      if (!sess?.contact) { notify("⚠ ဖြေဆိုမှုမှတ်တမ်းသိမ်းရန် ဖုန်း/Gmail ဝင်ပါ။"); return; }
+      const isRight = chosen === correctAns;
+      studentAnswers[qid] = { chosen, correct: correctAns, isRight };
+      renderAllLessons();
+
+      const totalAnswered = Object.keys(studentAnswers).length;
+      const rightCount = Object.values(studentAnswers).filter(x => x.isRight).length;
+      const sid = studentDocId(sess.contact);
+
+      await setDoc(doc(db, "student_attempts", sid), {
+        studentId: sid,
+        studentName: sess.name,
+        contact: sess.contact,
+        grade: activeGrade,
+        totalAnswered,
+        rightCount,
+        scoreText: `${rightCount} / ${lessonsData.quiz.length}`,
+        lastQuestion: questionText,
+        lastChosen: chosen,
+        lastCorrect: correctAns,
+        lastIsRight: isRight,
+        answers: studentAnswers,
+        updatedAt: Date.now(),
+        ts: serverTimestamp()
+      }, { merge: true });
+
+      notify(isRight ? "✓ မှန်ကန်ပါသည် (Admin ဘက်သို့ ပို့ပြီးပါပြီ)" : "✕ မှားယွင်းပါသည် (Admin ဘက်သို့ ပို့ပြီးပါပြီ)");
+    }
+
     function renderAllLessons() {
       const allowed = !!studentAccess.approved;
       const gateText = allowed ? "✓ သင်ခန်းစာများ ဖြေဆိုခွင့် ပွင့်နေပါသည်။" : "🔒 Admin အတည်ပြုခွင့် မရရှိသေးသဖြင့် ဖြေဆိုခွင့် ပိတ်ထားပါသည်။";
@@ -311,17 +347,37 @@
         }
       });
 
+      const rightCount = Object.values(studentAnswers).filter(x => x.isRight).length;
+      document.getElementById("quizScoreBadge").textContent = `ရမှတ်: ${rightCount}/${lessonsData.quiz.length}`;
       document.getElementById("quizCountBadge").textContent = `${lessonsData.quiz.length} ပုဒ်`;
-      document.getElementById("quizListContainer").innerHTML = lessonsData.quiz.map((item, i) => `
-        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-slate-200/80 space-y-3">
-          <div class="text-sm font-extrabold text-slate-900">${i+1}. ${esc(item.q)}</div>
-          <div class="flex gap-2">
-            <button type="button" ${allowed ? "" : "disabled"} class="px-4 py-1.5 rounded-xl text-xs font-extrabold ${allowed ? "bg-slate-900 text-amber-300" : "bg-slate-200 text-slate-400 cursor-not-allowed"}">မှန်</button>
-            <button type="button" ${allowed ? "" : "disabled"} class="px-4 py-1.5 rounded-xl text-xs font-extrabold ${allowed ? "bg-slate-900 text-amber-300" : "bg-slate-200 text-slate-400 cursor-not-allowed"}">မှား</button>
+      document.getElementById("quizListContainer").innerHTML = lessonsData.quiz.map((item, i) => {
+        const att = studentAnswers[item.id];
+        return `
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-slate-200/80 space-y-3">
+            <div class="text-sm font-extrabold text-slate-900">${i+1}. ${esc(item.q)}</div>
+            <div class="flex gap-2">
+              <button type="button" data-qid="${esc(item.id)}" data-choice="မှန်" ${allowed ? "" : "disabled"} class="quiz-choice-btn px-4 py-1.5 rounded-xl text-xs font-extrabold ${allowed ? (att?.chosen === "မှန်" ? "bg-emerald-600 text-white" : "bg-slate-900 text-amber-300") : "bg-slate-200 text-slate-400 cursor-not-allowed"}">မှန်</button>
+              <button type="button" data-qid="${esc(item.id)}" data-choice="မှား" ${allowed ? "" : "disabled"} class="quiz-choice-btn px-4 py-1.5 rounded-xl text-xs font-extrabold ${allowed ? (att?.chosen === "မှား" ? "bg-emerald-600 text-white" : "bg-slate-900 text-amber-300") : "bg-slate-200 text-slate-400 cursor-not-allowed"}">မှား</button>
+            </div>
+            ${allowed
+              ? (att
+                  ? `<div class="text-xs font-bold ${att.isRight ? "text-emerald-700" : "text-rose-700"}">${att.isRight ? "✓ မှန်ကန်" : "✕ မှားယွင်း"} (သင့်အဖြေ: ${esc(att.chosen)} / အဖြေမှန်: ${esc(item.ans)})</div>`
+                  : `<div class="text-xs font-bold text-slate-600">✓ ဖြေဆိုနိုင်ပါပြီ</div>`)
+              : `<div class="text-xs font-bold text-rose-600">🔒 ဖြေဆိုခွင့် မပြုသေးပါ</div>`}
           </div>
-          ${allowed ? `<div class="text-xs font-bold text-emerald-700">✓ ဖြေဆိုနိုင်ပါပြီ (အဖြေ: ${esc(item.ans)})</div>` : `<div class="text-xs font-bold text-rose-600">🔒 ဖြေဆိုခွင့် မပြုသေးပါ</div>`}
-        </div>
-      `).join("");
+        `;
+      }).join("");
+
+      document.querySelectorAll(".quiz-choice-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (!studentAccess.approved) return;
+          const qid = btn.dataset.qid;
+          const choice = btn.dataset.choice;
+          const item = lessonsData.quiz.find(x => x.id === qid);
+          if (!item) return;
+          recordStudentAttempt(qid, item.q, choice, item.ans);
+        });
+      });
 
       document.getElementById("vocabOrderedTrackContainer").innerHTML = lessonsData.flashcards.map((v, i) => `
         <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-200/80 space-y-1">
@@ -410,6 +466,7 @@
     document.getElementById("headerAuthBtn").addEventListener("click", () => setTab("access"));
     document.getElementById("goAccessBtn").addEventListener("click", () => setTab("access"));
     document.querySelectorAll(".grade-pill").forEach(btn => btn.addEventListener("click", () => {
+      activeGrade = btn.dataset.grade || "Grade-12";
       document.querySelectorAll(".grade-pill").forEach(x => x.className = "grade-pill px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-300");
       btn.className = "grade-pill px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950";
     }));

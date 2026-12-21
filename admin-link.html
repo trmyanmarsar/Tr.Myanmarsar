@@ -8,7 +8,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: 'Noto Sans Myanmar', sans-serif; background: #f1f5f9; color: #0f172a; }
+    body { font-family: 'Noto Sans Myanmar', sans-serif; background: #f1f5f9; color: #0f172a; padding-bottom: 5.5rem; }
+    @media (min-width: 768px) { body { padding-bottom: 2rem; } }
     .icon-active-amber { color: #facc15 !important; }
   </style>
 </head>
@@ -17,16 +18,17 @@
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div>
         <h1 class="text-lg font-extrabold">Tr.Myanmar Admin</h1>
-        <p class="text-xs text-amber-200/80">ကျောင်းသား Login/KPay • ခွင့်ပြုစာရင်း • သင်ခန်းစာ Icon အလိုက် Edit</p>
+        <p class="text-xs text-amber-200/80">ကျောင်းသား Login/KPay • ဖြေဆိုမှုမှတ်တမ်း • KPay QR • သင်ခန်းစာ Edit</p>
       </div>
       <div class="flex items-center gap-1.5 flex-wrap">
         <button type="button" data-asec="quiz" class="adm-nav px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950"><span class="adm-ic icon-active-amber">📝</span> လေ့ကျင့်ခန်း</button>
         <button type="button" data-asec="flashcards" class="adm-nav px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200"><span class="adm-ic">🃏</span> ခက်ဆစ်</button>
         <button type="button" data-asec="alinka" class="adm-nav px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200"><span class="adm-ic">✨</span> အလင်္ကာ</button>
         <button type="button" data-asec="pastpapers" class="adm-nav px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200"><span class="adm-ic">📚</span> ဟောင်း</button>
+        <button type="button" data-asec="attempts" class="adm-nav px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200"><span class="adm-ic">📊</span> ဖြေဆိုမှု</button>
         <button type="button" data-asec="kpay" class="adm-nav px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200"><span class="adm-ic">💳</span> ပြေစာ/ကျောင်းသား</button>
         <button type="button" data-asec="cfg" class="adm-nav px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200"><span class="adm-ic">📱</span> KPay QR</button>
-        <a href="index.html" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-700 text-white">ကျောင်းသားဆိုက်</a>
+        <a href="student-link.html" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-700 text-white"><span class="adm-ic">🎓</span> ကျောင်းသားဆိုက်</a>
       </div>
     </div>
   </header>
@@ -82,6 +84,14 @@
         <div id="adminPastList" class="space-y-2 text-xs"></div>
       </div>
 
+      <div id="sec-attempts" class="adm-sec hidden bg-white rounded-3xl p-5 shadow border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold">📊 ကျောင်းသားများ၏ ဖြေဆိုမှု အချက်အလက်များ</h2>
+          <span id="attemptsCountBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900">0 ဦး</span>
+        </div>
+        <div id="attemptsListBox" class="space-y-3 text-xs"></div>
+      </div>
+
       <div id="sec-kpay" class="adm-sec hidden space-y-5">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="bg-white rounded-3xl p-5 shadow border border-slate-200 space-y-3">
@@ -107,19 +117,32 @@
         </div>
       </div>
 
-      <div id="sec-cfg" class="adm-sec hidden bg-white rounded-3xl p-5 shadow border border-slate-200 space-y-3">
-        <h2 class="text-base font-extrabold">📱 Admin KPay ဖုန်းနံပါတ် & QR ပုံ</h2>
+      <div id="sec-cfg" class="adm-sec hidden bg-white rounded-3xl p-5 shadow border border-slate-200 space-y-4">
+        <h2 class="text-base font-extrabold">📱 Admin KPay ဖုန်းနံပါတ် & Scan QR ပုံ</h2>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <input id="cfgPhone" type="text" placeholder="09-770000000" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold" />
           <input id="cfgQrFile" type="file" accept="image/*" class="px-2 py-2 rounded-xl border border-slate-300 text-xs" />
-          <button type="button" id="saveCfgBtn" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950">သိမ်းမည်</button>
+          <button type="button" id="saveCfgBtn" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950">သိမ်းမည် (Sync)</button>
         </div>
-        <div id="cfgMsg" class="text-xs font-bold text-emerald-700"></div>
+        <div class="flex items-center gap-4">
+          <div id="cfgQrPreview" class="w-24 h-24 rounded-xl border border-slate-300 bg-slate-50 flex items-center justify-center text-[11px] font-bold text-slate-500 overflow-hidden">QR Preview</div>
+          <div id="cfgMsg" class="text-xs font-bold text-emerald-700"></div>
+        </div>
       </div>
     </section>
   </main>
 
-  <div id="adminAlertToast" class="hidden fixed bottom-5 right-5 z-50 rounded-2xl bg-slate-950 text-amber-300 border border-amber-400 px-4 py-3 text-xs font-extrabold shadow-xl"></div>
+  <nav class="md:hidden fixed bottom-3 left-3 right-3 z-40 rounded-2xl bg-slate-950/95 border border-amber-400/25 px-1 py-1.5 flex items-center justify-around text-white">
+    <button type="button" data-asec="quiz" class="adm-mnav flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold bg-amber-400/20 text-amber-400"><span class="adm-mic text-base icon-active-amber">📝</span><span>Quiz</span></button>
+    <button type="button" data-asec="flashcards" class="adm-mnav flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold"><span class="adm-mic text-base">🃏</span><span>ခက်ဆစ်</span></button>
+    <button type="button" data-asec="alinka" class="adm-mnav flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold"><span class="adm-mic text-base">✨</span><span>အလင်္ကာ</span></button>
+    <button type="button" data-asec="pastpapers" class="adm-mnav flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold"><span class="adm-mic text-base">📚</span><span>ဟောင်း</span></button>
+    <button type="button" data-asec="attempts" class="adm-mnav flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold"><span class="adm-mic text-base">📊</span><span>ဖြေဆိုမှု</span></button>
+    <button type="button" data-asec="kpay" class="adm-mnav flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold"><span class="adm-mic text-base">💳</span><span>ပြေစာ</span></button>
+    <button type="button" data-asec="cfg" class="adm-mnav flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold"><span class="adm-mic text-base">📱</span><span>QR</span></button>
+  </nav>
+
+  <div id="adminAlertToast" class="hidden fixed bottom-20 md:bottom-5 right-5 z-50 rounded-2xl bg-slate-950 text-amber-300 border border-amber-400 px-4 py-3 text-xs font-extrabold shadow-xl"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -169,8 +192,7 @@
       window.__admT = setTimeout(() => el.classList.add("hidden"), 5500);
     }
 
-    document.querySelectorAll(".adm-nav").forEach(btn => btn.addEventListener("click", () => {
-      const sec = btn.dataset.asec;
+    function switchAdminSec(sec) {
       document.querySelectorAll(".adm-sec").forEach(s => s.classList.toggle("hidden", s.id !== "sec-" + sec));
       document.querySelectorAll(".adm-nav").forEach(b => {
         const on = b.dataset.asec === sec;
@@ -178,7 +200,15 @@
         const ic = b.querySelector(".adm-ic");
         if (ic) ic.classList.toggle("icon-active-amber", on);
       });
-    }));
+      document.querySelectorAll(".adm-mnav").forEach(b => {
+        const on = b.dataset.asec === sec;
+        b.className = `adm-mnav flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold ${on ? "bg-amber-400/20 text-amber-400" : "text-slate-200"}`;
+        const ic = b.querySelector(".adm-mic");
+        if (ic) ic.classList.toggle("icon-active-amber", on);
+      });
+    }
+
+    document.querySelectorAll(".adm-nav, .adm-mnav").forEach(btn => btn.addEventListener("click", () => switchAdminSec(btn.dataset.asec)));
 
     document.getElementById("loginBtn").addEventListener("click", () => {
       if (document.getElementById("passInput").value.trim() === "2026") {
@@ -328,13 +358,17 @@
       const f = e.target.files?.[0];
       if (!f) return;
       const r = new FileReader();
-      r.onload = () => { qrDataUrl = String(r.result || "").slice(0, 180000); };
+      r.onload = () => {
+        qrDataUrl = String(r.result || "").slice(0, 180000);
+        document.getElementById("cfgQrPreview").innerHTML = `<img src="${qrDataUrl}" class="w-full h-full object-cover rounded-xl" alt="QR" />`;
+      };
       r.readAsDataURL(f);
     });
     document.getElementById("saveCfgBtn").addEventListener("click", async () => {
       const phone = document.getElementById("cfgPhone").value.trim() || "09-770000000";
-      await setDoc(sharedDocRef, { kpayConfig: { phone, qrDataUrl } }, { merge: true });
-      document.getElementById("cfgMsg").textContent = "✓ သိမ်းပြီးပါပြီ။";
+      await setDoc(sharedDocRef, { kpayConfig: { phone, qrDataUrl, updatedAt: Date.now() } }, { merge: true });
+      document.getElementById("cfgMsg").textContent = "✓ KPay နံပါတ် & QR သိမ်းပြီးပါပြီ (ကျောင်းသားဘက်သို့ Sync ဖြစ်သွားပါပြီ)။";
+      alertToast("✓ KPay QR & Phone Sync ပြီးပါပြီ။");
     });
 
     function renderApprovedStudents() {
@@ -412,7 +446,10 @@
       const d = snap.data();
       if (d.kpayConfig) {
         if (d.kpayConfig.phone) document.getElementById("cfgPhone").value = d.kpayConfig.phone;
-        if (d.kpayConfig.qrDataUrl) qrDataUrl = d.kpayConfig.qrDataUrl;
+        if (d.kpayConfig.qrDataUrl) {
+          qrDataUrl = d.kpayConfig.qrDataUrl;
+          document.getElementById("cfgQrPreview").innerHTML = `<img src="${qrDataUrl}" class="w-full h-full object-cover rounded-xl" alt="QR" />`;
+        }
       }
       if (d.lessonsData) {
         lessonsData = {
@@ -425,6 +462,22 @@
         lessonsData.quiz = d.studentQuizList;
       }
       renderLessonEditors();
+    });
+
+    onSnapshot(collection(db, "student_attempts"), (snap) => {
+      const rows = [];
+      snap.forEach(d => rows.push(d.data()));
+      rows.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      document.getElementById("attemptsCountBadge").textContent = `${rows.length} ဦး`;
+      document.getElementById("attemptsListBox").innerHTML = rows.map(r => `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-extrabold text-slate-900">${esc(r.studentName)} • ${esc(r.contact)} <span class="ml-1 px-2 py-0.5 rounded-full bg-slate-900 text-amber-300 text-[10px]">${esc(r.grade || "Grade-12")}</span></div>
+            <div class="font-extrabold text-emerald-700">ရမှတ်: ${esc(r.scoreText || "0/0")}</div>
+          </div>
+          <div class="text-slate-700">နောက်ဆုံးဖြေဆိုချက်: <strong>${esc(r.lastQuestion || "-")}</strong> → <strong>${esc(r.lastChosen || "-")}</strong> (${r.lastIsRight ? "✓ မှန်" : "✕ မှား"})</div>
+        </div>
+      `).join("") || `<div class="text-slate-500">ကျောင်းသား ဖြေဆိုမှု မှတ်တမ်း မရှိသေးပါ။</div>`;
     });
 
     onSnapshot(collection(db, "student_logins"), (snap) => {
