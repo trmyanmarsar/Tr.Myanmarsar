@@ -8,66 +8,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body {
-      font-family: 'Noto Sans Myanmar', sans-serif;
-      background-color: #faf8f5;
-      background-image:
-        radial-gradient(at 8% 4%, rgba(245, 158, 11, 0.11) 0px, transparent 48%),
-        radial-gradient(at 92% 10%, rgba(30, 41, 59, 0.09) 0px, transparent 52%),
-        radial-gradient(#cbd5e1 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 24px 24px;
-      color: #0f172a;
-      padding-bottom: 6.5rem;
-    }
-    .glass-header {
-      background: rgba(15, 23, 42, 0.96);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(245, 158, 11, 0.25);
-    }
-    @media (min-width: 768px) { body { padding-bottom: 2rem; } }
+    body { font-family: 'Noto Sans Myanmar', sans-serif; background: #f1f5f9; color: #0f172a; }
     .icon-active-amber { color: #facc15 !important; }
   </style>
 </head>
 <body>
-  <header class="glass-header text-white sticky top-0 z-40 shadow-lg">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-full bg-slate-900 border border-amber-400/60 flex items-center justify-center text-amber-400 font-extrabold text-xs shrink-0">Tr.MY</div>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-lg sm:text-xl font-extrabold">Tr.Myanmar Admin</h1>
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>Live Sync</span>
-            </span>
-          </div>
-          <p class="text-xs text-amber-200/90">မြန်မာစာ စီမံခန့်ခွဲမှု • Grade 10 / 11 / 12</p>
-        </div>
+  <header class="bg-slate-950 text-white border-b border-amber-400/30 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg font-extrabold">Tr.Myanmar Admin</h1>
+        <p class="text-xs text-amber-200/80">ကျောင်းသား Login/KPay • ခွင့်ပြုစာရင်း • သင်ခန်းစာ Icon အလိုက် Edit</p>
       </div>
-
-      <div class="flex items-center gap-2 flex-wrap">
-        <div class="inline-flex rounded-xl bg-slate-800/90 p-1 border border-slate-700/80">
-          <span class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300">G-10</span>
-          <span class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300">G-11</span>
-          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950">G-12</span>
-        </div>
-        <a href="student-link.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950">
-          <span>🎓</span><span>ကျောင်းသားဆိုက်</span>
-        </a>
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button type="button" data-asec="quiz" class="adm-nav px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950"><span class="adm-ic icon-active-amber">📝</span> လေ့ကျင့်ခန်း</button>
+        <button type="button" data-asec="flashcards" class="adm-nav px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200"><span class="adm-ic">🃏</span> ခက်ဆစ်</button>
+        <button type="button" data-asec="alinka" class="adm-nav px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200"><span class="adm-ic">✨</span> အလင်္ကာ</button>
+        <button type="button" data-asec="pastpapers" class="adm-nav px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200"><span class="adm-ic">📚</span> ဟောင်း</button>
+        <button type="button" data-asec="kpay" class="adm-nav px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200"><span class="adm-ic">💳</span> ပြေစာ/ကျောင်းသား</button>
+        <button type="button" data-asec="cfg" class="adm-nav px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200"><span class="adm-ic">📱</span> KPay QR</button>
+        <a href="index.html" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-700 text-white">ကျောင်းသားဆိုက်</a>
       </div>
     </div>
-
-    <nav class="border-t border-slate-800/90 bg-slate-900/80">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center gap-1.5 py-1.5 overflow-x-auto">
-        <button type="button" data-asec="quiz" class="adm-nav shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950"><span class="adm-ic icon-active-amber">📝</span> လေ့ကျင့်ခန်း</button>
-        <button type="button" data-asec="flashcards" class="adm-nav shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200"><span class="adm-ic">🃏</span> ခက်ဆစ်</button>
-        <button type="button" data-asec="alinka" class="adm-nav shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200"><span class="adm-ic">✨</span> အလင်္ကာ</button>
-        <button type="button" data-asec="pastpapers" class="adm-nav shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200"><span class="adm-ic">📚</span> ဟောင်း</button>
-        <button type="button" data-asec="attempts" class="adm-nav shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200"><span class="adm-ic">📊</span> ဖြေဆိုမှု</button>
-        <button type="button" data-asec="kpay" class="adm-nav shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200"><span class="adm-ic">💳</span> ပြေစာ/ကျောင်းသား</button>
-        <button type="button" data-asec="cfg" class="adm-nav shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200"><span class="adm-ic">📱</span> KPay QR</button>
-      </div>
-    </nav>
   </header>
 
   <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
@@ -121,14 +82,6 @@
         <div id="adminPastList" class="space-y-2 text-xs"></div>
       </div>
 
-      <div id="sec-attempts" class="adm-sec hidden bg-white rounded-3xl p-5 shadow border border-slate-200 space-y-4">
-        <div class="flex items-center justify-between">
-          <h2 class="text-base font-extrabold">📊 ကျောင်းသားများ၏ ဖြေဆိုမှု အချက်အလက်များ</h2>
-          <span id="attemptsCountBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900">0 ဦး</span>
-        </div>
-        <div id="attemptsListBox" class="space-y-3 text-xs"></div>
-      </div>
-
       <div id="sec-kpay" class="adm-sec hidden space-y-5">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="bg-white rounded-3xl p-5 shadow border border-slate-200 space-y-3">
@@ -154,32 +107,19 @@
         </div>
       </div>
 
-      <div id="sec-cfg" class="adm-sec hidden bg-white rounded-3xl p-5 shadow border border-slate-200 space-y-4">
-        <h2 class="text-base font-extrabold">📱 Admin KPay ဖုန်းနံပါတ် & Scan QR ပုံ</h2>
+      <div id="sec-cfg" class="adm-sec hidden bg-white rounded-3xl p-5 shadow border border-slate-200 space-y-3">
+        <h2 class="text-base font-extrabold">📱 Admin KPay ဖုန်းနံပါတ် & QR ပုံ</h2>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <input id="cfgPhone" type="text" placeholder="09-770000000" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold" />
           <input id="cfgQrFile" type="file" accept="image/*" class="px-2 py-2 rounded-xl border border-slate-300 text-xs" />
-          <button type="button" id="saveCfgBtn" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950">သိမ်းမည် (Sync)</button>
+          <button type="button" id="saveCfgBtn" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950">သိမ်းမည်</button>
         </div>
-        <div class="flex items-center gap-4">
-          <div id="cfgQrPreview" class="w-24 h-24 rounded-xl border border-slate-300 bg-slate-50 flex items-center justify-center text-[11px] font-bold text-slate-500 overflow-hidden">QR Preview</div>
-          <div id="cfgMsg" class="text-xs font-bold text-emerald-700"></div>
-        </div>
+        <div id="cfgMsg" class="text-xs font-bold text-emerald-700"></div>
       </div>
     </section>
   </main>
 
-  <nav class="md:hidden fixed bottom-3 left-3 right-3 z-40 rounded-2xl bg-slate-950/95 border border-amber-400/25 px-1 py-1.5 flex items-center justify-around text-white">
-    <button type="button" data-asec="quiz" class="adm-mnav flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold bg-amber-400/20 text-amber-400"><span class="adm-mic text-base icon-active-amber">📝</span><span>Quiz</span></button>
-    <button type="button" data-asec="flashcards" class="adm-mnav flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold"><span class="adm-mic text-base">🃏</span><span>ခက်ဆစ်</span></button>
-    <button type="button" data-asec="alinka" class="adm-mnav flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold"><span class="adm-mic text-base">✨</span><span>အလင်္ကာ</span></button>
-    <button type="button" data-asec="pastpapers" class="adm-mnav flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold"><span class="adm-mic text-base">📚</span><span>ဟောင်း</span></button>
-    <button type="button" data-asec="attempts" class="adm-mnav flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold"><span class="adm-mic text-base">📊</span><span>ဖြေဆိုမှု</span></button>
-    <button type="button" data-asec="kpay" class="adm-mnav flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold"><span class="adm-mic text-base">💳</span><span>ပြေစာ</span></button>
-    <button type="button" data-asec="cfg" class="adm-mnav flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold"><span class="adm-mic text-base">📱</span><span>QR</span></button>
-  </nav>
-
-  <div id="adminAlertToast" class="hidden fixed bottom-20 md:bottom-5 right-5 z-50 rounded-2xl bg-slate-950 text-amber-300 border border-amber-400 px-4 py-3 text-xs font-extrabold shadow-xl"></div>
+  <div id="adminAlertToast" class="hidden fixed bottom-5 right-5 z-50 rounded-2xl bg-slate-950 text-amber-300 border border-amber-400 px-4 py-3 text-xs font-extrabold shadow-xl"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -229,7 +169,8 @@
       window.__admT = setTimeout(() => el.classList.add("hidden"), 5500);
     }
 
-    function switchAdminSec(sec) {
+    document.querySelectorAll(".adm-nav").forEach(btn => btn.addEventListener("click", () => {
+      const sec = btn.dataset.asec;
       document.querySelectorAll(".adm-sec").forEach(s => s.classList.toggle("hidden", s.id !== "sec-" + sec));
       document.querySelectorAll(".adm-nav").forEach(b => {
         const on = b.dataset.asec === sec;
@@ -237,15 +178,7 @@
         const ic = b.querySelector(".adm-ic");
         if (ic) ic.classList.toggle("icon-active-amber", on);
       });
-      document.querySelectorAll(".adm-mnav").forEach(b => {
-        const on = b.dataset.asec === sec;
-        b.className = `adm-mnav flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] font-bold ${on ? "bg-amber-400/20 text-amber-400" : "text-slate-200"}`;
-        const ic = b.querySelector(".adm-mic");
-        if (ic) ic.classList.toggle("icon-active-amber", on);
-      });
-    }
-
-    document.querySelectorAll(".adm-nav, .adm-mnav").forEach(btn => btn.addEventListener("click", () => switchAdminSec(btn.dataset.asec)));
+    }));
 
     document.getElementById("loginBtn").addEventListener("click", () => {
       if (document.getElementById("passInput").value.trim() === "2026") {
@@ -391,68 +324,17 @@
       renderLessonEditors(); await saveLessons();
     });
 
-    function compressImageToDataUrl(file, maxSize = 600, quality = 0.72) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement("canvas");
-            let w = img.width || maxSize;
-            let h = img.height || maxSize;
-            if (w > h && w > maxSize) { h = Math.round((h * maxSize) / w); w = maxSize; }
-            else if (h >= w && h > maxSize) { w = Math.round((w * maxSize) / h); h = maxSize; }
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL("image/jpeg", quality));
-          };
-          img.onerror = () => resolve(String(reader.result || "").slice(0, 220000));
-          img.src = String(reader.result || "");
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    document.getElementById("cfgQrFile").addEventListener("change", async (e) => {
+    document.getElementById("cfgQrFile").addEventListener("change", (e) => {
       const f = e.target.files?.[0];
       if (!f) return;
-      document.getElementById("cfgMsg").textContent = "⏳ QR ပုံ ပြင်ဆင်နေပါသည်...";
-      qrDataUrl = await compressImageToDataUrl(f, 520, 0.75);
-      document.getElementById("cfgQrPreview").innerHTML = `<img src="${qrDataUrl}" class="w-full h-full object-cover rounded-xl" alt="QR" />`;
-      document.getElementById("cfgMsg").textContent = "✓ QR ပုံ အဆင်သင့်ဖြစ်ပါပြီ — “သိမ်းမည်” နှိပ်ပါ။";
+      const r = new FileReader();
+      r.onload = () => { qrDataUrl = String(r.result || "").slice(0, 180000); };
+      r.readAsDataURL(f);
     });
     document.getElementById("saveCfgBtn").addEventListener("click", async () => {
-      const btn = document.getElementById("saveCfgBtn");
-      const msgEl = document.getElementById("cfgMsg");
-      const phone = document.getElementById("cfgPhone").value.trim();
-      if (!phone) {
-        msgEl.className = "text-xs font-bold text-rose-700";
-        msgEl.textContent = "⚠ KPay ဖုန်းနံပါတ် ရိုက်ထည့်ပါ။";
-        return;
-      }
-      const fileInput = document.getElementById("cfgQrFile");
-      if (fileInput.files && fileInput.files[0] && !qrDataUrl) {
-        qrDataUrl = await compressImageToDataUrl(fileInput.files[0], 520, 0.75);
-      }
-      btn.disabled = true;
-      msgEl.className = "text-xs font-bold text-amber-800";
-      msgEl.textContent = "⏳ Firebase သို့ သိမ်းဆည်းနေပါသည်...";
-      try {
-        await setDoc(sharedDocRef, {
-          kpayConfig: { phone, qrDataUrl: qrDataUrl || "", updatedAt: Date.now() }
-        }, { merge: true });
-        msgEl.className = "text-xs font-bold text-emerald-700";
-        msgEl.textContent = "✓ KPay နံပါတ် & QR သိမ်းပြီးပါပြီ (ကျောင်းသားဘက်သို့ Sync ဖြစ်သွားပါပြီ)။";
-        alertToast("✓ KPay QR & Phone Sync ပြီးပါပြီ။");
-      } catch (err) {
-        msgEl.className = "text-xs font-bold text-rose-700";
-        msgEl.textContent = "✕ သိမ်းမရပါ: " + (err?.message || "Firestore permission/size error");
-        alertToast("✕ သိမ်းမရပါ — ထပ်စမ်းကြည့်ပါ။");
-      } finally {
-        btn.disabled = false;
-      }
+      const phone = document.getElementById("cfgPhone").value.trim() || "09-770000000";
+      await setDoc(sharedDocRef, { kpayConfig: { phone, qrDataUrl } }, { merge: true });
+      document.getElementById("cfgMsg").textContent = "✓ သိမ်းပြီးပါပြီ။";
     });
 
     function renderApprovedStudents() {
@@ -530,10 +412,7 @@
       const d = snap.data();
       if (d.kpayConfig) {
         if (d.kpayConfig.phone) document.getElementById("cfgPhone").value = d.kpayConfig.phone;
-        if (d.kpayConfig.qrDataUrl) {
-          qrDataUrl = d.kpayConfig.qrDataUrl;
-          document.getElementById("cfgQrPreview").innerHTML = `<img src="${qrDataUrl}" class="w-full h-full object-cover rounded-xl" alt="QR" />`;
-        }
+        if (d.kpayConfig.qrDataUrl) qrDataUrl = d.kpayConfig.qrDataUrl;
       }
       if (d.lessonsData) {
         lessonsData = {
@@ -546,22 +425,6 @@
         lessonsData.quiz = d.studentQuizList;
       }
       renderLessonEditors();
-    });
-
-    onSnapshot(collection(db, "student_attempts"), (snap) => {
-      const rows = [];
-      snap.forEach(d => rows.push(d.data()));
-      rows.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-      document.getElementById("attemptsCountBadge").textContent = `${rows.length} ဦး`;
-      document.getElementById("attemptsListBox").innerHTML = rows.map(r => `
-        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="font-extrabold text-slate-900">${esc(r.studentName)} • ${esc(r.contact)} <span class="ml-1 px-2 py-0.5 rounded-full bg-slate-900 text-amber-300 text-[10px]">${esc(r.grade || "Grade-12")}</span></div>
-            <div class="font-extrabold text-emerald-700">ရမှတ်: ${esc(r.scoreText || "0/0")}</div>
-          </div>
-          <div class="text-slate-700">နောက်ဆုံးဖြေဆိုချက်: <strong>${esc(r.lastQuestion || "-")}</strong> → <strong>${esc(r.lastChosen || "-")}</strong> (${r.lastIsRight ? "✓ မှန်" : "✕ မှား"})</div>
-        </div>
-      `).join("") || `<div class="text-slate-500">ကျောင်းသား ဖြေဆိုမှု မှတ်တမ်း မရှိသေးပါ။</div>`;
     });
 
     onSnapshot(collection(db, "student_logins"), (snap) => {
