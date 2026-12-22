@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>မြန်မာစာ Smart Learning — Admin Portal (v4)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap');
+    :root { color-scheme: dark; }
+    body {
+      font-family: 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 82% 14%, #1e3a8a 0%, #0f172a 52%, #064e3b 100%);
+      color: #f8fafc;
+      margin: 0;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .glass-input {
+      background: rgba(15, 23, 42, 0.68);
+      border: 1.5px solid rgba(255, 255, 255, 0.20);
+    }
+    .glass-input:focus { border-color: #34d399; outline: none; }
+    .toast-enter { animation: fadeSlideUp 0.22s ease-out; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="flex flex-col">
+  <div id="toastRoot" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <header class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-black/40 backdrop-blur-md sticky top-0 z-40">
+    <div class="flex items-center gap-2.5 text-sm font-semibold">
+      <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+      <span id="adminBrandTitle">မြန်မာစာ Smart Learning</span>
+      <span class="text-slate-300/75 hidden md:inline">| Admin Control Center (v4)</span>
+    </div>
+    <div class="flex items-center gap-2 text-xs">
+      <span class="px-2.5 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-200">Live Sync Ready</span>
+      <button type="button" onclick="exportDbJson()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 font-semibold">JSON Export</button>
+    </div>
+  </header>
+
+  <div class="flex-1 flex flex-col md:flex-row max-w-7xl w-full mx-auto p-4 gap-4">
+    <aside class="glass-card w-full md:w-64 rounded-3xl p-4 flex md:flex-col gap-2 overflow-x-auto shrink-0">
+      <div class="hidden md:block px-2 pb-3 border-b border-white/10 mb-2">
+        <div class="font-bold text-base">ဆရာ ဦးရန်နောင်စိုး</div>
+        <div class="text-xs text-slate-300">Admin Portal (v4 Linked)</div>
+      </div>
+      <button type="button" onclick="switchAdminTab('students')" id="atab-students" class="px-3.5 py-2.5 rounded-2xl text-left text-sm font-semibold bg-emerald-400 text-slate-950 whitespace-nowrap">1. ကျောင်းသား Profile & ID</button>
+      <button type="button" onclick="switchAdminTab('pwreq')" id="atab-pwreq" class="px-3.5 py-2.5 rounded-2xl text-left text-sm font-semibold hover:bg-white/10 whitespace-nowrap">2. Forgot PW တောင်းခံမှု</button>
+      <button type="button" onclick="switchAdminTab('payments')" id="atab-payments" class="px-3.5 py-2.5 rounded-2xl text-left text-sm font-semibold hover:bg-white/10 whitespace-nowrap">3. KPay ငွေလွှဲ အတည်ပြု</button>
+      <button type="button" onclick="switchAdminTab('config')" id="atab-config" class="px-3.5 py-2.5 rounded-2xl text-left text-sm font-semibold hover:bg-white/10 whitespace-nowrap">4. KPay & App ဆက်တင်</button>
+      <button type="button" onclick="switchAdminTab('lessons')" id="atab-lessons" class="px-3.5 py-2.5 rounded-2xl text-left text-sm font-semibold hover:bg-white/10 whitespace-nowrap">5. သင်ခန်းစာများ</button>
+    </aside>
+
+    <main class="flex-1 space-y-5 min-w-0">
+      <!-- 1. Student Profiles & Search by ID -->
+      <section id="aview-students" class="glass-card rounded-3xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl font-bold">ကျောင်းသား Profile များ (ID ဖြင့် ရှာဖွေ / စီမံရန်)</h2>
+          <input id="studentSearch" oninput="renderStudents()" type="text" placeholder="MSL-XXXXXX / အမည် / ဖုန်း ရှာရန်..." class="glass-input rounded-xl px-3.5 py-2 text-xs text-white w-64" />
+        </div>
+        <div id="studentsList" class="space-y-3"></div>
+      </section>
+
+      <!-- 2. Forgot Password Requests -->
+      <section id="aview-pwreq" class="hidden glass-card rounded-3xl p-6 space-y-4">
+        <h2 class="text-xl font-bold">Forgot Password တောင်းခံမှုများ</h2>
+        <div id="pwRequestsList" class="space-y-3"></div>
+      </section>
+
+      <!-- 3. Payment Approvals + Receipt & Last 6 Digits Amount Check -->
+      <section id="aview-payments" class="hidden glass-card rounded-3xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl font-bold">KPay ငွေလွှဲ အတည်ပြုရန် (ပြေစာ & ဂဏန်း ၆ လုံး စစ်ဆေးမှု)</h2>
+          <div class="text-xs text-slate-300">သတ်မှတ်ကြေး: <span id="adminFeeDisplay" class="font-bold text-emerald-300">15,000 Ks</span></div>
+        </div>
+        <div id="paymentsList" class="space-y-4"></div>
+      </section>
+
+      <!-- 4. KPay & App Settings -->
+      <section id="aview-config" class="hidden glass-card rounded-3xl p-6 space-y-4">
+        <h2 class="text-xl font-bold">KPay & App ဆက်တင်</h2>
+        <form onsubmit="event.preventDefault(); saveConfig();" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="block text-xs text-slate-300 mb-1">Brand Title</label><input id="cfgBrandTitle" type="text" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm text-white" /></div>
+          <div><label class="block text-xs text-slate-300 mb-1">Subtitle</label><input id="cfgBrandSubtitle" type="text" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm text-white" /></div>
+          <div><label class="block text-xs text-slate-300 mb-1">KBZPay / WavePay</label><input id="cfgKpayPhone" type="text" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm text-white" /></div>
+          <div><label class="block text-xs text-slate-300 mb-1">AYA / CB Pay</label><input id="cfgAltPhone" type="text" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm text-white" /></div>
+          <div><label class="block text-xs text-slate-300 mb-1">သင်တန်းကြေး (Ks)</label><input id="cfgFeeKs" type="number" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm text-white" /></div>
+          <div><label class="block text-xs text-slate-300 mb-1">KPay QR / Scan ပုံ</label><input id="cfgKpayQrFile" type="file" accept="image/*" onchange="handleKpayQrUpload(this)" class="glass-input w-full rounded-xl px-3 py-2 text-xs text-white" /></div>
+          <div class="sm:col-span-2 flex flex-wrap items-center gap-4 glass-input rounded-2xl p-3">
+            <img id="cfgKpayQrPreview" src="" alt="KPay QR Preview" class="hidden w-28 h-28 rounded-2xl object-contain bg-white p-1.5 border border-emerald-300/40 shrink-0" />
+            <div id="cfgKpayQrEmpty" class="w-28 h-28 rounded-2xl bg-black/30 border border-white/15 flex items-center justify-center text-[11px] text-slate-400 shrink-0 text-center p-2">Scan ပုံ မရှိသေးပါ</div>
+            <div class="text-xs space-y-1 flex-1 min-w-[200px]">
+              <div class="font-bold text-emerald-300">KPay Scan / QR ပုံ ဆက်တင်</div>
+              <div class="text-slate-300">ကျောင်းသားများ ငွေလွှဲရာတွင် Scan ဖတ်နိုင်ရန် QR ပုံကို ထည့်သွင်းနိုင်ပါသည်။</div>
+              <button type="button" onclick="clearKpayQr()" class="px-3 py-1 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 font-semibold">Scan ပုံ ဖျက်ရန်</button>
+            </div>
+          </div>
+          <div class="sm:col-span-2"><label class="block text-xs text-slate-300 mb-1">ကြေညာချက်</label><textarea id="cfgAnnouncement" rows="2" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm text-white"></textarea></div>
+          <div class="sm:col-span-2"><button type="submit" class="px-5 py-2.5 rounded-2xl bg-emerald-400 text-slate-950 text-sm font-bold">ဆက်တင် သိမ်းမည်</button></div>
+        </form>
+      </section>
+
+      <!-- 5. Lessons -->
+      <section id="aview-lessons" class="hidden glass-card rounded-3xl p-6 space-y-4">
+        <h2 class="text-xl font-bold">သင်ခန်းစာများ စီမံရန်</h2>
+        <form onsubmit="event.preventDefault(); addLessonItem();" class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+          <select id="lessonGroupSelect" class="glass-input rounded-xl px-3 py-2 text-xs text-white">
+            <option value="khaProse">ခက်ဆစ် — စကားပြေ</option><option value="khaPoem">ခက်ဆစ် — ကဗျာ</option><option value="khaPlay">ခက်ဆစ် — ရေသည်ပြဇာတ်</option>
+            <option value="alaProse">အလင်္ကာ — စကားပြေ</option><option value="alaPoem">အလင်္ကာ — ကဗျာ</option><option value="alaPlay">အလင်္ကာ — ရေသည်ပြဇာတ်</option>
+            <option value="old2024">မေးခွန်းဟောင်း — 2024</option><option value="old2025">မေးခွန်းဟောင်း — 2025</option><option value="old2026">မေးခွန်းဟောင်း — 2026</option>
+          </select>
+          <input id="lessonTitleInput" type="text" required placeholder="ခေါင်းစဉ်" class="glass-input rounded-xl px-3 py-2 text-xs text-white" />
+          <input id="lessonNoteInput" type="text" required placeholder="မှတ်စု" class="glass-input rounded-xl px-3 py-2 text-xs text-white" />
+          <button type="submit" class="rounded-xl bg-emerald-400 text-slate-950 text-xs font-bold py-2">ထည့်မည်</button>
+        </form>
+        <div id="adminLessonsList" class="space-y-3"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Receipt Lightbox Modal -->
+  <div id="receiptModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 z-50" onclick="closeReceiptModal()">
+    <div class="glass-card max-w-2xl w-full rounded-3xl p-4 space-y-3" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between">
+        <div id="receiptModalTitle" class="text-sm font-bold text-emerald-300">ငွေလွှဲပြေစာ</div>
+        <button type="button" onclick="closeReceiptModal()" class="px-3 py-1 rounded-xl bg-white/10 text-xs font-semibold">ပိတ်ရန်</button>
+      </div>
+      <img id="receiptModalImg" src="" alt="Full Receipt" class="w-full max-h-[75vh] object-contain rounded-2xl bg-black/50" />
+    </div>
+  </div>
+
+  <script>
+    const SHARED_KEY = "myanmar_smart_learning_shared_db_v4";
+    const CHANNEL_NAME = "msl_sync_v4";
+    const bc = ("BroadcastChannel" in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
+    const receiptChecks = {};
+
+    const ocrInFlight = new Set();
+
+    function parseKbReceiptText(rawText) {
+      const text = String(rawText || "");
+      // 1. Transaction No: find long digit sequence (12+ digits) or after "Transaction No"
+      let txNo = "";
+      const txMatch = text.match(/Transaction\s*No\s*[:\-]?\s*([0-9\s]{10,30})/i);
+      if (txMatch) {
+        txNo = txMatch[1].replace(/[^0-9]/g, "");
+      } else {
+        const longNums = text.match(/\b[0-9]{12,26}\b/g);
+        if (longNums && longNums.length) txNo = longNums[0];
+      }
+      const txLast6 = txNo.length >= 6 ? txNo.slice(-6) : "";
+
+      // 2. Top Amount: look for -2,000.00 Ks or first Ks amount near top
+      let amount = null;
+      const amtMatch = text.match(/[-+]?\s*([0-9]{1,3}(?:,[0-9]{3})*(?:\.[0-9]{1,2})?)\s*Ks/i);
+      if (amtMatch) {
+        const cleaned = amtMatch[1].replace(/,/g, "");
+        const val = Number(cleaned);
+        if (!Number.isNaN(val) && val > 0) amount = Math.round(val);
+      }
+      return { rawText: text, txNo, txLast6, amount };
+    }
+
+    async function cropReceiptRegions(dataUrl) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const w = img.width, h = img.height;
+          const makeCrop = (sx, sy, sw, sh) => {
+            const c = document.createElement("canvas");
+            c.width = Math.max(1, Math.floor(sw));
+            c.height = Math.max(1, Math.floor(sh));
+            const ctx = c.getContext("2d");
+            ctx.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+            return c.toDataURL("image/png");
+          };
+          resolve({
+            topAmount: makeCrop(w * 0.15, h * 0.14, w * 0.70, h * 0.15),
+            txArea: makeCrop(w * 0.35, h * 0.34, w * 0.62, h * 0.14)
+          });
+        };
+        img.onerror = () => resolve(null);
+        img.src = dataUrl;
+      });
+    }
+
+    async function autoScanReceiptOcr(paymentId, force = false) {
+      const p = db.payments.find((x) => x.id === paymentId);
+      if (!p || !p.receiptPhoto) return;
+      if (!window.Tesseract) {
+        showToast("OCR Library မရှိသေးပါ (Manual စစ်ဆေးမှုဖြင့် ဆက်သုံးနိုင်သည်)");
+        return;
+      }
+      if (!force && p.ocrResult?.scannedAt) return;
+      if (ocrInFlight.has(paymentId)) return;
+      ocrInFlight.add(paymentId);
+      p.ocrStatus = "scanning";
+      renderPayments();
+
+      try {
+        const crops = await cropReceiptRegions(p.receiptPhoto);
+        let topText = "";
+        let txText = "";
+        if (crops) {
+          const rTop = await Tesseract.recognize(crops.topAmount, "eng");
+          topText = rTop?.data?.text || "";
+          const rTx = await Tesseract.recognize(crops.txArea, "eng");
+          txText = rTx?.data?.text || "";
+        }
+        const parsedTop = parseKbReceiptText(topText);
+        const parsedTx = parseKbReceiptText(txText);
+
+        const detectedLast6 = parsedTx.txLast6 || parsedTop.txLast6 || "";
+        const detectedAmount = parsedTop.amount ?? parsedTx.amount ?? null;
+
+        p.ocrResult = {
+          scannedAt: new Date().toLocaleString("en-GB"),
+          txNo: parsedTx.txNo || parsedTop.txNo || "",
+          txLast6: detectedLast6,
+          amount: detectedAmount,
+          rawTop: topText.trim(),
+          rawTx: txText.trim()
+        };
+        p.receiptLast6 = detectedLast6;
+        p.receiptAmount = detectedAmount;
+        p.ocrStatus = "done";
+
+        if (detectedLast6) {
+          receiptChecks[p.id] = {
+            ...(receiptChecks[p.id] || {}),
+            last6: detectedLast6
+          };
+        }
+        if (detectedAmount !== null) {
+          receiptChecks[p.id] = {
+            ...(receiptChecks[p.id] || {}),
+            receiptAmt: String(detectedAmount)
+          };
+        }
+        runAutoVerifyPayment(p, db.config, false);
+        saveSharedDb(true);
+        showToast(`ပြေစာ OCR ဖတ်ပြီးပါပြီ (Last6: ${detectedLast6 || "-"}, Amount: ${detectedAmount ?? "-"})`);
+      } catch (err) {
+        p.ocrStatus = "error";
+        showToast("ပြေစာ OCR ဖတ်ရာတွင် အခက်အခဲ ရှိပါသည်");
+      } finally {
+        ocrInFlight.delete(paymentId);
+        renderPayments();
+      }
+    }
+
+
+    function createDefaultData() {
+      return {
+        config: {
+          brandTitle: "မြန်မာစာ Smart Learning",
+          brandSubtitle: "ဆရာ ဦးရန်နောင်စိုး (Grade 10–12)",
+          announcement: "စာမေးပွဲအတွက် ခက်ဆစ်၊ အလင်္ကာနှင့် မေးခွန်းဟောင်းများကို စနစ်တကျ ပြင်ဆင်ထားပါသည်။",
+          feeKs: 15000,
+          kpayPhone: "09-790-000-111",
+          altPhone: "09-790-000-222"
+        },
+        students: {},
+        passwordRequests: [],
+        lessons: {
+          khaProse: Array.from({ length: 8 }, (_, i) => ({ id: "kp" + i, title: `စကားပြေ ခက်ဆစ် (${i + 1})`, note: "အဓိက ဝေါဟာရ အဓိပ္ပာယ်ဖွင့်ဆိုချက်", status: "published" })),
+          khaPoem: Array.from({ length: 8 }, (_, i) => ({ id: "kpo" + i, title: `ကဗျာ ခက်ဆစ် (${i + 1})`, note: "ကဗျာစကားလုံး အနက်အဓိပ္ပာယ်", status: "published" })),
+          khaPlay: [{ id: "kpl0", title: "ရေသည်ပြဇာတ် ခက်ဆစ် (1 ပိုင်း)", note: "ဇာတ်ကောင်စကားပြေ ခက်ဆစ်", status: "published" }],
+          alaProse: Array.from({ length: 8 }, (_, i) => ({ id: "ap" + i, title: `စကားပြေ အလင်္ကာ (${i + 1})`, note: "အနှိုင်း၊ အနှိုင်းခံ ခွဲခြားချက်", status: "published" })),
+          alaPoem: Array.from({ length: 8 }, (_, i) => ({ id: "apo" + i, title: `ကဗျာ အလင်္ကာ (${i + 1})`, note: "ရူပက၊ ဥပမာ အလင်္ကာ ခွဲခြားချက်", status: "published" })),
+          alaPlay: [{ id: "apl0", title: "ရေသည်ပြဇာတ် အလင်္ကာ (1 ပိုင်း)", note: "ပြဇာတ်အလင်္ကာ မှတ်စု", status: "published" }],
+          old2024: [{ id: "o24", title: "2024 မေးခွန်းဟောင်း", note: "စာမေးပွဲမေးခွန်းနှင့် အဖြေ", status: "published" }],
+          old2025: [{ id: "o25", title: "2025 မေးခွန်းဟောင်း", note: "စာမေးပွဲမေးခွန်းနှင့် အဖြေ", status: "published" }],
+          old2026: [{ id: "o26", title: "2026 မေးခွန်းဟောင်း", note: "စာမေးပွဲမေးခွန်းနှင့် အဖြေ", status: "published" }]
+        },
+        payments: []
+      };
+    }
+
+    function loadSharedDb() {
+      try {
+        const txt = localStorage.getItem(SHARED_KEY);
+        if (!txt) {
+          const d = createDefaultData();
+          localStorage.setItem(SHARED_KEY, JSON.stringify(d));
+          return d;
+        }
+        const raw = JSON.parse(txt);
+        const def = createDefaultData();
+        const loaded = {
+          config: { ...def.config, ...(raw.config || {}) },
+          students: raw.students || {},
+          passwordRequests: Array.isArray(raw.passwordRequests) ? raw.passwordRequests : [],
+          lessons: { ...def.lessons, ...(raw.lessons || {}) },
+          payments: Array.isArray(raw.payments) ? raw.payments : []
+        };
+        loaded.payments.forEach((p) => runAutoVerifyPayment(p, loaded.config, false));
+        return loaded;
+      } catch (_) { return createDefaultData(); }
+    }
+
+    function saveSharedDb(notify = true) {
+      localStorage.setItem(SHARED_KEY, JSON.stringify(db));
+      if (notify && bc) bc.postMessage({ type: "db_updated", at: Date.now() });
+    }
+
+    let db = loadSharedDb();
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+    function showToast(msg) {
+      const root = document.getElementById("toastRoot");
+      const el = document.createElement("div");
+      el.className = "toast-enter border border-emerald-400/50 bg-slate-900/95 text-emerald-100 rounded-2xl px-4 py-3 text-xs font-semibold shadow-xl";
+      el.textContent = msg;
+      root.appendChild(el);
+      setTimeout(() => el.remove(), 2500);
+    }
+    function switchAdminTab(tab) {
+      ["students", "pwreq", "payments", "config", "lessons"].forEach((t) => {
+        document.getElementById("aview-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("atab-" + t).className = t === tab
+          ? "px-3.5 py-2.5 rounded-2xl text-left text-sm font-semibold bg-emerald-400 text-slate-950 whitespace-nowrap"
+          : "px-3.5 py-2.5 rounded-2xl text-left text-sm font-semibold hover:bg-white/10 whitespace-nowrap";
+      });
+    }
+    function openReceiptModal(src, title) {
+      if (!src) return;
+      document.getElementById("receiptModalTitle").textContent = title || "ငွေလွှဲပြေစာ";
+      document.getElementById("receiptModalImg").src = src;
+      document.getElementById("receiptModal").classList.remove("hidden");
+    }
+    function closeReceiptModal() {
+      document.getElementById("receiptModal").classList.add("hidden");
+      document.getElementById("receiptModalImg").src = "";
+    }
+    function getLast6Digits(val) {
+      const digits = String(val || "").replace(/[^0-9]/g, "");
+      return digits.slice(-6);
+    }
+    function updateReceiptCheck(id) {
+      const txInput = document.getElementById(`chkTx_${id}`);
+      const amtInput = document.getElementById(`chkAmt_${id}`);
+      const p = db.payments.find((x) => x.id === id);
+      if (!p) return;
+      const rawLast6 = (txInput?.value || "").replace(/[^0-9]/g, "").slice(0, 6);
+      if (txInput && txInput.value !== rawLast6) txInput.value = rawLast6;
+      const rawAmtStr = (amtInput?.value ?? "").toString().trim();
+      const receiptAmt = rawAmtStr === "" ? null : Number(rawAmtStr);
+      const sentAmt = Number(p.amount || 0);
+      const sentLast6 = getLast6Digits(p.txRef);
+
+      const refChecked = rawLast6.length === 6 && sentLast6.length === 6;
+      const refMatch = refChecked && rawLast6 === sentLast6;
+      const amtChecked = receiptAmt !== null && !Number.isNaN(receiptAmt) && receiptAmt > 0;
+      const amountMatch = amtChecked && receiptAmt === sentAmt;
+
+      receiptChecks[id] = {
+        last6: rawLast6,
+        receiptAmt: rawAmtStr,
+        refChecked,
+        amtChecked,
+        amountMatch,
+        refMatch,
+        verified: amountMatch && refMatch
+      };
+
+      const activeId = document.activeElement?.id;
+      const selStart = document.activeElement?.selectionStart;
+      renderPayments();
+      if (activeId) {
+        const el = document.getElementById(activeId);
+        if (el) {
+          el.focus();
+          if (typeof selStart === "number" && el.setSelectionRange) {
+            try { el.setSelectionRange(selStart, selStart); } catch (_) {}
+          }
+        }
+      }
+    }
+    function setStudentStatus(phone, status) {
+      const st = db.students[phone];
+      if (!st) return;
+      st.status = status;
+      saveSharedDb(true);
+      renderStudents();
+      showToast(`ကျောင်းသား status ကို ${status} ပြောင်းပြီးပါပြီ`);
+    }
+    function issuePasswordForStudent(phone, reqId = null) {
+      const st = db.students[phone];
+      if (!st) return;
+      const input = document.getElementById(`pwInput_${phone}`);
+      const val = (input?.value || "").trim();
+      const newPw = val || String(Math.floor(100000 + Math.random() * 900000));
+      st.password = newPw;
+      if (reqId) {
+        const req = db.passwordRequests.find((r) => r.id === reqId);
+        if (req) {
+          req.issuedPassword = newPw;
+          req.resolved = true;
+          req.resolvedAt = new Date().toLocaleString("en-GB");
+        }
+      }
+      saveSharedDb(true);
+      renderStudents();
+      renderPwRequests();
+      showToast(`${phone} အတွက် Password: ${newPw} ထုတ်ပေးပြီးပါပြီ`);
+    }
+    function renderStudents() {
+      const q = (document.getElementById("studentSearch").value || "").trim().toLowerCase();
+      const list = Object.values(db.students).filter((st) => {
+        if (!q) return true;
+        return `${st.profileId || ""} ${st.name || ""} ${st.phone || ""} ${st.grade || ""}`.toLowerCase().includes(q);
+      });
+      const el = document.getElementById("studentsList");
+      if (!list.length) {
+        el.innerHTML = `<div class="text-xs text-slate-400">ကျောင်းသား Profile မရှိသေးပါ။</div>`;
+        return;
+      }
+      el.innerHTML = list.map((st) => `
+        <div class="glass-input rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            ${st.photo ? `<img src="${st.photo}" alt="Photo" class="w-14 h-14 rounded-2xl object-cover border border-white/20 shrink-0" />` : `<div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-[10px] text-slate-300 shrink-0">No Photo</div>`}
+            <div class="text-xs space-y-0.5">
+              <div class="font-bold text-sm text-white">${escapeHtml(st.name)} <span class="font-mono text-emerald-300">[${escapeHtml(st.profileId || "-")}]</span></div>
+              <div class="text-slate-300">ဖုန်း: ${escapeHtml(st.phone)} • ${escapeHtml(st.grade)} • ${escapeHtml(st.city || "-")}</div>
+              <div class="text-amber-200 font-mono">Current PW: ${escapeHtml(st.password || "(မရှိ)")} • Status: ${escapeHtml(st.status || "pending")}</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="pwInput_${escapeHtml(st.phone)}" type="text" placeholder="PW အသစ် (သို့) ဗလာထား" class="glass-input rounded-xl px-2.5 py-1.5 text-xs text-white w-36" />
+            <button type="button" onclick="issuePasswordForStudent('${escapeHtml(st.phone)}')" class="px-3 py-1.5 rounded-xl bg-sky-400 text-slate-950 text-xs font-bold">PW ထုတ်ပေး</button>
+            <button type="button" onclick="setStudentStatus('${escapeHtml(st.phone)}', 'approved')" class="px-3 py-1.5 rounded-xl bg-emerald-400 text-slate-950 text-xs font-bold">အတည်ပြု</button>
+            <button type="button" onclick="setStudentStatus('${escapeHtml(st.phone)}', 'banned')" class="px-3 py-1.5 rounded-xl bg-rose-500/25 border border-rose-400/40 text-rose-200 text-xs font-bold">ထုတ်ပယ်</button>
+          </div>
+        </div>
+      `).join("");
+    }
+    function renderPwRequests() {
+      const el = document.getElementById("pwRequestsList");
+      if (!db.passwordRequests.length) {
+        el.innerHTML = `<div class="text-xs text-slate-400">Password တောင်းခံမှု မရှိပါ။</div>`;
+        return;
+      }
+      el.innerHTML = db.passwordRequests.map((r) => `
+        <div class="glass-input rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div>
+            <div class="font-bold text-sm text-white">${escapeHtml(r.name)} (${escapeHtml(r.phone)}) <span class="font-mono text-emerald-300">${escapeHtml(r.profileId || "")}</span></div>
+            <div class="text-slate-300">အကြောင်းပြချက်: ${escapeHtml(r.reason)} • ${escapeHtml(r.createdAt || "")}</div>
+            ${r.issuedPassword ? `<div class="text-emerald-300 font-mono mt-0.5">ထုတ်ပေးပြီး PW: ${escapeHtml(r.issuedPassword)}</div>` : `<div class="text-amber-200 mt-0.5">စောင့်ဆိုင်းဆဲ</div>`}
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="pwInput_${escapeHtml(r.phone)}" type="text" placeholder="PW ထည့်ပါ" class="glass-input rounded-xl px-2.5 py-1.5 text-xs text-white w-28" />
+            <button type="button" onclick="issuePasswordForStudent('${escapeHtml(r.phone)}', ${r.id})" class="px-3.5 py-2 rounded-xl bg-emerald-400 text-slate-950 font-bold">PW ထုတ်ပေးမည်</button>
+          </div>
+        </div>
+      `).join("");
+    }
+    function decidePayment(id, decision) {
+      const p = db.payments.find((x) => x.id === id);
+      if (!p) return;
+      const chk = receiptChecks[id] || {};
+      if (decision === "approved" && !chk.verified) {
+        showToast("အချက်အလက် မကိုက်ညီသေးပါ — Approve ခလုတ် ပိတ်ထားပါသည်");
+        return;
+      }
+      p.status = decision;
+      p.statusMessage = decision === "approved" ? "ငွေသွင်းမှု အောင်မြင်ပါသည်" : "ငွေသွင်းမှု မအောင်မြင်ပါ";
+      p.decisionNote = decision === "approved"
+        ? "Admin မှ ငွေလွှဲမှုကို အတည်ပြုပြီးပါပြီ။"
+        : "Admin မှ ငွေလွှဲမှုကို ပယ်ဖျက်လိုက်ပါသည်။";
+      p.decidedAt = new Date().toLocaleString("en-GB");
+      p.receiptCheck = {
+        last6: chk.last6 || "",
+        receiptAmt: chk.receiptAmt || 0,
+        verified: Boolean(chk.verified),
+        checkedAt: p.decidedAt
+      };
+      if (decision === "approved" && db.students[p.phone]) {
+        db.students[p.phone].status = "approved";
+        db.students[p.phone].paymentStatusMessage = "ငွေသွင်းမှု အောင်မြင်ပါသည်";
+      } else if (decision === "rejected" && db.students[p.phone]) {
+        db.students[p.phone].paymentStatusMessage = "ငွေသွင်းမှု မအောင်မြင်ပါ";
+      }
+      saveSharedDb(true);
+      renderPayments();
+      renderStudents();
+      showToast(p.statusMessage);
+    }
+    function renderPayments() {
+      document.getElementById("adminFeeDisplay").textContent = `${Number(db.config.feeKs || 15000).toLocaleString()} Ks`;
+      const el = document.getElementById("paymentsList");
+      if (!db.payments.length) {
+        el.innerHTML = `<div class="text-xs text-slate-400">ငွေလွှဲမှတ်တမ်း မရှိပါ။</div>`;
+        return;
+      }
+      el.innerHTML = db.payments.map((p) => {
+        const savedChk = p.receiptCheck || {};
+        const chk = receiptChecks[p.id] || {
+          last6: savedChk.last6 || "",
+          receiptAmt: savedChk.receiptAmt ?? "",
+          refChecked: (savedChk.last6 || "").length === 6,
+          amtChecked: Number(savedChk.receiptAmt || 0) > 0,
+          amountMatch: Boolean(savedChk.verified),
+          refMatch: Boolean(savedChk.verified),
+          verified: Boolean(savedChk.verified)
+        };
+        const sentAmt = Number(p.amount || 0);
+        const sentLast6 = getLast6Digits(p.txRef);
+        const receiptAmtNum = chk.receiptAmt === "" ? null : Number(chk.receiptAmt);
+        const hasAnyInput = chk.last6.length > 0 || chk.receiptAmt !== "";
+
+        const refStatusHtml = chk.last6.length === 0
+          ? `<span class="text-slate-400">စစ်ဆေးရန် ဂဏန်း ၆ လုံး ရိုက်ထည့်ပါ</span>`
+          : chk.last6.length < 6
+            ? `<span class="text-amber-200">ဂဏန်း ${chk.last6.length}/6 လုံးသာ ရှိသေးသည်</span>`
+            : chk.refMatch
+              ? `<span class="text-emerald-300 font-bold">✓ ကိုက်ညီပါသည် (ပြေစာ ${escapeHtml(chk.last6)} = ကျောင်းသား ${escapeHtml(sentLast6)})</span>`
+              : `<span class="text-rose-300 font-bold">✕ မကိုက်ညီပါ (ပြေစာ ${escapeHtml(chk.last6)} ≠ ကျောင်းသား ${escapeHtml(sentLast6)})</span>`;
+
+        const amtStatusHtml = chk.receiptAmt === ""
+          ? `<span class="text-slate-400">စစ်ဆေးရန် ငွေပမာဏ ရိုက်ထည့်ပါ</span>`
+          : chk.amountMatch
+            ? `<span class="text-emerald-300 font-bold">✓ ကိုက်ညီပါသည် (ပြေစာ ${Number(receiptAmtNum).toLocaleString()} Ks = ကျောင်းသား ${sentAmt.toLocaleString()} Ks)</span>`
+            : `<span class="text-rose-300 font-bold">✕ မကိုက်ညီပါ (ပြေစာ ${Number(receiptAmtNum).toLocaleString()} Ks ≠ ကျောင်းသား ${sentAmt.toLocaleString()} Ks)</span>`;
+
+        const overallBanner = chk.verified
+          ? `<div class="rounded-xl px-3 py-2 bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 font-bold">✓ အလိုလျောက် စစ်ဆေးချက်: ကိုက်ညီပါသည် — Admin မှ အတည်ပြု (Approve) သို့မဟုတ် ပယ်ဖျက် (Reject) ပြုလုပ်နိုင်ပါသည်။</div>`
+          : hasAnyInput
+            ? `<div class="rounded-xl px-3 py-2 bg-rose-500/15 border border-rose-400/40 text-rose-200 font-bold">✕ အလိုလျောက် စစ်ဆေးချက်: မကိုက်ညီပါ (ကွဲလွဲမှု ရှိနေသည်) — ကိုက်ညီမှသာ Approve လုပ်နိုင်ပါမည်။</div>`
+            : `<div class="rounded-xl px-3 py-2 bg-amber-500/10 border border-amber-300/30 text-amber-200">! ပြေစာပုံကို ကြည့်၍ နောက်ဆုံး ဂဏန်း ၆ လုံးနှင့် ငွေပမာဏကို ထည့်သွင်းပြီး အလိုလျောက် စစ်ဆေးပါ။</div>`;
+
+        const statusBadge = p.status === "approved"
+          ? `<span class="px-2.5 py-1 rounded-full text-[11px] bg-emerald-400/20 text-emerald-300 font-bold">ငွေသွင်းမှု အောင်မြင်ပါသည်</span>`
+          : p.status === "rejected"
+            ? `<span class="px-2.5 py-1 rounded-full text-[11px] bg-rose-500/20 text-rose-200 font-bold">ငွေသွင်းမှု မအောင်မြင်ပါ</span>`
+            : `<span class="px-2.5 py-1 rounded-full text-[11px] bg-amber-400/20 text-amber-200 font-bold">စစ်ဆေးနေဆဲ (pending)</span>`;
+
+        return `
+          <div class="glass-input rounded-2xl p-4 space-y-3 text-xs">
+            <div class="flex flex-col md:flex-row gap-4 justify-between">
+              <div class="flex items-start gap-3.5">
+                ${p.receiptPhoto
+                  ? `<button type="button" onclick="openReceiptModal(db.payments.find(x=>x.id===${p.id})?.receiptPhoto, '${escapeHtml(p.studentName)} — ပြေစာ')" class="shrink-0 group relative">
+                       <img src="${p.receiptPhoto}" alt="Receipt" class="w-24 h-24 rounded-2xl object-cover border border-emerald-300/40" />
+                       <span class="block text-[10px] text-emerald-300 mt-1 text-center underline">ကြီးကြည့်ရန်</span>
+                     </button>`
+                  : `<div class="w-24 h-24 rounded-2xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-[10px] text-rose-200 shrink-0 text-center p-1">ပြေစာပုံ မပါပါ</div>`}
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-bold text-sm text-white">${escapeHtml(p.studentName)}</span>
+                    <span class="font-mono text-emerald-300">[${escapeHtml(p.profileId || "-")}]</span>
+                    ${statusBadge}
+                  </div>
+                  <div class="text-slate-300">${escapeHtml(p.provider)} • ဖုန်း: ${escapeHtml(p.senderPhone || p.phone || "-")} • ${escapeHtml(p.createdAt || "")}</div>
+                  <div class="text-white font-semibold">ကျောင်းသား ငွေလွှဲပမာဏ: <span class="text-emerald-300">${sentAmt.toLocaleString()} Ks</span> • Ref: <span class="font-mono text-amber-200">${escapeHtml(p.txRef || "-")}</span> (နောက်ဆုံး ၆ လုံး: <span class="font-mono text-emerald-300">${escapeHtml(sentLast6 || "-")}</span>)</div>
+                </div>
+              </div>
+              <div class="flex md:flex-col items-end justify-end gap-2 shrink-0">
+                <button type="button" onclick="decidePayment(${p.id}, 'approved')" ${chk.verified ? "" : "disabled"} class="px-4 py-2 rounded-xl font-bold ${chk.verified ? "bg-emerald-400 hover:bg-emerald-300 text-slate-950 cursor-pointer" : "bg-slate-700 text-slate-400 cursor-not-allowed"}">Approve (အတည်ပြု)</button>
+                <button type="button" onclick="decidePayment(${p.id}, 'rejected')" ${!chk.verified ? "" : "disabled"} class="px-4 py-2 rounded-xl font-bold ${!chk.verified ? "bg-rose-500/30 hover:bg-rose-500/40 border border-rose-400/50 text-rose-100 cursor-pointer" : "bg-slate-700 text-slate-400 cursor-not-allowed"}">Reject (ပယ်ဖျက်)</button>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-black/30 border border-white/10 p-3.5 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-semibold text-slate-200">အလိုလျောက် စစ်ဆေးခြင်း (ပြေစာ Transaction နောက်ဆုံး ၆ လုံး & အပေါ်ပိုင်း ငွေပမာဏ vs ကျောင်းသား ဖြည့်သွင်းချက်)</div>
+                <div class="flex items-center gap-2">
+                  ${p.ocrStatus === "scanning"
+                    ? `<span class="text-[11px] text-sky-300 font-semibold">OCR ဖတ်နေသည်...</span>`
+                    : p.receiptPhoto
+                      ? `<button type="button" onclick="autoScanReceiptOcr(${p.id}, true)" class="px-2.5 py-1 rounded-lg bg-sky-400/20 border border-sky-400/40 text-sky-200 text-[11px] font-semibold hover:bg-sky-400/30">ပြေစာ Auto Scan ဖတ်ရန်</button>`
+                      : ``}
+                </div>
+              </div>
+              ${p.ocrResult?.scannedAt
+                ? `<div class="text-[11px] text-slate-300 bg-white/5 rounded-xl px-3 py-1.5 flex flex-wrap gap-3">
+                     <span>OCR Transaction No: <strong class="font-mono text-amber-200">${escapeHtml(p.ocrResult.txNo || "-")}</strong></span>
+                     <span>နောက်ဆုံး ၆ လုံး: <strong class="font-mono text-emerald-300">${escapeHtml(p.ocrResult.txLast6 || "-")}</strong></span>
+                     <span>အပေါ်ပိုင်း ငွေပမာဏ: <strong class="text-emerald-300">${p.ocrResult.amount != null ? Number(p.ocrResult.amount).toLocaleString() + " Ks" : "-"}</strong></span>
+                   </div>`
+                : ``}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="rounded-xl bg-white/5 border border-white/10 p-3 space-y-1.5">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="text-slate-300 font-semibold">Transaction No (နောက်ဆုံး ၆ လုံး)</span>
+                    <span class="font-mono text-amber-200">ကျောင်းသား: ${escapeHtml(sentLast6 || "-")}</span>
+                  </div>
+                  <label class="block text-[10px] text-slate-400">ပြေစာပေါ်က နောက်ဆုံး ၆ လုံး (OCR / အတည်ပြု)</label>
+                  <input id="chkTx_${p.id}" type="text" inputmode="numeric" maxlength="6" value="${escapeHtml(chk.last6)}" oninput="updateReceiptCheck(${p.id})" placeholder="ဥပမာ - 521271" class="glass-input w-full rounded-xl px-3 py-2 text-xs text-white font-mono" />
+                  <div class="text-[11px]">${refStatusHtml}</div>
+                </div>
+                <div class="rounded-xl bg-white/5 border border-white/10 p-3 space-y-1.5">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="text-slate-300 font-semibold">ငွေပမာဏ (ပြေစာ အပေါ်ပိုင်း)</span>
+                    <span class="font-mono text-emerald-300">ကျောင်းသား: ${sentAmt.toLocaleString()} Ks</span>
+                  </div>
+                  <label class="block text-[10px] text-slate-400">KPay ပြေစာ အပေါ်ပိုင်း ငွေပမာဏ (Ks)</label>
+                  <input id="chkAmt_${p.id}" type="number" min="0" value="${escapeHtml(chk.receiptAmt)}" oninput="updateReceiptCheck(${p.id})" placeholder="ဥပမာ - 2000" class="glass-input w-full rounded-xl px-3 py-2 text-xs text-white font-mono" />
+                  <div class="text-[11px]">${amtStatusHtml}</div>
+                </div>
+              </div>
+              ${overallBanner}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+    function handleKpayQrUpload(input) {
+      const file = input?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        db.config.kpayQrImage = e.target?.result || "";
+        hydrateConfig();
+        saveSharedDb(true);
+        showToast("KPay Scan ပုံ ထည့်သွင်းပြီးပါပြီ");
+      };
+      reader.readAsDataURL(file);
+    }
+    function clearKpayQr() {
+      db.config.kpayQrImage = "";
+      const inp = document.getElementById("cfgKpayQrFile");
+      if (inp) inp.value = "";
+      hydrateConfig();
+      saveSharedDb(true);
+      showToast("KPay Scan ပုံ ဖျက်ပြီးပါပြီ");
+    }
+    function extractDigitsFromText(text) {
+      return String(text || "").replace(/[^0-9]/g, "");
+    }
+    function runAutoVerifyPayment(p, cfg = db.config, persist = true) {
+      if (!p) return;
+      const sentAmt = Number(p.amount || 0);
+      const expectedFee = Number(cfg?.feeKs || 0);
+      const sentDigits = extractDigitsFromText(p.txRef);
+      const sentLast6 = sentDigits.slice(-6);
+
+      // Optional OCR fields if student app already attached them
+      const ocrText = String(p.receiptOcrText || p.ocrText || "");
+      const ocrDigits = extractDigitsFromText(ocrText);
+      const ocrLast6 = p.receiptLast6 ? extractDigitsFromText(p.receiptLast6).slice(-6) : (ocrDigits.length >= 6 ? ocrDigits.slice(-6) : "");
+      const ocrAmt = Number(p.receiptAmount || p.ocrAmount || 0);
+
+      const ocrSavedLast6 = extractDigitsFromText(p.ocrResult?.txLast6 || p.receiptLast6 || "").slice(-6);
+      const ocrSavedAmt = Number(p.ocrResult?.amount ?? p.receiptAmount ?? 0);
+      const effectiveReceiptLast6 = ocrSavedLast6.length === 6 ? ocrSavedLast6 : ocrLast6;
+      const effectiveReceiptAmt = ocrSavedAmt > 0 ? ocrSavedAmt : ocrAmt;
+
+      const hasOcrRef = effectiveReceiptLast6.length === 6;
+      const hasOcrAmt = effectiveReceiptAmt > 0;
+      const refMatch = sentLast6.length === 6 && hasOcrRef && (effectiveReceiptLast6 === sentLast6);
+      const amountMatch = sentAmt > 0 && hasOcrAmt && (effectiveReceiptAmt === sentAmt);
+      const feeMatchesConfig = expectedFee <= 0 || sentAmt === expectedFee;
+
+      const autoStatus = (refMatch && amountMatch) ? "matched" : "mismatch";
+      const reasons = [];
+      if (sentLast6.length !== 6) reasons.push("ဂဏန်း ၆ လုံး မပြည့်စုံပါ");
+      if (hasOcrRef && ocrLast6 !== sentLast6) reasons.push(`ပြေစာ ဂဏန်း ${ocrLast6} ≠ ကျောင်းသား ${sentLast6}`);
+      if (sentAmt <= 0) reasons.push("ငွေလွှဲပမာဏ မရှိပါ");
+      if (hasOcrAmt && ocrAmt !== sentAmt) reasons.push(`ပြေစာ ပမာဏ ${ocrAmt.toLocaleString()} ≠ ကျောင်းသား ${sentAmt.toLocaleString()}`);
+      if (!feeMatchesConfig) reasons.push(`သတ်မှတ်ကြေး ${expectedFee.toLocaleString()} Ks နှင့် ကွာခြားသည်`);
+
+      p.autoCheck = {
+        checkedAt: p.autoCheck?.checkedAt || new Date().toLocaleString("en-GB"),
+        sentLast6,
+        ocrLast6: hasOcrRef ? effectiveReceiptLast6 : "",
+        sentAmt,
+        ocrAmt: hasOcrAmt ? effectiveReceiptAmt : null,
+        refMatch,
+        amountMatch,
+        feeMatchesConfig,
+        autoStatus,
+        reasons
+      };
+
+      if (!receiptChecks[p.id]) {
+        receiptChecks[p.id] = {
+          last6: hasOcrRef ? effectiveReceiptLast6 : "",
+          receiptAmt: hasOcrAmt ? String(effectiveReceiptAmt) : "",
+          refChecked: hasOcrRef && sentLast6.length === 6,
+          amtChecked: hasOcrAmt && sentAmt > 0,
+          refMatch: refMatch,
+          amountMatch: amountMatch,
+          verified: refMatch && amountMatch
+        };
+      } else {
+        receiptChecks[p.id].refMatch = refMatch;
+        receiptChecks[p.id].amountMatch = amountMatch;
+        receiptChecks[p.id].verified = refMatch && amountMatch;
+      }
+      if (persist) saveSharedDb(false);
+    }
+    function saveConfig() {
+      db.config.brandTitle = document.getElementById("cfgBrandTitle").value.trim();
+      db.config.brandSubtitle = document.getElementById("cfgBrandSubtitle").value.trim();
+      db.config.kpayPhone = document.getElementById("cfgKpayPhone").value.trim();
+      db.config.altPhone = document.getElementById("cfgAltPhone").value.trim();
+      db.config.feeKs = Number(document.getElementById("cfgFeeKs").value || 15000);
+      db.config.announcement = document.getElementById("cfgAnnouncement").value.trim();
+      db.payments.forEach((p) => runAutoVerifyPayment(p, db.config, false));
+      saveSharedDb(true);
+      renderPayments();
+      showToast("ဆက်တင် သိမ်းပြီးပါပြီ");
+    }
+    function addLessonItem() {
+      const group = document.getElementById("lessonGroupSelect").value;
+      const title = document.getElementById("lessonTitleInput").value.trim();
+      const note = document.getElementById("lessonNoteInput").value.trim();
+      db.lessons[group].unshift({ id: "l_" + Date.now(), title, note, status: "published" });
+      saveSharedDb(true);
+      document.getElementById("lessonTitleInput").value = "";
+      document.getElementById("lessonNoteInput").value = "";
+      renderAdminLessons();
+      showToast("သင်ခန်းစာ ထည့်ပြီးပါပြီ");
+    }
+    function deleteLessonItem(group, id) {
+      db.lessons[group] = (db.lessons[group] || []).filter((x) => x.id !== id);
+      saveSharedDb(true);
+      renderAdminLessons();
+    }
+    function renderAdminLessons() {
+      const labels = {
+        khaProse: "ခက်ဆစ် — စကားပြေ", khaPoem: "ခက်ဆစ် — ကဗျာ", khaPlay: "ခက်ဆစ် — ရေသည်ပြဇာတ်",
+        alaProse: "အလင်္ကာ — စကားပြေ", alaPoem: "အလင်္ကာ — ကဗျာ", alaPlay: "အလင်္ကာ — ရေသည်ပြဇာတ်",
+        old2024: "မေးခွန်းဟောင်း — 2024", old2025: "မေးခွန်းဟောင်း — 2025", old2026: "မေးခွန်းဟောင်း — 2026"
+      };
+      document.getElementById("adminLessonsList").innerHTML = Object.keys(labels).map((key) => `
+        <div class="glass-input rounded-2xl p-3 space-y-1.5">
+          <div class="text-xs font-bold text-emerald-300">${labels[key]} (${(db.lessons[key] || []).length})</div>
+          ${(db.lessons[key] || []).map((it) => `
+            <div class="flex items-center justify-between text-xs bg-black/25 rounded-xl px-3 py-1.5">
+              <span>${escapeHtml(it.title)}</span>
+              <button type="button" onclick="deleteLessonItem('${key}', '${it.id}')" class="text-rose-300 hover:underline">Delete</button>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+    function exportDbJson() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "myanmar_smart_learning_db_v4.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+    function hydrateConfig() {
+      document.getElementById("adminBrandTitle").textContent = db.config.brandTitle;
+      document.getElementById("cfgBrandTitle").value = db.config.brandTitle;
+      document.getElementById("cfgBrandSubtitle").value = db.config.brandSubtitle;
+      document.getElementById("cfgKpayPhone").value = db.config.kpayPhone;
+      document.getElementById("cfgAltPhone").value = db.config.altPhone;
+      document.getElementById("cfgFeeKs").value = db.config.feeKs;
+      document.getElementById("cfgAnnouncement").value = db.config.announcement;
+      const qrImg = document.getElementById("cfgKpayQrPreview");
+      const qrEmpty = document.getElementById("cfgKpayQrEmpty");
+      if (db.config.kpayQrImage) {
+        qrImg.src = db.config.kpayQrImage;
+        qrImg.classList.remove("hidden");
+        qrEmpty.classList.add("hidden");
+      } else {
+        qrImg.src = "";
+        qrImg.classList.add("hidden");
+        qrEmpty.classList.remove("hidden");
+      }
+    }
+    function renderAll() {
+      hydrateConfig();
+      renderStudents();
+      renderPwRequests();
+      renderPayments();
+      renderAdminLessons();
+      db.payments.forEach((p) => {
+        if (p.receiptPhoto && !p.ocrResult?.scannedAt && p.status === "pending") {
+          autoScanReceiptOcr(p.id, false);
+        }
+      });
+    }
+    window.addEventListener("storage", (e) => {
+      if (e.key === SHARED_KEY) {
+        db = loadSharedDb();
+        db.payments.forEach((p) => {
+          runAutoVerifyPayment(p, db.config, false);
+          if (p.receiptPhoto && !p.ocrResult?.scannedAt && p.status === "pending") {
+            autoScanReceiptOcr(p.id, false);
+          }
+        });
+        renderAll();
+        showToast("ပြေစာ အသစ် ဝင်လာ၍ Auto စစ်ဆေးပြီးပါပြီ");
+      }
+    });
+    if (bc) {
+      bc.onmessage = (ev) => {
+        if (ev.data?.type === "db_updated") {
+          db = loadSharedDb();
+          db.payments.forEach((p) => runAutoVerifyPayment(p, db.config, false));
+          renderAll();
+        }
+      };
+    }
+    renderAll();
+  </script>
+</body>
+</html>
