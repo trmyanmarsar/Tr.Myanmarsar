@@ -1,0 +1,24 @@
+<!-- Student Portal (v4) Payment Status Sync Helper -->
+<script>
+function getStudentPaymentStatusLabel(payment) {
+  if (!payment) return "စစ်ဆေးနေဆဲ";
+  if (payment.status === "approved") {
+    return payment.statusMessage || "ငွေသွင်းမှု အောင်မြင်ပါသည်";
+  }
+  if (payment.status === "rejected") {
+    return payment.statusMessage || "ငွေသွင်းမှု မအောင်မြင်ပါ";
+  }
+  return "စစ်ဆေးနေဆဲ (pending)";
+}
+
+function renderStudentPaymentBadge(payment) {
+  const label = getStudentPaymentStatusLabel(payment);
+  if (payment.status === "approved") {
+    return `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-400/20 text-emerald-300 border border-emerald-400/40">${label}</span>`;
+  }
+  if (payment.status === "rejected") {
+    return `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-200 border border-rose-400/40">${label}</span>`;
+  }
+  return `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-200 border border-amber-400/40">${label}</span>`;
+}
+</script>
